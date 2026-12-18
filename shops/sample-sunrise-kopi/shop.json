@@ -1,11 +1,11 @@
 {
-  "_note": "MADE-UP SAMPLE. This shop, its address, phone number and reviews are invented to show the template. Illustrations are original placeholders.",
+  "_note": "MADE-UP SAMPLE. This shop, its address, phone number and reviews are invented to show the template. Photos are free-licence stock from Pexels (see photo_sources).",
   "slug": "sample-sunrise-kopi",
   "preview": true,
   "name": "Sunrise Kopi & Toast",
   "category": "Kopitiam stall",
   "area": "Sample Town",
-  "tagline": "Charcoal-grilled kaya toast, soft-boiled eggs and thick kopi, the way we've made them since 1987.",
+  "tagline": "Charcoal kaya toast, soft-boiled eggs and thick kopi, made the same way since 1987.",
   "description": "Family-run kopitiam stall serving charcoal kaya toast, soft-boiled eggs and kopi from 6am. (Sample site.)",
   "phone": "+65 6000 0000",
   "whatsapp": "+65 8000 0000",
@@ -13,8 +13,8 @@
   "address": "Blk 000 Sample Avenue 1, #01-00 Sample Food Centre, Singapore 000000",
   "map_query": "Sample Food Centre Singapore",
   "about": [
-    "Uncle Tan and his daughter start the charcoal at 5am every morning, the same way since 1987.",
-    "Our kaya is cooked in-house in small batches every two days, with pandan from our own pots."
+    "Uncle Tan lights the charcoal at 5am every morning, the same as his father did when the stall opened in 1987. His daughter Mei now runs the kopi side.",
+    "The kaya is cooked here in small batches every two days, with pandan from the pots behind the stall. Most regulars have the same order every day, and Uncle usually starts it before they reach the counter."
   ],
   "highlights": [
     "Charcoal grilled",
@@ -57,33 +57,41 @@
       "price": "$2.80"
     },
     {
-      "name": "Mee siam",
-      "note": "Weekends only",
-      "price": "$3.50"
+      "name": "Teh tarik peng",
+      "note": "Pulled tea over ice",
+      "price": "$2.20"
+    },
+    {
+      "name": "Curry mee",
+      "note": "Weekends only, till sold out",
+      "price": "$4.50"
     }
   ],
   "photos": [
     {
-      "file": "hero.svg",
-      "alt": "The stall front in the morning"
+      "file": "hero.jpg",
+      "alt": "A kopitiam breakfast spread with toast, kuih, nasi lemak and pulled tea"
     },
     {
-      "file": "kaya-toast.svg",
-      "alt": "Charcoal kaya toast",
+      "file": "kaya-toast.jpg",
+      "alt": "Kaya toast on a plate next to a cup of kopi",
       "caption": "Charcoal kaya toast",
-      "price": "$1.80"
+      "price": "$1.80",
+      "note": "Thin, crisp and smoky, with cold butter. Best with a kopi."
     },
     {
-      "file": "kopi.svg",
-      "alt": "A cup of kopi",
+      "file": "kopi.jpg",
+      "alt": "A cup of black kopi in a floral kopitiam cup",
       "caption": "Kopi, pulled to order",
-      "price": "$1.50"
+      "price": "$1.50",
+      "note": "Siew dai, gao or kosong. Tell Mei how you like it."
     },
     {
-      "file": "eggs.svg",
-      "alt": "Soft-boiled eggs",
-      "caption": "Soft-boiled eggs",
-      "price": "$1.60"
+      "file": "teh.jpg",
+      "alt": "A frothy glass of iced pulled tea",
+      "caption": "Teh tarik peng",
+      "price": "$2.20",
+      "note": "Pulled high for a thick foam, then poured over ice."
     }
   ],
   "hours": {
@@ -129,7 +137,7 @@
   "whatsapp_label": "Order on WhatsApp",
   "facts": [
     {
-      "big": "1987",
+      "big": "Since 1987",
       "small": "Same family, same stall"
     },
     {
@@ -141,6 +149,57 @@
       "small": "Full kaya toast set"
     }
   ],
-  "about_title": "Breakfast, done properly",
-  "items_note": "Prices in Singapore dollars. PayNow and cash accepted."
+  "about_title": "Three generations, one charcoal stove",
+  "items_note": "Prices in Singapore dollars. PayNow and cash accepted.",
+  "picks_title": "What people come back for",
+  "picks_intro": "Most mornings these three sell out first, so come early on weekends.",
+  "items_heading": "Breakfast, all day till 2pm",
+  "story_photo": {
+    "file": "story.jpg",
+    "alt": "A bowl of curry mee beside mahjong tiles and a kopitiam cup"
+  },
+  "final_photo": {
+    "file": "kaya-toast.jpg"
+  },
+  "final_title": "Your table's ready at 6am",
+  "final_text": "Message us your order and it'll be waiting when you arrive.",
+  "photo_credits": [
+    "Aqeel Haqimie",
+    "Arief Setiawan",
+    "Thể Phạm",
+    "gabriel bodhi on Pexels"
+  ],
+  "photo_sources": [
+    {
+      "file": "hero.jpg",
+      "pexels_id": 18048549,
+      "photographer": "Aqeel Haqimie",
+      "url": "https://www.pexels.com/photo/breakfast-on-table-in-cafe-18048549/"
+    },
+    {
+      "file": "kaya-toast.jpg",
+      "pexels_id": 10066799,
+      "photographer": "Arief Setiawan",
+      "url": "https://www.pexels.com/photo/10066799/"
+    },
+    {
+      "file": "kopi.jpg",
+      "pexels_id": 10066801,
+      "photographer": "Arief Setiawan",
+      "url": "https://www.pexels.com/photo/10066801/"
+    },
+    {
+      "file": "teh.jpg",
+      "pexels_id": 27833415,
+      "photographer": "Thể Phạm",
+      "url": "https://www.pexels.com/photo/a-glass-of-chocolate-drink-sitting-on-a-table-27833415/"
+    },
+    {
+      "file": "story.jpg",
+      "pexels_id": 28399704,
+      "photographer": "gabriel bodhi",
+      "url": "https://www.pexels.com/photo/28399704/"
+    }
+  ],
+  "photo_license": "Pexels License: free to use, including commercially; attribution not required. https://www.pexels.com/license/"
 }

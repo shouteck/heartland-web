@@ -2,7 +2,7 @@
 
 One-page, mobile-first websites for Singapore neighbourhood shops (hawker stalls,
 salons, tuition centres). Plain HTML and CSS in one file per shop, no build tools,
-no paid services, no outside fonts or scripts, so pages load fast on any phone.
+no paid services and no scripts beyond a few lines for the open-now badge.
 
 **This repository is public.** It holds only the template, the made-up sample and
 previews that the owner has approved for publishing. Real shop data, the lead list,
@@ -13,7 +13,7 @@ the tracker and email drafts live in the private `heartland-web-leads` repositor
 - `template/page.html`: the page design, with `{{PLACEHOLDERS}}`.
 - `scripts/build.py`: fills the template from a shop folder (Python 3, standard library only).
 - `shops/<slug>/shop.json` + `shops/<slug>/photos/`: one folder per shop.
-- `site/`: the built pages. GitHub Pages serves this folder.
+- `docs/`: the built pages. GitHub Pages serves this folder straight from the `main` branch.
 
 ## Build a page
 
@@ -21,7 +21,7 @@ the tracker and email drafts live in the private `heartland-web-leads` repositor
 python3 scripts/build.py shops/sample-sunrise-kopi
 ```
 
-Open `site/sample-sunrise-kopi/index.html` in a browser.
+Open `docs/sample-sunrise-kopi/index.html` in a browser.
 Add `--live` for the paid version (no preview banner, search engines allowed).
 
 ## shop.json fields
@@ -35,17 +35,28 @@ Add `--live` for the paid version (no preview banner, search engines allowed).
 | phone, whatsapp, whatsapp_message | no | `+65 ...`; buttons appear only when given |
 | about (list), highlights (list) | no | |
 | items_title, items (`name`, `price`) | no | menu, services or class list |
-| photos (`file`, `alt`, `caption`) | no | first photo is the big header picture |
+| photos (`file`, `alt`, `caption`, `price`, `note`) | no | first photo is the big header picture; the next three with a caption become the Top picks cards |
+| story_photo, final_photo (`file`, `alt`) | no | picture beside the story, and behind the closing button |
+| theme (`deep`, `accent`, `warm`, `paper`) | no | colours |
+| facts (`big`, `small`) | no | proof strip under the header |
+| about_title, picks_title, picks_intro, items_heading, final_title, final_text, whatsapp_label | no | headings and button text |
+| photo_credits, photo_sources, photo_license | no | where each photo came from |
 | rating, review_count, rating_source, reviews (`author`, `stars`, `text`, `source`) | no | short quotes only, with the reviewer's name and source |
 | hours_note, footer_note, map_query | no | |
 
 ## Publishing (free)
 
-GitHub Pages, from the `site/` folder of this public repository:
-Settings > Pages > Source: **GitHub Actions**.
-The workflow in `.github/workflows/pages.yml`
-then publishes the `site/` folder on every push to `main`. Pages then live at
-`https://shouteck.github.io/heartland-web/<slug>/`.
+GitHub Pages straight from this public repository, with no workflow file:
+Settings > Pages > Build and deployment > Source: **Deploy from a branch**,
+Branch: **main**, Folder: **/docs**, then Save.
+Pages then live at `https://shouteck.github.io/heartland-web/<slug>/`.
+`docs/.nojekyll` makes GitHub serve the files as they are.
 
 Every preview carries a `noindex` tag so it stays out of search results until the
 shop pays and goes live on its own domain.
+
+## Photos in the sample
+
+The sample uses free stock photos from Pexels (Pexels License: free to use, including
+commercially, attribution not required). Each file's photographer and source page are
+listed under `photo_sources` in `shops/sample-sunrise-kopi/shop.json`.

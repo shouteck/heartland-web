@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunrise Kopi &amp; Toast | Kopitiam stall in Sample Town</title>
+<meta name="description" content="Family-run kopitiam stall serving charcoal kaya toast, soft-boiled eggs and kopi from 6am. (Sample site.)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --deep:#14352b;--accent:#c2410c;--warm:#f6c453;--paper:#f7f3ea;
+  --ink:#1b1a17;--muted:#5f5a51;--line:#e4ddcf;--card:#fffdf8;
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Inter",system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;
+  --r:18px;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.6 var(--sans);-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:1160px;margin:0 auto;padding:0 22px}
+h1,h2,h3{font-family:var(--serif);font-weight:700;letter-spacing:-.01em;line-height:1.08;margin:0}
+h2{font-size:clamp(30px,4vw,46px)}
+.eyebrow{font:600 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--accent);margin:0 0 14px}
+section{padding:88px 0}
+.svg{width:18px;height:18px;flex:none}
+.btn svg{width:18px;height:18px;flex:none}
+
+/* preview strip */
+.preview{background:var(--ink);color:#f4efe4;text-align:center;font-size:13px;padding:8px 16px}
+
+/* top bar */
+header.top{position:sticky;top:0;z-index:30;background:rgba(255,253,248,.92);backdrop-filter:saturate(1.4) blur(10px);border-bottom:1px solid var(--line)}
+header.top .wrap{display:flex;align-items:center;gap:28px;height:64px}
+.brand{font:700 21px/1 var(--serif);text-decoration:none;color:var(--deep);white-space:nowrap}
+header nav{display:flex;gap:22px;margin-left:auto;font-size:14px;font-weight:500}
+header nav a{text-decoration:none;color:var(--muted)}
+header nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;background:var(--accent);color:#fff;text-decoration:none;font-weight:600;font-size:14px;padding:10px 18px;border-radius:999px;white-space:nowrap}
+.pill:hover{filter:brightness(1.08)}
+
+/* hero */
+.hero{position:relative;min-height:min(86vh,760px);display:flex;align-items:flex-end;color:#fff;overflow:hidden;background:var(--deep)}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero:after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(10,14,12,.82) 0%,rgba(10,14,12,.55) 46%,rgba(10,14,12,.12) 100%),linear-gradient(0deg,rgba(10,14,12,.55),transparent 45%)}
+.hero .wrap{position:relative;z-index:1;width:100%;display:grid;grid-template-columns:1.25fr .85fr;gap:40px;align-items:end;padding-top:90px;padding-bottom:64px}
+.hero .eyebrow{color:var(--warm)}
+.hero h1{font-size:clamp(44px,7vw,84px);margin-bottom:18px}
+.hero .tag{font-size:clamp(17px,1.6vw,20px);line-height:1.5;max-width:34ch;color:rgba(255,255,255,.9);margin:0 0 30px}
+.ctas{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:10px;text-decoration:none;font-weight:600;font-size:16px;padding:15px 24px;border-radius:999px;transition:transform .15s,filter .15s}
+.btn:hover{transform:translateY(-1px)}
+.btn-main{background:var(--accent);color:#fff;box-shadow:0 10px 28px rgba(0,0,0,.28)}
+.btn-light{background:rgba(255,255,255,.14);color:#fff;border:1px solid rgba(255,255,255,.45);backdrop-filter:blur(4px)}
+.btn-dark{background:var(--deep);color:#fff}
+.btn-line{border:1.5px solid var(--deep);color:var(--deep)}
+
+/* info card (overlaid on hero) */
+.info{background:var(--card);color:var(--ink);border-radius:var(--r);padding:24px 24px 20px;box-shadow:0 24px 60px rgba(0,0,0,.35)}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:14px;padding:6px 12px;border-radius:999px;background:#eee;color:#555}
+.status:before{content:"";width:8px;height:8px;border-radius:50%;background:currentColor}
+.status.open{background:#e3f4e8;color:#17703a}
+.status.closed{background:#fbe9e4;color:#a2361b}
+.info dl{margin:16px 0 0;display:grid;gap:12px}
+.info dt{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.info dd{margin:2px 0 0;font-size:15px;line-height:1.45}
+.info .rate{display:flex;align-items:center;gap:8px;font-weight:600}
+.stars{color:#e0a100;letter-spacing:1px}
+.info a.more{display:inline-block;margin-top:14px;font-weight:600;font-size:14px;color:var(--accent);text-decoration:none}
+
+/* proof strip */
+.facts{background:var(--deep);color:#fff}
+.facts ul{list-style:none;margin:0 auto;padding:26px 22px;max-width:1160px;display:grid;grid-template-columns:repeat(4,1fr);gap:18px}
+.facts li{display:flex;flex-direction:column;gap:2px;border-left:2px solid var(--warm);padding-left:16px}
+.facts b{font:700 28px/1.1 var(--serif)}
+.facts span{font-size:14px;color:rgba(255,255,255,.75)}
+
+/* top picks */
+.head{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-bottom:34px}
+.head p{margin:0;color:var(--muted);max-width:40ch}
+.picks{display:grid;grid-template-columns:repeat(3,1fr);gap:22px}
+.pick{margin:0;background:var(--card);border-radius:var(--r);overflow:hidden;border:1px solid var(--line);display:flex;flex-direction:column}
+.pick .ph{aspect-ratio:4/5;overflow:hidden;background:#d9d2c3}
+.pick img{width:100%;height:100%;object-fit:cover;transition:transform .5s}
+.pick:hover img{transform:scale(1.04)}
+.pick figcaption{padding:18px 20px 20px;display:grid;grid-template-columns:1fr auto;gap:4px 12px}
+.pick h3{font-size:21px}
+.pick .price{font:700 19px/1.1 var(--serif);color:var(--accent)}
+.pick p{grid-column:1/-1;margin:0;color:var(--muted);font-size:14.5px}
+
+/* story */
+.story{background:var(--card);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+.story .wrap{display:grid;grid-template-columns:1.05fr 1fr;gap:64px;align-items:center}
+.story .ph{border-radius:var(--r);overflow:hidden;aspect-ratio:5/4}
+.story .ph img{width:100%;height:100%;object-fit:cover}
+.story h2{margin-bottom:20px}
+.story p.lead{font-size:18px;color:#3c3830;margin:0 0 14px}
+.chips{list-style:none;padding:0;margin:24px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{background:var(--paper);border:1px solid var(--line);padding:7px 14px;border-radius:999px;font-size:14px;font-weight:500}
+
+/* menu */
+.menu-wrap{display:grid;grid-template-columns:.8fr 1.6fr;gap:56px}
+.menu-wrap aside p{color:var(--muted);margin:14px 0 22px}
+.menu{list-style:none;margin:0;padding:0;columns:2;column-gap:44px}
+.menu li{break-inside:avoid;display:flex;align-items:baseline;gap:10px;padding:14px 0;border-bottom:1px solid var(--line)}
+.menu .n{font-weight:600}
+.menu .n small{display:block;font-weight:400;color:var(--muted);font-size:14px;margin-top:2px}
+.menu i{flex:1;border-bottom:1.5px dotted #c9c0ad;transform:translateY(-5px);min-width:16px}
+.menu b{font:700 17px/1 var(--serif);color:var(--deep)}
+
+/* reviews */
+.reviews{background:var(--deep);color:#fff}
+.reviews .eyebrow{color:var(--warm)}
+.revs{display:grid;grid-template-columns:.75fr 2fr;gap:44px;align-items:start;margin-top:10px}
+.score b{display:block;font:700 92px/1 var(--serif)}
+.score .stars{font-size:22px}
+.score p{color:rgba(255,255,255,.72);margin:8px 0 0}
+.quotes{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.quotes blockquote{margin:0;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.14);border-radius:var(--r);padding:22px}
+.quotes p{font:500 18px/1.45 var(--serif);margin:10px 0 16px}
+.quotes footer{font-size:13px;color:rgba(255,255,255,.65)}
+
+/* visit */
+.visit{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:34px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:28px}
+.panel h3{font-size:22px;margin-bottom:14px}
+#hours{width:100%;border-collapse:collapse;font-size:16px}
+#hours th,#hours td{padding:10px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:400}
+#hours td{text-align:right}
+#hours tr.today th,#hours tr.today td{font-weight:700;color:var(--deep)}
+#hours tr.today th:after{content:"Today";margin-left:10px;font-size:11px;letter-spacing:.1em;text-transform:uppercase;background:var(--warm);color:var(--ink);padding:3px 8px;border-radius:999px;vertical-align:2px}
+.note{color:var(--muted);font-size:14px;margin:14px 0 0}
+.addr{font-size:20px;line-height:1.45;margin:0 0 22px;font-family:var(--serif)}
+.panel .ctas .btn{font-size:15px;padding:13px 20px}
+
+/* closing call to action */
+.final{position:relative;color:#fff;text-align:center;padding:110px 0;overflow:hidden;background:var(--deep)}
+.final>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:.32}
+.final .wrap{position:relative}
+.final h2{font-size:clamp(34px,5vw,58px);margin-bottom:14px}
+.final p{font-size:18px;color:rgba(255,255,255,.85);margin:0 0 30px}
+.final .ctas{justify-content:center}
+
+footer.site{background:#121412;color:#b9b4a8;font-size:14px;padding:34px 0 40px}
+footer.site .wrap{display:flex;justify-content:space-between;gap:24px;flex-wrap:wrap}
+footer.site strong{display:block;color:#fff;font:700 18px/1.3 var(--serif);margin-bottom:4px}
+footer.site .credit{color:#8d887c;font-size:12.5px;margin-top:6px}
+
+/* mobile action bar */
+.bar{display:none}
+@media (max-width:900px){
+  header nav{display:none}
+  header.top .wrap{justify-content:space-between}
+  .hero{min-height:auto}
+  .hero .wrap{grid-template-columns:1fr;padding-top:160px;padding-bottom:28px;gap:26px}
+  .hero:after{background:linear-gradient(0deg,rgba(10,14,12,.9) 0%,rgba(10,14,12,.55) 55%,rgba(10,14,12,.2) 100%)}
+  .facts ul{grid-template-columns:repeat(2,1fr)}
+  .picks{grid-template-columns:1fr 1fr}
+  .story .wrap,.menu-wrap,.revs,.visit{grid-template-columns:1fr;gap:30px}
+  .quotes{grid-template-columns:1fr}
+  .menu{columns:1}
+  section{padding:64px 0}
+  .head{display:block}.head p{margin-top:10px}
+  .bar{display:flex;position:fixed;left:12px;right:12px;bottom:12px;z-index:40;background:var(--card);border:1px solid var(--line);border-radius:999px;box-shadow:0 12px 32px rgba(0,0,0,.22);padding:6px;gap:6px}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;font-weight:600;font-size:14px;padding:11px 6px;border-radius:999px;color:var(--deep)}
+  .bar a:first-child{background:var(--accent);color:#fff}
+  .bar svg{width:17px;height:17px}
+  footer.site{padding-bottom:110px}
+}
+@media (max-width:560px){
+  .picks{grid-template-columns:1fr}
+  .pick .ph{aspect-ratio:4/3}
+  .hero .pill-top{display:none}
+  .btn{width:100%;justify-content:center}
+}
+</style>
+</head>
+<body>
+<div class="preview">Preview made for Sunrise Kopi &amp; Toast by Heartland Web. Not live yet.</div>
+<header class="top"><div class="wrap">
+  <a class="brand" href="#">Sunrise Kopi &amp; Toast</a>
+  <nav aria-label="Sections"><a href="#favourites">Top picks</a><a href="#about">Our story</a><a href="#menu">Menu</a><a href="#reviews">Reviews</a><a href="#visit">Visit</a></nav>
+  <a class="pill" href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp</a>
+</div></header>
+<main>
+  <section class="hero" style="padding:0">
+    <img src="photos/hero.jpg" alt="A kopitiam breakfast spread with toast, kuih, nasi lemak and pulled tea" fetchpriority="high" width="1394" height="864">
+    <div class="wrap">
+      <div>
+        <p class="eyebrow">Kopitiam stall · Sample Town</p>
+        <h1>Sunrise Kopi &amp; Toast</h1>
+        <p class="tag">Charcoal kaya toast, soft-boiled eggs and thick kopi, made the same way since 1987.</p>
+        <div class="ctas"><a class="btn btn-main" href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Order on WhatsApp</a><a class="btn btn-light" href="#menu">See the menu</a></div>
+      </div>
+      <aside class="info" aria-label="Opening hours and location">
+        <span id="status" class="status"><span id="status-text">Opening hours</span></span>
+        <dl>
+          <div><dt>Today</dt><dd id="today-hours">See hours below</dd></div>
+          <div><dt>Find us</dt><dd>Blk 000 Sample Avenue 1, #01-00 Sample Food Centre, Singapore 000000</dd></div>
+          <div><dt>Rated</dt><dd class="rate"><span class="stars" aria-hidden="true">★★★★★</span>4.7 · 312 Google reviews</dd></div>
+        </dl>
+        <a class="more" href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Food%20Centre%20Singapore" target="_blank" rel="noopener">Get directions →</a>
+      </aside>
+    </div>
+  </section>
+  <div class="facts"><ul><li><b>4.7★</b><span>312 Google reviews</span></li><li><b>Since 1987</b><span>Same family, same stall</span></li><li><b>6am</b><span>Charcoal lit every morning</span></li><li><b>$4.80</b><span>Full kaya toast set</span></li></ul></div>
+  <section id="favourites"><div class="wrap"><div class="head"><div><p class="eyebrow">Top picks</p><h2>What people come back for</h2></div><p>Most mornings these three sell out first, so come early on weekends.</p></div><div class="picks"><figure class="pick"><div class="ph"><img src="photos/kaya-toast.jpg" alt="Kaya toast on a plate next to a cup of kopi" loading="lazy" width="640" height="800"></div><figcaption><h3>Charcoal kaya toast</h3><span class="price">$1.80</span><p>Thin, crisp and smoky, with cold butter. Best with a kopi.</p></figcaption></figure><figure class="pick"><div class="ph"><img src="photos/kopi.jpg" alt="A cup of black kopi in a floral kopitiam cup" loading="lazy" width="640" height="800"></div><figcaption><h3>Kopi, pulled to order</h3><span class="price">$1.50</span><p>Siew dai, gao or kosong. Tell Mei how you like it.</p></figcaption></figure><figure class="pick"><div class="ph"><img src="photos/teh.jpg" alt="A frothy glass of iced pulled tea" loading="lazy" width="640" height="800"></div><figcaption><h3>Teh tarik peng</h3><span class="price">$2.20</span><p>Pulled high for a thick foam, then poured over ice.</p></figcaption></figure></div></div></section>
+  <section id="about" class="story"><div class="wrap"><div class="ph"><img src="photos/story.jpg" alt="A bowl of curry mee beside mahjong tiles and a kopitiam cup" loading="lazy" width="1200" height="744"></div><div><p class="eyebrow">Our story</p><h2>Three generations, one charcoal stove</h2><p class="lead">Uncle Tan lights the charcoal at 5am every morning, the same as his father did when the stall opened in 1987. His daughter Mei now runs the kopi side.</p><p class="lead">The kaya is cooked here in small batches every two days, with pandan from the pots behind the stall. Most regulars have the same order every day, and Uncle usually starts it before they reach the counter.</p><ul class="chips"><li>Charcoal grilled</li><li>Kaya made in-house</li><li>Halal ingredients</li><li>PayNow accepted</li><li>Takeaway OK</li></ul></div></div></section>
+  <section id="menu"><div class="wrap menu-wrap"><aside><p class="eyebrow">Menu</p><h2>Breakfast, all day till 2pm</h2><p>Prices in Singapore dollars. PayNow and cash accepted.</p><a class="btn btn-dark" href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Order on WhatsApp</a></aside><ul class="menu"><li><span class="n">Kaya butter toast set<small>Toast, 2 soft-boiled eggs, kopi or teh</small></span><i></i><b>$4.80</b></li><li><span class="n">Charcoal kaya toast<small>Thin and crisp, cold butter</small></span><i></i><b>$1.80</b></li><li><span class="n">Steamed bread with kaya</span><i></i><b>$2.00</b></li><li><span class="n">Soft-boiled eggs (2)</span><i></i><b>$1.60</b></li><li><span class="n">Kopi / Teh<small>Siew dai, gao, kosong: just ask</small></span><i></i><b>$1.50</b></li><li><span class="n">Kopi peng / Teh peng</span><i></i><b>$1.90</b></li><li><span class="n">Milo dinosaur</span><i></i><b>$2.80</b></li><li><span class="n">Teh tarik peng<small>Pulled tea over ice</small></span><i></i><b>$2.20</b></li><li><span class="n">Curry mee<small>Weekends only, till sold out</small></span><i></i><b>$4.50</b></li></ul></div></section>
+  <section id="reviews" class="reviews"><div class="wrap"><p class="eyebrow">Reviews</p><h2>What regulars say</h2><div class="revs"><div class="score"><b>4.7</b><span class="stars" aria-hidden="true">★★★★★</span><p>from 312 Google reviews</p></div><div class="quotes"><blockquote><span class="stars" aria-hidden="true">★★★★★</span><p>“Best kaya toast in the estate. The charcoal smell makes all the difference.”</p><footer>Sample reviewer · Sample review</footer></blockquote><blockquote><span class="stars" aria-hidden="true">★★★★★</span><p>“Queue moves fast, uncle remembers my order. Kopi siew dai is perfect.”</p><footer>Sample reviewer · Sample review</footer></blockquote><blockquote><span class="stars" aria-hidden="true">★★★★☆</span><p>“Come before 9am on weekends or the toast runs out.”</p><footer>Sample reviewer · Sample review</footer></blockquote></div></div></div></section>
+  <section id="visit"><div class="wrap">
+    <p class="eyebrow">Visit</p>
+    <h2>Come by</h2>
+    <div class="visit">
+      <div class="panel">
+        <h3>Opening hours</h3>
+        <table id="hours"><tr data-day="0"><th>Monday</th><td>6am - 2pm</td></tr><tr data-day="1"><th>Tuesday</th><td>6am - 2pm</td></tr><tr data-day="2"><th>Wednesday</th><td>Closed</td></tr><tr data-day="3"><th>Thursday</th><td>6am - 2pm</td></tr><tr data-day="4"><th>Friday</th><td>6am - 2pm</td></tr><tr data-day="5"><th>Saturday</th><td>6am - 3pm</td></tr><tr data-day="6"><th>Sunday</th><td>6am - 3pm</td></tr></table>
+        <p class="note">Closed on the eve and first two days of Chinese New Year.</p>
+      </div>
+      <div class="panel">
+        <h3>Where to find us</h3>
+        <p class="addr">Blk 000 Sample Avenue 1, #01-00 Sample Food Centre, Singapore 000000</p>
+        <div class="ctas">
+          <a class="btn btn-dark" href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Food%20Centre%20Singapore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Get directions</a>
+          <a class="btn btn-line" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>+65 6000 0000</a>
+        </div>
+      </div>
+    </div>
+  </div></section>
+  <section class="final"><img src="photos/kaya-toast.jpg" alt="" loading="lazy"><div class="wrap"><h2>Your table&#x27;s ready at 6am</h2><p>Message us your order and it&#x27;ll be waiting when you arrive.</p><div class="ctas"><a class="btn btn-main" href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>Order on WhatsApp</a></div></div></section>
+</main>
+<footer class="site"><div class="wrap">
+  <div><strong>Sunrise Kopi &amp; Toast</strong>Blk 000 Sample Avenue 1, #01-00 Sample Food Centre, Singapore 000000</div>
+  <div>Sample site: the shop, address, numbers and reviews are made up.<br>Website by Heartland Web<div class="credit">Photos: Aqeel Haqimie, Arief Setiawan, Thể Phạm, gabriel bodhi on Pexels</div></div>
+</div></footer>
+<nav class="bar" aria-label="Quick actions"><a href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F"><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp</a><a href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Food%20Centre%20Singapore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a></nav>
+<script>
+{
+  const hours={"0": "6am - 2pm", "1": "6am - 2pm", "2": "Closed", "3": "6am - 2pm", "4": "6am - 2pm", "5": "6am - 3pm", "6": "6am - 3pm"};
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const row=document.querySelector('#hours tr[data-day="'+idx+'"]');
+  if(row)row.className="today";
+  const mins=s=>{const m=s.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let open=false,closes="";
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const a=mins(p[0]);let b=mins(p[1]);if(a===null||b===null)return;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  const el=document.getElementById("status"),txt=document.getElementById("status-text");
+  document.getElementById("today-hours").textContent=today;
+  if(/closed/i.test(today)){el.className="status closed";txt.textContent="Closed today"}
+  else if(open){el.className="status open";txt.textContent="Open now · until "+closes}
+  else{el.className="status closed";txt.textContent="Closed now"}
+}
+</script>
+</body>
+</html>
