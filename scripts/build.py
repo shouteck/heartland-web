@@ -61,6 +61,7 @@ ICONS = {
     "wa": '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>',
     "call": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>',
     "pin": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+    "mail": '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3.5 6.5 8.5 7 8.5-7"/></svg>',
 }
 
 
@@ -905,13 +906,18 @@ def render_service(shop, preview, template):
         buttons += f'<a class="btn btn-ghost" href="{esc(call_url)}">{ICONS["call"]}Call {esc(phone)}</a>'
     elif first == call_url and wa_url:
         buttons += f'<a class="btn btn-ghost" href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp us</a>'
+    elif first == call_url and mail_url:  # no WhatsApp: email is the second way in
+        buttons += f'<a class="btn btn-ghost" href="{esc(mail_url)}">{ICONS["mail"]}Email us</a>'
     top_cta = (f'<a class="pill" href="{esc(first)}">{main_icon}{esc(shop.get("top_label") or (wa_show if first == wa_url else phone))}</a>'
                if first else "")
 
     def chat_link(msg):
+        hi = shop.get("short_name") or name
         if wa_url and msg:
-            hi = shop.get("short_name") or name
             return f"https://wa.me/{digits(shop['whatsapp'])}?text={quote(f'Hi {hi}, {msg}')}"
+        if not wa_url and mail_url and msg:  # no WhatsApp: the tile opens an email with the problem written
+            subject = quote(shop.get("email_subject", "Enquiry"))
+            return f"mailto:{shop['email']}?subject={subject}&body={quote(f'Hi {hi}, {msg}')}"
         return wa_url or call_url or mail_url
 
     # Picker: each tile opens WhatsApp with the problem already typed, or the main contact.
@@ -921,8 +927,11 @@ def render_service(shop, preview, template):
         lis = "".join(
             f'<li><a href="{esc(chat_link(p.get("message", "")))}"><span class="ic">{line_icon(p.get("icon", "drop"), "1.7")}</span>'
             f'<span>{esc(p["name"])}</span></a></li>' for p in items[:9])
-        note = shop.get("pick_note") or ("Tap one to send us a WhatsApp message." if wa_url else f"Tap one to call {phone}.")
-        pick = (f'<div class="pick" id="pick"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2>'
+        note = shop.get("pick_note") or ("Tap one to send us a WhatsApp message." if wa_url
+                                         else "Tap one and an email opens with your message ready to send." if mail_url
+                                         else f"Tap one to call {phone}.")
+        few = " few" if (not is_aircon and len(items[:9]) <= 6) else ""
+        pick = (f'<div class="pick{few}" id="pick"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2>'
                 f'<ul style="--n:{len(items[:9])}">{lis}</ul><p>{esc(note)}</p></div>')
 
     rating, count, source, rline = review_parts(shop)
@@ -961,6 +970,15 @@ def render_service(shop, preview, template):
         prices_html = (f'<section class="prices" id="prices"><div class="wrap"><div class="head"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>{intro}</div>'
                        f'<div class="ptables">{cards}</div>{pnote}</div></section>')
         nav.append('<a href="#prices">Prices</a>')
+    elif shop.get("quote_card"):
+        # No published prices: a card that lists what to ask a quote for.
+        qc = shop["quote_card"]
+        tick = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>'
+        items = "".join(f"<li>{tick}<span>{esc(i)}</span></li>" for i in qc.get("items", []))
+        qbtn = f'<a class="btn btn-main" href="{esc(first)}">{main_icon}{esc(qc.get("button", main_label))}</a>' if first else ""
+        price_card = (f'<div class="pcard qcard"><p class="pk">{esc(qc.get("kicker", "Ask us for a quote"))}</p>'
+                      f'<h2>{esc(qc.get("title", "What we can quote for"))}</h2><ul class="qlist">{items}</ul>'
+                      + (f'<p class="pn">{esc(qc["note"])}</p>' if qc.get("note") else "") + qbtn + "</div>")
 
     services_html = ""
     cards = shop.get("service_cards", [])
