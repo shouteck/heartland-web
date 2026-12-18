@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{ROBOTS}}
+<meta property="og:title" content="{{NAME}}">
+<meta property="og:description" content="{{DESCRIPTION}}">
+<meta name="theme-color" content="{{ACCENT}}">
+<style>
+:root{--accent:{{ACCENT}};--ink:#1c1917;--muted:#57534e;--line:#e7e5e4;--bg:#fafaf9;--card:#fff}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;color:var(--ink);background:var(--bg)}
+img{max-width:100%;display:block}
+a{color:var(--accent)}
+.preview{background:#1c1917;color:#fafaf9;font-size:13px;text-align:center;padding:8px 14px}
+.hero{position:relative;min-height:62vh;display:flex;align-items:flex-end;color:#fff;background:#292524}
+.hero img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.05) 30%,rgba(0,0,0,.78))}
+.hero-in{position:relative;z-index:1;padding:28px 20px 24px;width:100%;max-width:760px;margin:0 auto}
+.tag{display:inline-block;font-size:13px;letter-spacing:.04em;text-transform:uppercase;background:var(--accent);padding:4px 10px;border-radius:999px}
+h1{font-size:clamp(32px,9vw,52px);line-height:1.08;margin:12px 0 8px}
+.tagline{font-size:18px;margin:0 0 14px;opacity:.95}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600;font-size:15px;background:rgba(255,255,255,.14);padding:6px 12px;border-radius:10px;backdrop-filter:blur(4px)}
+.dot{width:9px;height:9px;border-radius:50%;background:#a8a29e}
+.open .dot{background:#22c55e}.closed .dot{background:#ef4444}
+.actions{display:flex;flex-wrap:wrap;gap:10px;padding:16px 20px;max-width:760px;margin:0 auto}
+.btn{flex:1 1 140px;text-align:center;text-decoration:none;font-weight:600;padding:13px 16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink)}
+.btn-main{background:var(--accent);border-color:var(--accent);color:#fff}
+main{max-width:760px;margin:0 auto;padding:0 20px 24px}
+section{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:20px;margin:14px 0}
+h2{font-size:20px;margin:0 0 12px}
+section p{margin:0 0 10px;color:var(--muted)}
+.chips{list-style:none;padding:0;margin:12px 0 0;display:flex;flex-wrap:wrap;gap:8px}
+.chips li{font-size:14px;padding:6px 12px;border-radius:999px;background:var(--bg);border:1px solid var(--line)}
+.menu{list-style:none;margin:0;padding:0}
+.menu li{display:flex;align-items:baseline;gap:8px;padding:8px 0;border-bottom:1px dashed var(--line)}
+.menu li:last-child{border-bottom:0}
+.menu .dots{flex:1}
+.gallery{display:grid;grid-auto-flow:column;grid-auto-columns:78%;gap:10px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:6px}
+.gallery figure{margin:0;scroll-snap-align:start}
+.gallery img{border-radius:12px;aspect-ratio:4/3;object-fit:cover;width:100%;height:auto}
+figcaption{font-size:13px;color:var(--muted);margin-top:6px}
+table{width:100%;border-collapse:collapse}
+th,td{text-align:left;padding:8px 0;border-bottom:1px solid var(--line);font-weight:400}
+td{text-align:right}
+tr.today th,tr.today td{font-weight:700;color:var(--accent)}
+.note{font-size:14px;margin-top:10px}
+.rating{font-size:15px}
+.stars{color:#f59e0b;letter-spacing:1px}
+.reviews{display:grid;gap:10px}
+blockquote{margin:0;padding:14px 16px;border-radius:12px;background:var(--bg);border:1px solid var(--line)}
+blockquote p{color:var(--ink);margin:0 0 8px}
+blockquote footer{font-size:13px;color:var(--muted)}
+.addr{font-size:17px;color:var(--ink)}
+footer.site{text-align:center;font-size:13px;color:var(--muted);padding:20px}
+footer.site a{color:var(--muted)}
+@media(min-width:720px){.gallery{grid-auto-flow:row;grid-template-columns:repeat(3,1fr)}.hero{min-height:56vh}}
+</style>
+</head>
+<body>
+{{BANNER}}
+<header class="hero">
+  <img src="{{HERO}}" alt="{{HERO_ALT}}" fetchpriority="high">
+  <div class="hero-in">
+    <span class="tag">{{CATEGORY}}</span>
+    <h1>{{NAME}}</h1>
+    <p class="tagline">{{TAGLINE}}</p>
+    <span class="status" id="status"><span class="dot"></span><span id="status-text">See opening hours</span></span>
+  </div>
+</header>
+<nav class="actions">{{BUTTONS}}</nav>
+<main>
+  <section>
+    <h2>About us</h2>
+    {{ABOUT}}
+    {{HIGHLIGHTS}}
+  </section>
+  {{ITEMS}}
+  {{GALLERY}}
+  <section>
+    <h2>Opening hours</h2>
+    <table id="hours">{{HOUR_ROWS}}</table>
+    <p class="note">{{HOURS_NOTE}}</p>
+  </section>
+  {{REVIEWS}}
+  <section>
+    <h2>Find us</h2>
+    <p class="addr">{{ADDRESS}}</p>
+    <a class="btn btn-main" style="display:block" href="{{MAP_URL}}" target="_blank" rel="noopener">Open in Google Maps</a>
+  </section>
+</main>
+<footer class="site">© {{NAME}}. {{FOOTER_EXTRA}}<br>Site by Heartland Web</footer>
+<script>
+(function(){
+  var hours={{HOURS_JSON}};
+  // Day and time in Singapore, whatever the visitor's own clock says.
+  var parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  var get=function(t){for(var i=0;i<parts.length;i++)if(parts[i].type===t)return parts[i].value};
+  var idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  var now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  var row=document.querySelector('#hours tr[data-day="'+idx+'"]');if(row)row.className="today";
+  var el=document.getElementById("status"),txt=document.getElementById("status-text");
+  function mins(s){var m=s.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);if(!m)return null;var h=+m[1],mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi}
+  var today=hours[idx]||"Closed",open=false,closes="";
+  today.split(",").forEach(function(r){var p=r.split(/[–-]/);if(p.length!==2)return;var a=mins(p[0]),b=mins(p[1]);if(a===null||b===null)return;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  if(/closed/i.test(today)){el.className="status closed";txt.textContent="Closed today"}
+  else if(open){el.className="status open";txt.textContent="Open now · closes "+closes}
+  else{el.className="status closed";txt.textContent="Closed now · today "+today}
+})();
+</script>
+</body>
+</html>
