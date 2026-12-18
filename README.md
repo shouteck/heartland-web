@@ -31,17 +31,19 @@ Add `--live` for the paid version (no preview banner, search engines allowed).
 | slug | yes | folder and URL name, e.g. `ah-hock-fishball-tampines` |
 | name, category, address | yes | |
 | hours | yes | `mon`..`sun`, e.g. `"7am - 2pm"`, `"11am - 3pm, 5pm - 9pm"` or `"Closed"` |
-| area, tagline, description, accent | no | accent is the brand colour, e.g. `#c2410c` |
+| area, tagline, description | no | |
 | phone, whatsapp, whatsapp_message | no | `+65 ...`; buttons appear only when given |
-| about (list), highlights (list) | no | |
-| items_title, items (`name`, `price`) | no | menu, services or class list |
-| photos (`file`, `alt`, `caption`, `price`, `note`) | no | first photo is the big header picture; the next three with a caption become the Top picks cards |
-| story_photo, final_photo (`file`, `alt`) | no | picture beside the story, and behind the closing button |
-| theme (`deep`, `accent`, `warm`, `paper`) | no | colours |
-| facts (`big`, `small`) | no | proof strip under the header |
-| about_title, picks_title, picks_intro, items_heading, final_title, final_text, whatsapp_label | no | headings and button text |
+| theme (`deep`, `accent`, `paper`) | no | `deep` is the header and menu board colour, `accent` the buttons; pick them from the trade (see the reference library) |
+| hero_kicker, hero_lines (list) | no | small line above the name, and the name split over lines; an `&` gets the accent colour |
+| photos (`file`, `alt`, `caption`, `price`, `note`, `position`) | no | first photo is the header picture; the next three with a caption become the "order these" tiles, the first one large |
+| story_photo or reviews_photo (`file`) | no | picture behind the big review quote |
+| about_title, about (list), highlights (list) | no | the story section |
+| items_title, items (`name`, `price`, `note`), items_note, items_foot | no | menu, services or class list, shown as a dark board |
+| picks_title, picks_intro, picks_nav, whatsapp_label, top_label, visit_title | no | headings and button text |
+| path_contact_text, path_menu_text, path_visit_text | no | the one-line hints in the three links under the header |
 | photo_credits, photo_sources, photo_license | no | where each photo came from |
-| rating, review_count, rating_source, reviews (`author`, `stars`, `text`, `source`) | no | short quotes only, with the reviewer's name and source |
+| rating, review_count, rating_source, reviews (`author`, `stars`, `text`, `source`) | no | the first review is shown big; short quotes only, with the reviewer's name |
+| place_note | no | a line on how to find the place |
 | hours_note, footer_note, map_query | no | |
 
 ## Publishing (free)

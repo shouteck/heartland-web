@@ -45,16 +45,18 @@ ICONS = {
 }
 
 
+ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg>'
+
+
 def render(shop, preview):
     missing = [k for k in REQUIRED if not shop.get(k)]
     if missing:
         sys.exit(f"shop.json is missing: {', '.join(missing)}")
 
     name = shop["name"]
-    theme = {"deep": "#173f35", "accent": "#e8a317", "warm": "#e8a317", "paper": "#f3f5f2"}
-    theme.update(shop.get("theme", {}))
-    if shop.get("accent") and "accent" not in shop.get("theme", {}):
-        theme["accent"] = shop["accent"]
+    # deep = main colour panel, accent = button and highlight colour, paper = page background
+    theme = {"deep": "#0d3a30", "accent": "#f4b400", "paper": "#f4f2ec"}
+    theme.update({k: v for k, v in shop.get("theme", {}).items() if k in theme})
     photos = shop.get("photos", [])
     map_q = shop.get("map_query") or f"{name} {shop['address']}"
     map_url = "https://www.google.com/maps/search/?api=1&query=" + quote(map_q)
@@ -65,98 +67,122 @@ def render(shop, preview):
         wa_url = f"https://wa.me/{digits(shop['whatsapp'])}?text={msg}"
     if shop.get("phone"):
         call_url = f"tel:+{digits(shop['phone'])}"
+    main_url = wa_url or call_url
+    main_label = shop.get("whatsapp_label", "WhatsApp us") if wa_url else (f"Call {shop['phone']}" if call_url else "")
+    main_icon = ICONS["wa"] if wa_url else ICONS["call"]
+    main_btn = f'<a class="btn btn-yolk" href="{esc(main_url)}">{main_icon}{esc(main_label)}</a>' if main_url else ""
 
-    # Hero buttons: the first one available is the main one.
-    buttons, bar = [], []
-    if wa_url:
-        buttons.append(f'<a class="btn btn-main" href="{esc(wa_url)}">{ICONS["wa"]}{esc(shop.get("whatsapp_label", "WhatsApp us"))}</a>')
-        bar.append(f'<a href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp</a>')
-    if call_url:
-        if not wa_url:
-            buttons.append(f'<a class="btn btn-main" href="{esc(call_url)}">{ICONS["call"]}Call {esc(shop["phone"])}</a>')
-        bar.append(f'<a href="{esc(call_url)}">{ICONS["call"]}Call</a>')
-    hero_buttons = list(buttons)
-    if shop.get("items"):
-        hero_buttons.append(f'<a class="btn btn-light" href="#menu">{esc("See the " + shop.get("items_title", "menu").lower())}</a>')
+    items = shop.get("items", [])
+    items_title = shop.get("items_title", "Menu")
+    hero_buttons = main_btn
+    if items:
+        hero_buttons += f'<a class="btn btn-line" href="#menu">See the {esc(items_title.lower())}</a>'
     else:
-        hero_buttons.append(f'<a class="btn btn-light" href="{esc(map_url)}" target="_blank" rel="noopener">{ICONS["pin"]}Directions</a>')
-    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">{ICONS["pin"]}Directions</a>')
+        hero_buttons += f'<a class="btn btn-line" href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>'
 
-    hero_img = ""
-    if photos:
-        hero_img = f'<img src="photos/{esc(photos[0]["file"])}" alt="{esc(photos[0].get("alt", name))}" fetchpriority="high" width="1394" height="864">'
-
-    # Top bar button: the main way to reach the shop.
     top_cta = ""
     if wa_url:
-        top_cta = f'<a class="pill" href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp</a>'
+        top_cta = f'<a class="pill" href="{esc(wa_url)}">{ICONS["wa"]}{esc(shop.get("top_label", "WhatsApp"))}</a>'
     elif call_url:
         top_cta = f'<a class="pill" href="{esc(call_url)}">{ICONS["call"]}Call</a>'
 
-    rating = shop.get("rating")
-    count = shop.get("review_count")
-    source = shop.get("rating_source", "Google")
-    info_rating = ""
-    if rating:
-        info_rating = (f'<div><dt>{esc(source)}</dt><dd class="rate"><span class="stars" aria-hidden="true">{stars(rating)}</span>'
-                       f'{esc(rating)}' + (f' · {esc(count)} {esc(source)} reviews' if count else "") + "</dd></div>")
+    bar = []
+    if wa_url:
+        bar.append(f'<a href="{esc(wa_url)}">WhatsApp</a>')
+    if call_url:
+        bar.append(f'<a href="{esc(call_url)}">Call</a>')
+    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>')
 
-    # Short facts, shown as one quiet row inside the story
-    facts = list(shop.get("facts", []))
-    facts_html = ""
-    if facts:
-        lis = "".join(f'<li><b>{esc(f["big"])}</b> {esc(f["small"])}</li>' for f in facts[:3])
-        facts_html = f'<ul class="facts">{lis}</ul>'
+    # Name in the hero: an "&" gets the accent colour
+    h1 = esc(name)
+    if "&amp;" in h1:
+        a, b = h1.split("&amp;", 1)
+        h1 = f"{a.strip()} <em>&amp;</em> {b.strip()}"
+    if shop.get("hero_lines"):
+        h1 = "<br>".join(esc(x) for x in shop["hero_lines"]).replace("&amp;", "<em>&amp;</em>")
+
+    hero_img = ""
+    if photos:
+        hero_img = f'<img src="photos/{esc(photos[0]["file"])}" alt="{esc(photos[0].get("alt", name))}" fetchpriority="high">'
+
+    # Three quick paths under the hero
+    paths = []
+    if main_url:
+        paths.append((main_url, shop.get("path_contact_title", "Order ahead" if wa_url else "Call us"),
+                      shop.get("path_contact_text", "WhatsApp us, we reply fast" if wa_url else shop.get("phone", ""))))
+    if items:
+        first = items[0]
+        paths.append(("#menu", f"The {items_title.lower()}", shop.get("path_menu_text", f'{first["name"]}, {first.get("price", "")}'.strip(", "))))
+    paths.append(("#visit", "Find us", shop.get("path_visit_text", shop["address"].split(",")[0])))
+    paths_html = "".join(f'<a href="{esc(u)}"><b>{esc(t)} {ARROW}</b><span>{esc(x)}</span></a>' for u, t, x in paths)
 
     nav = []
 
-    # Top picks: every photo after the hero that has a caption.
+    # Products: first pick large, the next two beside it
     picks = [p for p in photos[1:] if p.get("caption")][:3]
     picks_html = ""
     if picks:
-        cards = "".join(
-            f'<figure class="pick"><div class="ph"><img src="photos/{esc(p["file"])}" alt="{esc(p.get("alt", p["caption"]))}" loading="lazy" width="640" height="800"></div>'
-            f'<figcaption><h3>{esc(p["caption"])}</h3>' + (f'<span class="price">{esc(p["price"])}</span>' if p.get("price") else "<span></span>")
-            + (f'<p>{esc(p["note"])}</p>' if p.get("note") else "") + "</figcaption></figure>"
-            for p in picks)
-        intro = f'<p>{esc(shop["picks_intro"])}</p>' if shop.get("picks_intro") else ""
-        picks_html = (f'<section id="favourites"><div class="wrap"><div class="head"><div>'
-                      f'<h2>{esc(shop.get("picks_title", "What people come back for"))}</h2></div>{intro}</div>'
-                      f'<div class="picks">{cards}</div></div></section>')
-        nav.append('<a href="#favourites">Top picks</a>')
+        figs = []
+        for i, p in enumerate(picks):
+            cls = "big" if i == 0 else "small"
+            pos = f' style="object-position:{esc(p["position"])}"' if p.get("position") else ""
+            figs.append(
+                f'<figure class="prod {cls}"><div class="ph"><img src="photos/{esc(p["file"])}" alt="{esc(p.get("alt", p["caption"]))}" loading="lazy"{pos}></div>'
+                f'<figcaption><div><h3>{esc(p["caption"])}</h3>' + (f'<p>{esc(p["note"])}</p>' if p.get("note") else "")
+                + "</div>" + (f'<span class="price">{esc(p["price"])}</span>' if p.get("price") else "") + "</figcaption></figure>")
+        intro = f'<p>{esc(shop["picks_intro"])}</p>' if shop.get("picks_intro") else "<p></p>"
+        picks_html = (f'<section id="order"><div class="wrap"><div class="head"><h2>{esc(shop.get("picks_title", "What people come back for"))}</h2>{intro}</div>'
+                      f'<div class="products n{len(picks)}">{"".join(figs)}</div></div></section>')
+        nav.append(f'<a href="#order">{esc(shop.get("picks_nav", "Favourites"))}</a>')
 
-    # Story
+    # Reviews: one big quote over a photo, the score, then two more
+    rating = shop.get("rating")
+    count = shop.get("review_count")
+    source = shop.get("rating_source", "Google")
+    reviews = shop.get("reviews", [])
+    reviews_html = ""
+    if reviews or rating:
+        bg = shop.get("reviews_photo") or shop.get("story_photo") or (photos[0] if photos else None)
+        img = f'<img src="photos/{esc(bg["file"])}" alt="">' if bg else ""
+        big = ""
+        if reviews:
+            r0 = reviews[0]
+            big = f'<blockquote>“{esc(r0["text"])}”</blockquote><cite>{esc(r0["author"])}, on {esc(r0.get("source", source))}</cite>'
+        score = ""
+        if rating:
+            score = (f'<div class="rating"><span class="n">{esc(rating)}</span><div><div class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</div>'
+                     + (f'{esc(count)} reviews on {esc(source)}' if count else f'on {esc(source)}') + "</div></div>")
+        more = "".join(f'<div><p>“{esc(r["text"])}”</p><span>{esc(r["author"])}</span></div>' for r in reviews[1:3])
+        more_html = f'<div class="more-q">{more}</div>' if more else ""
+        reviews_html = f'<section class="band" id="reviews">{img}<div class="wrap">{big}{score}{more_html}</div></section>'
+        nav.append('<a href="#reviews">Reviews</a>')
+
     about = shop.get("about", [])
     story_html = ""
     if about:
-        story_photo = shop.get("story_photo")
-        ph = (f'<div class="ph"><img src="photos/{esc(story_photo["file"])}" alt="{esc(story_photo.get("alt", name))}" loading="lazy" width="1200" height="744"></div>'
-              if story_photo else "")
-        highlights = "".join(f"<li>{esc(h)}</li>" for h in shop.get("highlights", []))
-        chips = f'<ul class="chips">{highlights}</ul>' if highlights else ""
-        paras = "".join(f'<p class="lead">{esc(t)}</p>' for t in about)
-        story_html = (f'<section id="about" class="story"><div class="wrap">{ph}<div>'
-                      f'<h2>{esc(shop.get("about_title", "About us"))}</h2>{paras}{facts_html}{chips}</div></div></section>')
-        nav.append('<a href="#about">Our story</a>')
+        paras = "".join(f"<p>{esc(t)}</p>" for t in about)
+        tags = "".join(f"<li>{esc(h)}</li>" for h in shop.get("highlights", []))
+        tags_html = f'<ul class="tags">{tags}</ul>' if tags else ""
+        story_html = (f'<section class="story" id="story"><div class="wrap"><h2>{esc(shop.get("about_title", "About us"))}</h2>'
+                      f'<div class="body">{paras}{tags_html}</div></div></section>')
+        nav.append('<a href="#story">Our story</a>')
 
-    items = shop.get("items", [])
     items_html = ""
     if items:
-        rows = "".join(
-            f'<li><span class="n">{esc(i["name"])}' + (f'<small>{esc(i["note"])}</small>' if i.get("note") else "")
-            + f'</span><i></i><b>{esc(i.get("price", ""))}</b></li>'
-            for i in items)
-        note = f'<p>{esc(shop["items_note"])}</p>' if shop.get("items_note") else ""
-        title = shop.get("items_title", "Menu")
-        order_btn = ""
-        if wa_url:
-            order_btn = f'<a class="btn btn-dark" href="{esc(wa_url)}">{ICONS["wa"]}{esc(shop.get("whatsapp_label", "WhatsApp us"))}</a>'
-        elif call_url:
-            order_btn = f'<a class="btn btn-dark" href="{esc(call_url)}">{ICONS["call"]}Call to order</a>'
-        items_html = (f'<section id="menu"><div class="wrap menu-wrap"><aside>'
-                      f'<h2>{esc(shop.get("items_heading", "The full list"))}</h2>{note}{order_btn}</aside>'
-                      f'<ul class="menu">{rows}</ul></div></section>')
-        nav.append(f'<a href="#menu">{esc(title)}</a>')
+        rows = []
+        for i in items:
+            label = (f'<span><span class="nm">{esc(i["name"])}</span><span class="nt">{esc(i["note"])}</span></span>'
+                     if i.get("note") else f'<span class="nm">{esc(i["name"])}</span>')
+            rows.append(f'<li>{label}<span class="dots"></span><span class="pr">{esc(i.get("price", ""))}</span></li>')
+        words = items_title.split(" ", 1)
+        title = f"The <em>{esc(items_title.lower())}</em>" if len(words) == 1 else f"{esc(words[0])} <em>{esc(words[1])}</em>"
+        note = f'<p>{esc(shop["items_note"])}</p>' if shop.get("items_note") else "<p></p>"
+        foot_note = f'<p>{esc(shop["items_foot"])}</p>' if shop.get("items_foot") else "<p></p>"
+        order = f'<a class="btn btn-yolk" href="{esc(main_url)}">{esc(main_label)}</a>' if main_url else ""
+        items_html = (f'<section class="board" id="menu"><div class="wrap"><div class="head"><h2>{title}</h2>{note}</div>'
+                      f'<ul class="menu">{"".join(rows)}</ul><div class="foot">{foot_note}{order}</div></div></section>')
+        nav.append(f'<a href="#menu">{esc(items_title)}</a>')
+    nav.append('<a href="#visit">Visit</a>')
 
     hours = shop["hours"]
     hour_rows = "".join(
@@ -164,75 +190,34 @@ def render(shop, preview):
         for i, d in enumerate(DAYS))
     hours_json = json.dumps({str(i): hours.get(d, "Closed") for i, d in enumerate(DAYS)}).replace("<", "\\u003c")
 
-    reviews = shop.get("reviews", [])
-    reviews_html = ""
-    if reviews or rating:
-        score = ""
-        if rating:
-            score = (f'<div class="score"><b>{esc(rating)}</b><div><span class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</span>'
-                     + (f'<p>{esc(count)} reviews on {esc(source)}</p>' if count else f'<p>on {esc(source)}</p>') + "</div></div>")
-        cards = "".join(
-            f'<blockquote><p>“{esc(r["text"])}”</p><footer>{esc(r["author"])}</footer></blockquote>'
-            for r in reviews[:3])
-        reviews_html = (f'<section id="reviews" class="reviews"><div class="wrap">{score}'
-                        f'<div class="quotes">{cards}</div></div></section>')
-        nav.append('<a href="#reviews">Reviews</a>')
-    nav.append('<a href="#visit">Visit</a>')
-
-    place_extra = ""
-    if call_url:
-        place_extra = f'<a class="btn btn-line" href="{esc(call_url)}">{ICONS["call"]}{esc(shop["phone"])}</a>'
-
-    # Closing call to action over a photo
-    final_html = ""
-    if buttons:
-        bg = shop.get("final_photo") or (photos[0] if photos else None)
-        img = f'<img src="photos/{esc(bg["file"])}" alt="" loading="lazy">' if bg else ""
-        final_html = (f'<section class="final">{img}<div class="wrap"><h2>{esc(shop.get("final_title", "See you soon"))}</h2>'
-                      + (f'<p>{esc(shop["final_text"])}</p>' if shop.get("final_text") else "")
-                      + f'<div class="ctas">{buttons[0]}</div></div></section>')
+    place_extra = f'<a class="btn btn-line" href="{esc(call_url)}">Call {esc(shop["phone"])}</a>' if call_url else ""
+    place_note = f'<p class="sm">{esc(shop["place_note"])}</p>' if shop.get("place_note") else ""
+    address_html = "<br>".join(esc(part.strip()) for part in shop["address"].split(","))
 
     credits = shop.get("photo_credits", [])
-    credits_html = ""
-    if credits:
-        credits_html = '<div class="credit">Photos: ' + esc(", ".join(credits)) + "</div>"
+    credits_html = f'<span>Photos: {esc(", ".join(credits))}</span>' if credits else ""
+    footer_extra = f'<span>{esc(shop["footer_note"])}</span>' if shop.get("footer_note") else ""
 
-    banner = ""
-    robots = '<meta name="robots" content="noindex, nofollow">' if preview else ""
+    banner = robots = ""
     if preview:
+        robots = '<meta name="robots" content="noindex, nofollow">'
         banner = f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>'
 
     page = TEMPLATE.read_text(encoding="utf-8")
     values = {
-        "NAME": esc(name),
         "TITLE": esc(f"{name} | {shop['category']}" + (f" in {shop['area']}" if shop.get("area") else "")),
         "DESCRIPTION": esc(shop.get("description") or shop.get("tagline") or name),
-        "DEEP": esc(theme["deep"]), "ACCENT": esc(theme["accent"]),
-        "WARM": esc(theme["warm"]), "PAPER": esc(theme["paper"]),
-        "ROBOTS": robots,
-        "BANNER": banner,
-        "NAV": "".join(nav),
-        "TOP_CTA": top_cta,
-        "CATEGORY": esc(shop["category"] + (f" · {shop['area']}" if shop.get("area") else "")),
-        "TAGLINE": esc(shop.get("tagline", "")),
-        "HERO_IMG": hero_img,
-        "BUTTONS": "".join(hero_buttons),
-        "INFO_RATING": info_rating,
-        "BAR": "".join(bar),
-                "PICKS": picks_html,
-        "STORY": story_html,
-        "ITEMS": items_html,
-        "REVIEWS": reviews_html,
-        "FINAL": final_html,
-        "HOUR_ROWS": hour_rows,
-        "HOURS_JSON": hours_json,
-        "HOURS_NOTE": esc(shop.get("hours_note", "")),
-        "ADDRESS": esc(shop["address"]),
-        "MAP_URL": esc(map_url),
-        "ICON_PIN": ICONS["pin"],
-        "PLACE_EXTRA": place_extra,
-        "FOOTER_EXTRA": esc(shop.get("footer_note", "")),
-        "CREDITS": credits_html,
+        "ROBOTS": robots, "BANNER": banner,
+        "DEEP": esc(theme["deep"]), "ACCENT": esc(theme["accent"]), "PAPER": esc(theme["paper"]),
+        "NAME": esc(name), "NAV": "".join(nav), "TOP_CTA": top_cta,
+        "CATEGORY": esc(shop.get("hero_kicker") or (shop["category"] + (f" in {shop['area']}" if shop.get("area") else ""))),
+        "H1": h1, "TAGLINE": esc(shop.get("tagline", "")), "BUTTONS": hero_buttons, "HERO_IMG": hero_img,
+        "PATHS": paths_html, "PICKS": picks_html, "REVIEWS": reviews_html, "STORY": story_html, "ITEMS": items_html,
+        "VISIT_TITLE": esc(shop.get("visit_title", "Come by")),
+        "HOUR_ROWS": hour_rows, "HOURS_JSON": hours_json, "HOURS_NOTE": esc(shop.get("hours_note", "")),
+        "ADDRESS": address_html, "ADDRESS_LINE": esc(shop["address"]), "MAP_URL": esc(map_url),
+        "PLACE_EXTRA": place_extra, "PLACE_NOTE": place_note,
+        "FOOTER_EXTRA": footer_extra, "CREDITS": credits_html, "BAR": "".join(bar),
     }
     for key, val in values.items():
         page = page.replace("{{" + key + "}}", val)
