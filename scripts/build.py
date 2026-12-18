@@ -21,6 +21,8 @@ TEMPLATE = ROOT / "template" / "page.html"
 RENO_TEMPLATE = ROOT / "template" / "renovation.html"
 REPAIR_TEMPLATE = ROOT / "template" / "repair.html"
 CURTAIN_TEMPLATE = ROOT / "template" / "curtains.html"
+AIRCON_TEMPLATE = ROOT / "template" / "aircon.html"
+PEST_TEMPLATE = ROOT / "template" / "pest.html"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 DAY_NAMES = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday",
              "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
@@ -75,7 +77,13 @@ def render(shop, preview):
     if shop.get("trade") == "renovation" and shop.get("layout", "renovation") == "renovation":
         return render_renovation(shop, preview)
     # Plumbing, electrical and other call-out repair trades: phone-first layout (template/repair.html).
-    if shop.get("trade") in ("plumbing", "electrical", "repair", "aircon", "pest"):
+    # Aircon servicing: light layout with published prices as text (template/aircon.html).
+    if shop.get("trade") == "aircon":
+        return render_service(shop, preview, AIRCON_TEMPLATE)
+    # Pest control: pick-your-pest, the shop's own process and credentials (template/pest.html).
+    if shop.get("trade") == "pest":
+        return render_service(shop, preview, PEST_TEMPLATE)
+    if shop.get("trade") in ("plumbing", "electrical", "repair"):
         return render_repair(shop, preview)
     # Curtains, blinds and window furnishing: photo-led, free home measurement (template/curtains.html).
     if shop.get("trade") in ("curtains", "blinds"):
@@ -461,6 +469,32 @@ LINE_ICONS = {
     "measure": '<path d="M3 15.5 15.5 3l5.5 5.5L8.5 21Z"/><path d="M7 11.5l2 2M10 8.5l2 2M13 5.5l2 2M9.5 14l1.5 1.5M12.5 11l1.5 1.5"/>',
     "fabric": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 4v10"/>',
     "install": '<path d="M3.5 4h17"/><path d="M6 4v16c1.4 0 2.6-1.4 2.9-5.6.2-3.6.1-7.3-.4-10.4"/><path d="M14 13.5l2.5 2.5 4.5-4.5"/>',
+    # Aircon problems and services.
+    "snow": '<path d="M12 2.5v19M3.8 7.2l16.4 9.6M20.2 7.2 3.8 16.8"/><path d="M9.5 3.8 12 6l2.5-2.2M9.5 20.2 12 18l2.5 2.2"/>',
+    "leak": '<rect x="3" y="4" width="18" height="7.5" rx="2"/><path d="M6.5 8.5h11"/><path d="M8.5 14.5v2M12 15v4.5M15.5 14.5v3"/>',
+    "smell": '<path d="M7 20.5c-2.4-2.8 2.4-5.2 0-8.2s2.4-5.4 0-8.3"/><path d="M12 20.5c-2.4-2.8 2.4-5.2 0-8.2s2.4-5.4 0-8.3"/><path d="M17 20.5c-2.4-2.8 2.4-5.2 0-8.2s2.4-5.4 0-8.3"/>',
+    "noise": '<path d="M3.5 9h3.5l5-4v14l-5-4H3.5Z"/><path d="M15.5 8.5c1.7 1.9 1.7 5.1 0 7M18.5 6c3.1 3.3 3.1 8.7 0 12"/>',
+    "calendar": '<rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.7 14.6l2.3 2.3 4.3-4.3"/>',
+    "unit": '<rect x="2.5" y="4.5" width="19" height="9" rx="2"/><path d="M5.5 10.5h13"/><path d="M6.5 17.5c1.2 1.3 2.3 1.3 3.5 0s2.3-1.3 3.5 0 2.3 1.3 3.5 0"/>',
+    "gauge": '<circle cx="12" cy="13.5" r="7.5"/><path d="M12 13.5l3.6-3.6M9 3h6M12 3v3"/>',
+    "chip": '<rect x="6" y="6" width="12" height="12" rx="1.5"/><rect x="9.5" y="9.5" width="5" height="5"/><path d="M9.5 2.5V6M14.5 2.5V6M9.5 18v3.5M14.5 18v3.5M2.5 9.5H6M2.5 14.5H6M18 9.5h3.5M18 14.5h3.5"/>',
+    "sparkle": '<path d="M11 3.5l1.8 4.7 4.7 1.8-4.7 1.8L11 16.5l-1.8-4.7L4.5 10l4.7-1.8Z"/><path d="M18 14.5l.9 2.1 2.1.9-2.1.9-.9 2.1-.9-2.1-2.1-.9 2.1-.9Z"/>',
+    "building": '<path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13.5h2M15 17h2"/>',
+    # Pests and pest control steps.
+    "termite": '<ellipse cx="12" cy="7.5" rx="2.2" ry="2"/><ellipse cx="12" cy="12" rx="2.6" ry="2.4"/><ellipse cx="12" cy="17.6" rx="3" ry="3.4"/><path d="M10.5 5.8 8 3M13.5 5.8 16 3M9.5 11.5H5.5l-1.5-2M14.5 11.5h4l1.5-2M9.4 13.6 6 15.5l-1 2.5M14.6 13.6l3.4 1.9 1 2.5"/>',
+    "roach": '<ellipse cx="12" cy="14" rx="5" ry="7"/><path d="M12 7v14M10 7.5C9 5 7 3.5 4.5 3M14 7.5C15 5 17 3.5 19.5 3M7.2 11 3.5 9.5M16.8 11l3.7-1.5M7 15.5l-3.5 1M17 15.5l3.5 1M8 19.5 5.5 22M16 19.5l2.5 2.5"/>',
+    "ant": '<circle cx="12" cy="5.5" r="2"/><ellipse cx="12" cy="10.5" rx="1.8" ry="2.2"/><ellipse cx="12" cy="17" rx="3.2" ry="4"/><path d="M10.6 4.2 8.5 2M13.4 4.2 15.5 2M10.3 10 6 8.5M13.7 10l4.3-1.5M10.3 11.5l-4 2.5M13.7 11.5l4 2.5M9.5 15.5l-3.5 3M14.5 15.5l3.5 3"/>',
+    "rat": '<path d="M3 17c0-4.5 3.5-8 8.5-8 3 0 5.2 1.3 6.6 3.4L21 14l-2.2 1.2c-.6 1.1-1.8 1.8-3.3 1.8H3Z"/><circle cx="16.3" cy="9.3" r="2"/><path d="M3 17c-.5 2 .5 3.5 3 3.5h4"/>',
+    "mosquito": '<ellipse cx="12" cy="13" rx="1.6" ry="5"/><circle cx="12" cy="6.5" r="1.6"/><path d="M12 4.9V1.8M10.5 11C7.5 8 4.5 7.5 3 8.5c1 2 4 3.5 7.5 3.5M13.5 11c3-3 6-3.5 7.5-2.5-1 2-4 3.5-7.5 3.5M10.8 15.5l-4 5M13.2 15.5l4 5M10.6 13.5 5 15.5M13.4 13.5l5.6 2"/>',
+    "bedbug": '<ellipse cx="12" cy="13.5" rx="6.5" ry="6"/><path d="M9.5 7.8c.5-1.5 1.4-2.3 2.5-2.3s2 .8 2.5 2.3M5.5 13.5h13M7 17h10M5.8 11 3 9.5M18.2 11 21 9.5M5.6 15.5 2.8 17M18.4 15.5l2.8 1.5"/>',
+    "bee": '<ellipse cx="12" cy="14" rx="4.5" ry="6"/><path d="M7.6 12h8.8M7.8 16h8.4M12 8C11 5.5 8 4 5.5 5c0 2.5 2.5 4 6.5 3ZM12 8c1-2.5 4-4 6.5-3 0 2.5-2.5 4-6.5 3ZM12 20v2"/>',
+    "tick": '<circle cx="12" cy="13" r="5.5"/><circle cx="12" cy="6.2" r="1.6"/><path d="M7.2 10.5 3.5 8.5M16.8 10.5l3.7-2M6.5 13H2.8M17.5 13h3.7M7.2 15.5l-3.7 2M16.8 15.5l3.7 2M8.4 17.3l-2 3M15.6 17.3l2 3"/>',
+    "snake": '<path d="M4 19.5c0-3 3-3.8 6-3.8h4c2.5 0 3.8-1.2 3.8-3s-1.3-3-3.8-3h-4C7.5 9.7 6.3 8.5 6.3 6.8S7.6 4 10 4h6.5"/><circle cx="18.5" cy="4" r="1.8"/><path d="M4 19.5C4 20.5 4.8 21 6 21h8"/>',
+    "spray": '<path d="M8.5 9h6l1 2.5V21h-8v-9.5Z"/><path d="M9.5 9V6h4v3M13.5 6h3L18 4.5"/><path d="M19.5 7H21M19 9.5l1.3.8M19 4.5l1.3-.8"/>',
+    "search": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/>',
+    "shield": '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4"/>',
+    "home": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
+    "plan": '<rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/>',
 }
 
 
@@ -841,6 +875,190 @@ def render_curtains(shop, preview):
         "BAR": "".join(bar),
     })
     return fill(CURTAIN_TEMPLATE, values)
+
+
+# ---------------------------------------------------------------------------
+# Service layouts: aircon (template/aircon.html) and pest control (template/pest.html).
+# Both put a picker in the first screen that opens a chat with the problem already typed,
+# then show only what the shop itself publishes: prices, its own steps, its own credentials.
+
+def render_service(shop, preview, template):
+    is_aircon = template == AIRCON_TEMPLATE
+    theme = ({"deep": "#0b2545", "accent": "#2a7de1", "paper": "#f2f6fa"} if is_aircon
+             else {"deep": "#123a2e", "accent": "#f2b544", "paper": "#f5f3ee"})
+    map_url, values = common_values(shop, preview, theme)
+    name = shop["name"]
+    wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I'd like a quote.")
+    phone = shop.get("phone_display") or shop.get("phone", "")
+    wa_show = shop.get("whatsapp_display") or shop.get("whatsapp", "")
+    prefer_wa = shop.get("main", "whatsapp" if is_aircon else "call") == "whatsapp"
+    first, second = ((wa_url, call_url) if prefer_wa else (call_url, wa_url))
+    first = first or second or mail_url
+    if first == wa_url:
+        main_label, main_icon, main_short = f"WhatsApp {wa_show}", ICONS["wa"], "WhatsApp"
+    elif first == call_url:
+        main_label, main_icon, main_short = f"Call {phone}", ICONS["call"], "Call now"
+    else:
+        main_label, main_icon, main_short = "Email us", ICONS["call"], "Email"
+    buttons = f'<a class="btn btn-main" href="{esc(first)}">{main_icon}{esc(shop.get("action_label") or main_label)}</a>' if first else ""
+    if first == wa_url and call_url:
+        buttons += f'<a class="btn btn-ghost" href="{esc(call_url)}">{ICONS["call"]}Call {esc(phone)}</a>'
+    elif first == call_url and wa_url:
+        buttons += f'<a class="btn btn-ghost" href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp us</a>'
+    top_cta = (f'<a class="pill" href="{esc(first)}">{main_icon}{esc(shop.get("top_label") or (wa_show if first == wa_url else phone))}</a>'
+               if first else "")
+
+    def chat_link(msg):
+        if wa_url and msg:
+            hi = shop.get("short_name") or name
+            return f"https://wa.me/{digits(shop['whatsapp'])}?text={quote(f'Hi {hi}, {msg}')}"
+        return wa_url or call_url or mail_url
+
+    # Picker: each tile opens WhatsApp with the problem already typed, or the main contact.
+    pick = ""
+    items = shop.get("problems", [])
+    if items and first:
+        lis = "".join(
+            f'<li><a href="{esc(chat_link(p.get("message", "")))}"><span class="ic">{line_icon(p.get("icon", "drop"), "1.7")}</span>'
+            f'<span>{esc(p["name"])}</span></a></li>' for p in items[:9])
+        note = shop.get("pick_note") or ("Tap one to send us a WhatsApp message." if wa_url else f"Tap one to call {phone}.")
+        pick = (f'<div class="pick" id="pick"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2>'
+                f'<ul style="--n:{len(items[:9])}">{lis}</ul><p>{esc(note)}</p></div>')
+
+    rating, count, source, rline = review_parts(shop)
+    proof = []
+    if rating:
+        proof.append(f'<li><b>{esc(rating)} <span class="stars" aria-hidden="true">{stars(rating)}</span></b>{esc(rline)}</li>')
+    for item in shop.get("trust", []):
+        proof.append(f'<li><b>{esc(item["title"])}</b>{esc(item.get("text", ""))}</li>')
+
+    nav = []
+
+    def table(t, cls="ptable"):
+        head = ""
+        if t.get("columns"):
+            head = "<thead><tr>" + "".join(f"<th>{esc(col)}</th>" for col in t["columns"]) + "</tr></thead>"
+        rows = "".join("<tr>" + "".join(f"<td>{esc(cell)}</td>" if i else f"<th>{esc(cell)}</th>" for i, cell in enumerate(r)) + "</tr>"
+                       for r in t["rows"])
+        return f'<table class="{cls}">{head}<tbody>{rows}</tbody></table>'
+
+    # Price card for the first screen, and the full price list.
+    price_card = prices_html = ""
+    tables = shop.get("price_tables", [])
+    if tables:
+        feat = next((t for t in tables if t.get("featured")), tables[0])
+        price_card = (f'<div class="pcard"><p class="pk">{esc(shop.get("price_card_kicker", "Our published prices"))}</p>'
+                      f'<h2>{esc(feat["title"])}</h2>{table(feat)}'
+                      + (f'<p class="pn">{esc(feat["note"])}</p>' if feat.get("note") else "")
+                      + '<a class="plink" href="#prices">See every price</a></div>')
+        cards = "".join(
+            f'<div class="pt{" wide" if t.get("wide") else ""}"><h3>{esc(t["title"])}</h3>'
+            + (f'<p>{esc(t["text"])}</p>' if t.get("text") else "") + table(t)
+            + (f'<p class="pn">{esc(t["note"])}</p>' if t.get("note") else "") + "</div>"
+            for t in tables)
+        intro = f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "<p></p>"
+        pnote = f'<p class="pnote">{esc(shop["prices_note"])}</p>' if shop.get("prices_note") else ""
+        prices_html = (f'<section class="prices" id="prices"><div class="wrap"><div class="head"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>{intro}</div>'
+                       f'<div class="ptables">{cards}</div>{pnote}</div></section>')
+        nav.append('<a href="#prices">Prices</a>')
+
+    services_html = ""
+    cards = shop.get("service_cards", [])
+    if cards:
+        lis = "".join(f'<li><span class="ic">{line_icon(c.get("icon", "drop"), "1.7")}</span><h3>{esc(c["title"])}</h3>'
+                      + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "") + "</li>" for c in cards)
+        intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else "<p></p>"
+        brands = ""
+        if shop.get("brands"):
+            brands = (f'<p class="brands"><span>{esc(shop.get("brands_title", "Brands we work on"))}</span>'
+                      + "".join(f"<b>{esc(b)}</b>" for b in shop["brands"]) + "</p>")
+        services_html = (f'<section class="svc" id="services"><div class="wrap"><div class="head"><h2>{esc(shop.get("services_title", "What we do"))}</h2>{intro}</div>'
+                         f'<ul class="cards3" style="--n:{min(len(cards), 3)}">{lis}</ul>{brands}</div></section>')
+        nav.append('<a href="#services">Services</a>')
+
+    steps_html = ""
+    steps = shop.get("steps", [])
+    if steps:
+        lis = "".join(f'<li><span class="ic">{line_icon(st.get("icon", "drop"), "1.7")}</span><h3>{esc(st["title"])}</h3>'
+                      + (f'<p>{esc(st["text"])}</p>' if st.get("text") else "") + "</li>" for st in steps)
+        intro = f'<p>{esc(shop["steps_intro"])}</p>' if shop.get("steps_intro") else "<p></p>"
+        steps_html = (f'<section class="steps" id="how"><div class="wrap"><div class="head"><h2>{esc(shop.get("steps_title", "How it works"))}</h2>{intro}</div>'
+                      f'<ol style="--n:{min(len(steps), 4)}">{lis}</ol></div></section>')
+        nav.append('<a href="#how">How it works</a>')
+
+    creds_html = ""
+    if shop.get("credentials"):
+        lis = "".join(f'<li><span class="ic">{line_icon(c.get("icon", "shield"), "1.7")}</span><b>{esc(c["title"])}</b>{esc(c.get("text", ""))}</li>'
+                      for c in shop["credentials"])
+        creds_html = f'<section class="creds"><div class="wrap"><ul style="--n:{min(len(shop["credentials"]), 4)}">{lis}</ul></div></section>'
+
+    about_html = ""
+    if shop.get("about"):
+        a = shop["about"]
+        fig = ""
+        if a.get("photo"):
+            cap = f'<figcaption>{esc(a["caption"])}</figcaption>' if a.get("caption") else ""
+            fig = (f'<figure><img src="{esc(a["photo"])}" alt="{esc(a.get("alt", ""))}" width="{esc(a.get("width", 320))}" '
+                   f'height="{esc(a.get("height", 175))}" loading="lazy">{cap}</figure>')
+        paras = "".join(f"<p>{esc(t)}</p>" for t in a.get("text", []))
+        about_html = (f'<section class="about" id="about"><div class="wrap"><div class="atext"><h2>{esc(a.get("title", "About us"))}</h2>{paras}</div>{fig}</div></section>')
+        nav.append('<a href="#about">About</a>')
+
+    reviews_html = ""
+    reviews = shop.get("reviews", [])
+    if rating or reviews:
+        score = ""
+        if rating:
+            score = (f'<div class="score"><div class="n">{esc(rating)}</div><div class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</div>'
+                     f'<p>{esc(rline)}</p></div>')
+        chips = ""
+        if shop.get("review_topics"):
+            chips = '<ul class="chips">' + "".join(
+                f'<li>{esc(t["name"])}<span>{esc(t["count"])}</span></li>' if t.get("count") else f'<li>{esc(t["name"])}</li>'
+                for t in shop["review_topics"]) + "</ul>"
+        topics_label = f'<p class="tl">{esc(shop.get("topics_label", "What reviews mention most"))}</p>' if chips else ""
+        head = f'<div class="top-row">{score}<div class="topics"><h2>{esc(shop.get("reviews_title", "What customers say"))}</h2>{topics_label}{chips}</div></div>'
+        figs = "".join(f'<figure><div class="stars" aria-label="{esc(r.get("stars", 5))} out of 5">{stars(r.get("stars", 5))}</div>'
+                       f'<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["author"])}, on {esc(r.get("source", source))}</figcaption></figure>'
+                       for r in reviews[:3])
+        cards = f'<div class="quotes" style="--n:{min(len(reviews), 3)}">{figs}</div>' if reviews else ""
+        more = f'<p class="more"><a href="{esc(map_url)}" target="_blank" rel="noopener">Read all the reviews on Google Maps</a></p>' if rating else ""
+        reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{head}{cards}{more}</div></section>'
+        nav.append('<a href="#reviews">Reviews</a>')
+    nav.append('<a href="#contact">Contact</a>')
+    if not is_aircon:  # the pest page shows its steps before its services
+        order = ["#how", "#prices", "#services", "#about", "#reviews", "#contact"]
+        nav.sort(key=lambda a: next(i for i, k in enumerate(order) if k in a))
+
+    lines = []
+    if call_url:
+        lines.append(f'<li><span>Phone</span><a href="{esc(call_url)}">{esc(phone)}</a></li>')
+    for extra in shop.get("other_phones", []):
+        lines.append(f'<li><span>{esc(extra["label"])}</span><a href="tel:+{digits(extra["number"])}">{esc(extra["number"])}</a></li>')
+    if wa_url:
+        lines.append(f'<li><span>WhatsApp</span><a href="{esc(wa_url)}">{esc(wa_show)}</a></li>')
+    if mail_url:
+        lines.append(f'<li><span>Email</span><a href="{esc(mail_url)}">{esc(shop["email"])}</a></li>')
+    big = f'<a class="btn btn-main big" href="{esc(first)}">{main_icon}{esc(main_label)}</a>' if first else ""
+
+    bar = [f'<a href="{esc(first)}">{main_icon}{esc(main_short)}</a>'] if first else []
+    if first != call_url and call_url:
+        bar.append(f'<a href="{esc(call_url)}">Call</a>')
+    if first != wa_url and wa_url:
+        bar.append(f'<a href="{esc(wa_url)}">WhatsApp</a>')
+    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>')
+
+    values.update({
+        "NAV": "".join(nav), "TOP_CTA": top_cta, "BRAND": esc(shop.get("brand") or name),
+        "BRAND_SUB": f'<span>{esc(shop["brand_sub"])}</span>' if shop.get("brand_sub") else "",
+        "BUTTONS": buttons, "PICK": pick, "PRICE_CARD": price_card,
+        "PROOF": "".join(proof), "PROOF_N": str(max(len(proof), 1)),
+        "PRICES": prices_html, "SERVICES": services_html, "STEPS": steps_html, "CREDS": creds_html,
+        "ABOUT": about_html, "REVIEWS": reviews_html,
+        "CALL_KICKER": esc(shop.get("call_kicker", "Talk to us")), "CALL_TITLE": esc(shop.get("call_title", "Get in touch")),
+        "CALL_TEXT": esc(shop.get("call_text", "")), "BIG": big, "LINES": "".join(lines), "BAR": "".join(bar),
+    })
+    return fill(template, values)
 
 
 def main():

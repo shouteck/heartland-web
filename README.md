@@ -12,7 +12,9 @@ the tracker and email drafts live in the private `heartland-web-leads` repositor
 
 - `template/page.html`: the general page design, with `{{PLACEHOLDERS}}`.
 - `template/renovation.html`: renovation, interior and handyman firms (`trade: renovation`).
-- `template/repair.html`: call-out trades such as plumbers and electricians (`trade: plumbing`, `electrical`, `repair`, `aircon` or `pest`). Phone first, with a "what needs fixing?" picker.
+- `template/repair.html`: call-out trades such as plumbers and electricians (`trade: plumbing`, `electrical` or `repair`). Phone first, with a "what needs fixing?" picker.
+- `template/aircon.html`: aircon servicing (`trade: aircon`). Light layout, the shop's published prices as text tables (`price_tables`), and a picker whose tiles open WhatsApp with the problem typed (`problems[].message`).
+- `template/pest.html`: pest control (`trade: pest`). A "what are you seeing?" pest picker, `credentials`, the shop's own `steps`, `service_cards` and an `about` block with a small photo.
 - `template/curtains.html`: curtains, blinds and window furnishing (`trade: curtains` or `blinds`). Photo-led, with a free home measurement as the main offer.
 - `scripts/build.py`: fills the template from a shop folder (Python 3, standard library only).
 - `shops/<slug>/shop.json` + `shops/<slug>/photos/`: one folder per shop.
