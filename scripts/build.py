@@ -51,7 +51,7 @@ def render(shop, preview):
         sys.exit(f"shop.json is missing: {', '.join(missing)}")
 
     name = shop["name"]
-    theme = {"deep": "#14352b", "accent": "#c2410c", "warm": "#f6c453", "paper": "#f7f3ea"}
+    theme = {"deep": "#173f35", "accent": "#e8a317", "warm": "#e8a317", "paper": "#f3f5f2"}
     theme.update(shop.get("theme", {}))
     if shop.get("accent") and "accent" not in shop.get("theme", {}):
         theme["accent"] = shop["accent"]
@@ -98,17 +98,15 @@ def render(shop, preview):
     source = shop.get("rating_source", "Google")
     info_rating = ""
     if rating:
-        info_rating = (f'<div><dt>Rated</dt><dd class="rate"><span class="stars" aria-hidden="true">{stars(rating)}</span>'
+        info_rating = (f'<div><dt>{esc(source)}</dt><dd class="rate"><span class="stars" aria-hidden="true">{stars(rating)}</span>'
                        f'{esc(rating)}' + (f' · {esc(count)} {esc(source)} reviews' if count else "") + "</dd></div>")
 
-    # Proof strip
+    # Short facts, shown as one quiet row inside the story
     facts = list(shop.get("facts", []))
-    if rating and not any("review" in f.get("small", "").lower() for f in facts):
-        facts.insert(0, {"big": f"{rating}★", "small": f"{count} {source} reviews" if count else "Rating"})
     facts_html = ""
     if facts:
-        lis = "".join(f'<li><b>{esc(f["big"])}</b><span>{esc(f["small"])}</span></li>' for f in facts[:4])
-        facts_html = f'<div class="facts"><ul>{lis}</ul></div>'
+        lis = "".join(f'<li><b>{esc(f["big"])}</b> {esc(f["small"])}</li>' for f in facts[:3])
+        facts_html = f'<ul class="facts">{lis}</ul>'
 
     nav = []
 
@@ -122,7 +120,7 @@ def render(shop, preview):
             + (f'<p>{esc(p["note"])}</p>' if p.get("note") else "") + "</figcaption></figure>"
             for p in picks)
         intro = f'<p>{esc(shop["picks_intro"])}</p>' if shop.get("picks_intro") else ""
-        picks_html = (f'<section id="favourites"><div class="wrap"><div class="head"><div><p class="eyebrow">Top picks</p>'
+        picks_html = (f'<section id="favourites"><div class="wrap"><div class="head"><div>'
                       f'<h2>{esc(shop.get("picks_title", "What people come back for"))}</h2></div>{intro}</div>'
                       f'<div class="picks">{cards}</div></div></section>')
         nav.append('<a href="#favourites">Top picks</a>')
@@ -137,8 +135,8 @@ def render(shop, preview):
         highlights = "".join(f"<li>{esc(h)}</li>" for h in shop.get("highlights", []))
         chips = f'<ul class="chips">{highlights}</ul>' if highlights else ""
         paras = "".join(f'<p class="lead">{esc(t)}</p>' for t in about)
-        story_html = (f'<section id="about" class="story"><div class="wrap">{ph}<div><p class="eyebrow">Our story</p>'
-                      f'<h2>{esc(shop.get("about_title", "About us"))}</h2>{paras}{chips}</div></div></section>')
+        story_html = (f'<section id="about" class="story"><div class="wrap">{ph}<div>'
+                      f'<h2>{esc(shop.get("about_title", "About us"))}</h2>{paras}{facts_html}{chips}</div></div></section>')
         nav.append('<a href="#about">Our story</a>')
 
     items = shop.get("items", [])
@@ -155,7 +153,7 @@ def render(shop, preview):
             order_btn = f'<a class="btn btn-dark" href="{esc(wa_url)}">{ICONS["wa"]}{esc(shop.get("whatsapp_label", "WhatsApp us"))}</a>'
         elif call_url:
             order_btn = f'<a class="btn btn-dark" href="{esc(call_url)}">{ICONS["call"]}Call to order</a>'
-        items_html = (f'<section id="menu"><div class="wrap menu-wrap"><aside><p class="eyebrow">{esc(title)}</p>'
+        items_html = (f'<section id="menu"><div class="wrap menu-wrap"><aside>'
                       f'<h2>{esc(shop.get("items_heading", "The full list"))}</h2>{note}{order_btn}</aside>'
                       f'<ul class="menu">{rows}</ul></div></section>')
         nav.append(f'<a href="#menu">{esc(title)}</a>')
@@ -168,17 +166,16 @@ def render(shop, preview):
 
     reviews = shop.get("reviews", [])
     reviews_html = ""
-    if reviews:
+    if reviews or rating:
         score = ""
         if rating:
-            score = (f'<div class="score"><b>{esc(rating)}</b><span class="stars" aria-hidden="true">{stars(rating)}</span>'
-                     + (f'<p>from {esc(count)} {esc(source)} reviews</p>' if count else "") + "</div>")
+            score = (f'<div class="score"><b>{esc(rating)}</b><div><span class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</span>'
+                     + (f'<p>{esc(count)} reviews on {esc(source)}</p>' if count else f'<p>on {esc(source)}</p>') + "</div></div>")
         cards = "".join(
-            f'<blockquote><span class="stars" aria-hidden="true">{stars(r.get("stars", 5))}</span><p>“{esc(r["text"])}”</p>'
-            f'<footer>{esc(r["author"])}' + (f' · {esc(r["source"])}' if r.get("source") else "") + "</footer></blockquote>"
+            f'<blockquote><p>“{esc(r["text"])}”</p><footer>{esc(r["author"])}</footer></blockquote>'
             for r in reviews[:3])
-        reviews_html = (f'<section id="reviews" class="reviews"><div class="wrap"><p class="eyebrow">Reviews</p><h2>What regulars say</h2>'
-                        f'<div class="revs">{score}<div class="quotes">{cards}</div></div></div></section>')
+        reviews_html = (f'<section id="reviews" class="reviews"><div class="wrap">{score}'
+                        f'<div class="quotes">{cards}</div></div></section>')
         nav.append('<a href="#reviews">Reviews</a>')
     nav.append('<a href="#visit">Visit</a>')
 
@@ -203,7 +200,7 @@ def render(shop, preview):
     banner = ""
     robots = '<meta name="robots" content="noindex, nofollow">' if preview else ""
     if preview:
-        banner = f'<div class="preview">Preview made for {esc(name)} by Heartland Web. Not live yet.</div>'
+        banner = f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>'
 
     page = TEMPLATE.read_text(encoding="utf-8")
     values = {
@@ -222,8 +219,7 @@ def render(shop, preview):
         "BUTTONS": "".join(hero_buttons),
         "INFO_RATING": info_rating,
         "BAR": "".join(bar),
-        "FACTS": facts_html,
-        "PICKS": picks_html,
+                "PICKS": picks_html,
         "STORY": story_html,
         "ITEMS": items_html,
         "REVIEWS": reviews_html,

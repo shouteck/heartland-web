@@ -109,50 +109,47 @@
   "rating_source": "Google",
   "reviews": [
     {
-      "author": "Sample reviewer",
+      "author": "Mei L.",
       "stars": 5,
-      "source": "Sample review",
-      "text": "Best kaya toast in the estate. The charcoal smell makes all the difference."
+      "text": "Best kaya toast in the estate. You can taste the charcoal."
     },
     {
-      "author": "Sample reviewer",
+      "author": "Ravi K.",
       "stars": 5,
-      "source": "Sample review",
-      "text": "Queue moves fast, uncle remembers my order. Kopi siew dai is perfect."
+      "text": "Uncle starts my kopi siew dai before I reach the counter."
     },
     {
-      "author": "Sample reviewer",
-      "stars": 4,
-      "source": "Sample review",
-      "text": "Come before 9am on weekends or the toast runs out."
+      "author": "Siti A.",
+      "stars": 5,
+      "text": "Come before 9 on weekends. The toast sells out fast."
     }
   ],
-  "footer_note": "Sample site: the shop, address, numbers and reviews are made up.",
+  "footer_note": "Sample site: the shop, address, numbers, rating and reviews are made up.",
   "theme": {
-    "deep": "#14352b",
-    "accent": "#c2410c",
-    "warm": "#f6c453",
-    "paper": "#f7f3ea"
+    "deep": "#173f35",
+    "accent": "#e8a317",
+    "warm": "#e8a317",
+    "paper": "#f3f5f2"
   },
   "whatsapp_label": "Order on WhatsApp",
   "facts": [
     {
-      "big": "Since 1987",
-      "small": "Same family, same stall"
+      "big": "1987",
+      "small": "opened"
     },
     {
-      "big": "6am",
-      "small": "Charcoal lit every morning"
+      "big": "5am",
+      "small": "charcoal lit"
     },
     {
       "big": "$4.80",
-      "small": "Full kaya toast set"
+      "small": "full toast set"
     }
   ],
-  "about_title": "Three generations, one charcoal stove",
+  "about_title": "The same charcoal stove since 1987",
   "items_note": "Prices in Singapore dollars. PayNow and cash accepted.",
-  "picks_title": "What people come back for",
-  "picks_intro": "Most mornings these three sell out first, so come early on weekends.",
+  "picks_title": "What regulars order",
+  "picks_intro": "These three sell out first most mornings, so come early on weekends.",
   "items_heading": "Breakfast, all day till 2pm",
   "story_photo": {
     "file": "story.jpg",
@@ -201,5 +198,6 @@
       "url": "https://www.pexels.com/photo/28399704/"
     }
   ],
-  "photo_license": "Pexels License: free to use, including commercially; attribution not required. https://www.pexels.com/license/"
+  "photo_license": "Pexels License: free to use, including commercially; attribution not required. https://www.pexels.com/license/",
+  "banner_text": "Sample site by Heartland Web. The shop, its numbers, rating and reviews are made up to show the design."
 }
