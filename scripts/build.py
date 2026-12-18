@@ -23,6 +23,8 @@ REPAIR_TEMPLATE = ROOT / "template" / "repair.html"
 CURTAIN_TEMPLATE = ROOT / "template" / "curtains.html"
 AIRCON_TEMPLATE = ROOT / "template" / "aircon.html"
 PEST_TEMPLATE = ROOT / "template" / "pest.html"
+CLEAN_TEMPLATE = ROOT / "template" / "cleaning.html"
+MOVE_TEMPLATE = ROOT / "template" / "movers.html"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 DAY_NAMES = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday",
              "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
@@ -84,6 +86,12 @@ def render(shop, preview):
     # Pest control: pick-your-pest, the shop's own process and credentials (template/pest.html).
     if shop.get("trade") == "pest":
         return render_service(shop, preview, PEST_TEMPLATE)
+    # Home cleaning: pick the kind of clean, a serif headline and a warm palette (template/cleaning.html).
+    if shop.get("trade") == "cleaning":
+        return render_service(shop, preview, CLEAN_TEMPLATE)
+    # Movers: pick the kind of move, a bold condensed headline (template/movers.html).
+    if shop.get("trade") in ("movers", "moving"):
+        return render_service(shop, preview, MOVE_TEMPLATE)
     if shop.get("trade") in ("plumbing", "electrical", "repair"):
         return render_repair(shop, preview)
     # Curtains, blinds and window furnishing: photo-led, free home measurement (template/curtains.html).
@@ -493,6 +501,15 @@ LINE_ICONS = {
     "snake": '<path d="M4 19.5c0-3 3-3.8 6-3.8h4c2.5 0 3.8-1.2 3.8-3s-1.3-3-3.8-3h-4C7.5 9.7 6.3 8.5 6.3 6.8S7.6 4 10 4h6.5"/><circle cx="18.5" cy="4" r="1.8"/><path d="M4 19.5C4 20.5 4.8 21 6 21h8"/>',
     "spray": '<path d="M8.5 9h6l1 2.5V21h-8v-9.5Z"/><path d="M9.5 9V6h4v3M13.5 6h3L18 4.5"/><path d="M19.5 7H21M19 9.5l1.3.8M19 4.5l1.3-.8"/>',
     "search": '<circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/>',
+    "broom": '<path d="M19.5 3 12 10.5"/><path d="M11 9.5l3.5 3.5-1.2 1.2c-.8.8-1 2-.6 3L13.5 21c-4 0-8.2-2.4-10-6.2l2.3-.8c1-.3 1.8-1 2.3-1.9Z"/><path d="M6.5 15.5l2-1M9 18.5l2-2"/>',
+    "sofa": '<path d="M5 11V8a2.5 2.5 0 0 1 2.5-2.5h9A2.5 2.5 0 0 1 19 8v3"/><path d="M3 12.5a2 2 0 0 1 4 0V15h10v-2.5a2 2 0 0 1 4 0V18H3Z"/><path d="M5 18v2M19 18v2"/>',
+    "bed": '<path d="M3 19v-12M3 15h18v4M21 15v-3a3 3 0 0 0-3-3h-7v6"/><circle cx="7" cy="11.5" r="1.8"/>',
+    "window": '<rect x="4" y="3.5" width="16" height="17" rx="1.5"/><path d="M12 3.5v17M4 12h16"/><path d="M7 6.5l2.5-1M14.5 9l3-1.5"/>',
+    "box": '<path d="M3.5 7.5 12 3.5l8.5 4v9L12 20.5l-8.5-4Z"/><path d="M3.5 7.5 12 11.5l8.5-4M12 11.5v9"/><path d="M7.8 5.5l8.5 4"/>',
+    "truck": '<path d="M2.5 6h11v10h-11Z"/><path d="M13.5 9.5h4l3 3.5v3h-7"/><circle cx="6.5" cy="17.5" r="1.8"/><circle cx="16.5" cy="17.5" r="1.8"/>',
+    "piano": '<rect x="3" y="6" width="18" height="12" rx="1.5"/><path d="M3 12h18M7.5 12v6M12 12v6M16.5 12v6"/><path d="M6 12V9.5M9.5 12V9.5M14.5 12V9.5M18 12V9.5"/>',
+    "trash": '<path d="M4 6.5h16M9 6.5V4h6v2.5"/><path d="M6 6.5l1 14h10l1-14"/><path d="M10 10.5v6.5M14 10.5v6.5"/>',
+    "key": '<circle cx="8" cy="14.5" r="4"/><path d="M11 11.5 20 2.5M16.5 6l2.5 2.5M14 8.5l2 2"/>',
     "shield": '<path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4"/>',
     "home": '<path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/>',
     "plan": '<rect x="5" y="3.5" width="14" height="17.5" rx="2"/><path d="M9 3.5V2.5h6v1M8.5 9.5h7M8.5 13h7M8.5 16.5h4"/>',
@@ -884,9 +901,11 @@ def render_curtains(shop, preview):
 # then show only what the shop itself publishes: prices, its own steps, its own credentials.
 
 def render_service(shop, preview, template):
-    is_aircon = template == AIRCON_TEMPLATE
-    theme = ({"deep": "#0b2545", "accent": "#2a7de1", "paper": "#f2f6fa"} if is_aircon
-             else {"deep": "#123a2e", "accent": "#f2b544", "paper": "#f5f3ee"})
+    is_aircon = template != PEST_TEMPLATE  # cleaning and movers share the aircon page order and picker band
+    theme = {AIRCON_TEMPLATE: {"deep": "#0b2545", "accent": "#2a7de1", "paper": "#f2f6fa"},
+             PEST_TEMPLATE: {"deep": "#123a2e", "accent": "#f2b544", "paper": "#f5f3ee"},
+             CLEAN_TEMPLATE: {"deep": "#1e3a3a", "accent": "#d9654b", "paper": "#f7f2ec"},
+             MOVE_TEMPLATE: {"deep": "#14213d", "accent": "#f26b1d", "paper": "#f3f4f6"}}[template]
     map_url, values = common_values(shop, preview, theme)
     name = shop["name"]
     wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I'd like a quote.")
