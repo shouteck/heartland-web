@@ -5,9 +5,8 @@
   "name": "Sunrise Kopi & Toast",
   "category": "Kopitiam stall",
   "area": "Sample Town",
-  "tagline": "Charcoal-grilled kaya toast and thick kopi since 1987",
+  "tagline": "Charcoal-grilled kaya toast, soft-boiled eggs and thick kopi, the way we've made them since 1987.",
   "description": "Family-run kopitiam stall serving charcoal kaya toast, soft-boiled eggs and kopi from 6am. (Sample site.)",
-  "accent": "#c2410c",
   "phone": "+65 6000 0000",
   "whatsapp": "+65 8000 0000",
   "whatsapp_message": "Hi Sunrise Kopi, can I order for self-collection?",
@@ -17,21 +16,75 @@
     "Uncle Tan and his daughter start the charcoal at 5am every morning, the same way since 1987.",
     "Our kaya is cooked in-house in small batches every two days, with pandan from our own pots."
   ],
-  "highlights": ["Charcoal grilled", "Kaya made in-house", "Halal ingredients", "PayNow accepted", "Takeaway OK"],
+  "highlights": [
+    "Charcoal grilled",
+    "Kaya made in-house",
+    "Halal ingredients",
+    "PayNow accepted",
+    "Takeaway OK"
+  ],
   "items_title": "Menu",
   "items": [
-    {"name": "Kaya butter toast set (toast, 2 eggs, kopi)", "price": "$4.80"},
-    {"name": "Charcoal kaya toast", "price": "$1.80"},
-    {"name": "Soft-boiled eggs (2)", "price": "$1.60"},
-    {"name": "Kopi / Teh", "price": "$1.50"},
-    {"name": "Kopi peng / Teh peng", "price": "$1.90"},
-    {"name": "Mee siam", "price": "$3.50"}
+    {
+      "name": "Kaya butter toast set",
+      "note": "Toast, 2 soft-boiled eggs, kopi or teh",
+      "price": "$4.80"
+    },
+    {
+      "name": "Charcoal kaya toast",
+      "note": "Thin and crisp, cold butter",
+      "price": "$1.80"
+    },
+    {
+      "name": "Steamed bread with kaya",
+      "price": "$2.00"
+    },
+    {
+      "name": "Soft-boiled eggs (2)",
+      "price": "$1.60"
+    },
+    {
+      "name": "Kopi / Teh",
+      "note": "Siew dai, gao, kosong: just ask",
+      "price": "$1.50"
+    },
+    {
+      "name": "Kopi peng / Teh peng",
+      "price": "$1.90"
+    },
+    {
+      "name": "Milo dinosaur",
+      "price": "$2.80"
+    },
+    {
+      "name": "Mee siam",
+      "note": "Weekends only",
+      "price": "$3.50"
+    }
   ],
   "photos": [
-    {"file": "hero.svg", "alt": "The stall front in the morning"},
-    {"file": "kaya-toast.svg", "alt": "Charcoal kaya toast", "caption": "Charcoal kaya toast"},
-    {"file": "kopi.svg", "alt": "A cup of kopi", "caption": "Thick kopi, pulled to order"},
-    {"file": "eggs.svg", "alt": "Soft-boiled eggs", "caption": "Soft-boiled eggs, done just right"}
+    {
+      "file": "hero.svg",
+      "alt": "The stall front in the morning"
+    },
+    {
+      "file": "kaya-toast.svg",
+      "alt": "Charcoal kaya toast",
+      "caption": "Charcoal kaya toast",
+      "price": "$1.80"
+    },
+    {
+      "file": "kopi.svg",
+      "alt": "A cup of kopi",
+      "caption": "Kopi, pulled to order",
+      "price": "$1.50"
+    },
+    {
+      "file": "eggs.svg",
+      "alt": "Soft-boiled eggs",
+      "caption": "Soft-boiled eggs",
+      "price": "$1.60"
+    }
   ],
   "hours": {
     "mon": "6am - 2pm",
@@ -47,9 +100,47 @@
   "review_count": 312,
   "rating_source": "Google",
   "reviews": [
-    {"author": "Sample reviewer A.", "stars": 5, "source": "Sample review", "text": "Best kaya toast in the estate. The charcoal smell makes all the difference."},
-    {"author": "Sample reviewer B.", "stars": 5, "source": "Sample review", "text": "Queue moves fast, uncle remembers my order. Kopi siew dai is perfect."},
-    {"author": "Sample reviewer C.", "stars": 4, "source": "Sample review", "text": "Come before 9am on weekends or the toast runs out."}
+    {
+      "author": "Sample reviewer",
+      "stars": 5,
+      "source": "Sample review",
+      "text": "Best kaya toast in the estate. The charcoal smell makes all the difference."
+    },
+    {
+      "author": "Sample reviewer",
+      "stars": 5,
+      "source": "Sample review",
+      "text": "Queue moves fast, uncle remembers my order. Kopi siew dai is perfect."
+    },
+    {
+      "author": "Sample reviewer",
+      "stars": 4,
+      "source": "Sample review",
+      "text": "Come before 9am on weekends or the toast runs out."
+    }
   ],
-  "footer_note": "Sample site with made-up details."
+  "footer_note": "Sample site: the shop, address, numbers and reviews are made up.",
+  "theme": {
+    "deep": "#14352b",
+    "accent": "#c2410c",
+    "warm": "#f6c453",
+    "paper": "#f7f3ea"
+  },
+  "whatsapp_label": "Order on WhatsApp",
+  "facts": [
+    {
+      "big": "1987",
+      "small": "Same family, same stall"
+    },
+    {
+      "big": "6am",
+      "small": "Charcoal lit every morning"
+    },
+    {
+      "big": "$4.80",
+      "small": "Full kaya toast set"
+    }
+  ],
+  "about_title": "Breakfast, done properly",
+  "items_note": "Prices in Singapore dollars. PayNow and cash accepted."
 }
