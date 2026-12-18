@@ -19,6 +19,8 @@ from urllib.parse import quote
 ROOT = Path(__file__).resolve().parent.parent
 TEMPLATE = ROOT / "template" / "page.html"
 RENO_TEMPLATE = ROOT / "template" / "renovation.html"
+REPAIR_TEMPLATE = ROOT / "template" / "repair.html"
+CURTAIN_TEMPLATE = ROOT / "template" / "curtains.html"
 DAYS = ["mon", "tue", "wed", "thu", "fri", "sat", "sun"]
 DAY_NAMES = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday",
              "thu": "Thursday", "fri": "Friday", "sat": "Saturday", "sun": "Sunday"}
@@ -72,6 +74,12 @@ def render(shop, preview):
     # Renovation, interior and handyman shops get their own layout (template/renovation.html).
     if shop.get("trade") == "renovation" and shop.get("layout", "renovation") == "renovation":
         return render_renovation(shop, preview)
+    # Plumbing, electrical and other call-out repair trades: phone-first layout (template/repair.html).
+    if shop.get("trade") in ("plumbing", "electrical", "repair", "aircon", "pest"):
+        return render_repair(shop, preview)
+    # Curtains, blinds and window furnishing: photo-led, free home measurement (template/curtains.html).
+    if shop.get("trade") in ("curtains", "blinds"):
+        return render_curtains(shop, preview)
 
     name = shop["name"]
     # deep = main colour panel, accent = button and highlight colour, paper = page background
@@ -431,6 +439,405 @@ def render_renovation(shop, preview):
         left = page[page.index("{{"):page.index("{{") + 30]
         sys.exit(f"Template still has an unfilled placeholder: {left}")
     return page
+
+
+# ---------------------------------------------------------------------------
+# Shared pieces for the newer layouts (repair, curtains)
+
+LINE_ICONS = {
+    # Repair problems and service groups. Simple line drawings, 24px grid.
+    "drain": '<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5a4.5 4.5 0 1 0 4.5 4.5"/><path d="M12 10.5a1.5 1.5 0 1 0 1.5 1.5"/>',
+    "drop": '<path d="M12 3.2s6.2 6.6 6.2 11.1a6.2 6.2 0 0 1-12.4 0C5.8 9.8 12 3.2 12 3.2Z"/><path d="M9.2 14.6a2.9 2.9 0 0 0 2.8 2.7"/>',
+    "heater": '<rect x="6.5" y="2.5" width="11" height="16" rx="3"/><path d="M12 8.2c1.6 1.7 2.2 2.8 2.2 3.8a2.2 2.2 0 0 1-4.4 0c0-1 .6-2.1 2.2-3.8Z"/><path d="M9.5 18.5v3M14.5 18.5v3"/>',
+    "tap": '<path d="M3.5 8.5h8a4 4 0 0 1 4 4v1.5"/><path d="M3.5 12.5h5a2.5 2.5 0 0 1 2.5 2.5"/><path d="M7.5 8.5V5.5"/><path d="M4.5 5.5h6"/><path d="M15.5 17.5v.6M15.5 20.6v.6"/>',
+    "toilet": '<path d="M6.5 3h6v7.5h-6z"/><path d="M4 10.5h16c0 3.6-2.9 6.5-6.5 6.5H12l.8 4H7.6l.6-4.6A6.5 6.5 0 0 1 4 10.5Z"/>',
+    "pipe": '<path d="M3 6.5h7a5 5 0 0 1 5 5V21"/><path d="M3 11.5h6a1 1 0 0 1 1 1V21"/><path d="M3 4.5v9M13 21h4"/>',
+    "pump": '<circle cx="12" cy="12" r="5"/><path d="M12 9.5v5M9.5 12h5"/><path d="M2.5 12H7M17 12h4.5"/><path d="M12 2.5v2.5M12 19v2.5"/>',
+    "bolt": '<path d="M13 2.5 5 13.5h6l-1 8 8-11h-6l1-8Z"/>',
+    # Curtain kinds and job steps.
+    "curtain": '<path d="M3 3.5h18"/><path d="M5 3.5v17c1.6 0 3.2-1.3 3.6-6.2.3-4.4.3-8.2-.4-10.8"/><path d="M19 3.5v17c-1.6 0-3.2-1.3-3.6-6.2-.3-4.4-.3-8.2.4-10.8"/><path d="M8.2 20.5h7.6"/>',
+    "blind": '<path d="M3.5 3.5h17"/><rect x="5" y="3.5" width="14" height="13" rx="1"/><path d="M5 7.5h14M5 11h14M5 14.5h14"/><path d="M15.5 16.5v3.5"/><circle cx="15.5" cy="21" r="1"/>',
+    "motor": '<rect x="3.5" y="5" width="12" height="14" rx="2"/><path d="M7 9h5M7 12.5h5"/><path d="M18.5 8.5a5 5 0 0 1 0 7M20.8 6.2a8.2 8.2 0 0 1 0 11.6"/>',
+    "measure": '<path d="M3 15.5 15.5 3l5.5 5.5L8.5 21Z"/><path d="M7 11.5l2 2M10 8.5l2 2M13 5.5l2 2M9.5 14l1.5 1.5M12.5 11l1.5 1.5"/>',
+    "fabric": '<path d="M5 4h11a3 3 0 0 1 3 3v13H8a3 3 0 0 1-3-3Z"/><path d="M5 17a3 3 0 0 1 3-3h11"/><path d="M9 4v10"/>',
+    "install": '<path d="M3.5 4h17"/><path d="M6 4v16c1.4 0 2.6-1.4 2.9-5.6.2-3.6.1-7.3-.4-10.4"/><path d="M14 13.5l2.5 2.5 4.5-4.5"/>',
+}
+
+
+def line_icon(name, width="1.6"):
+    path = LINE_ICONS.get(name, LINE_ICONS["drop"])
+    return (f'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="{width}" '
+            f'stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">{path}</svg>')
+
+
+HOURS_SCRIPT = """<script>
+{
+  const hours=__HOURS__;
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const row=document.querySelector('#hours tr[data-day="'+idx+'"]');
+  if(row)row.className="today";
+  const mins=s=>{const m=s.trim().match(/^(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let open=false,closes="",known=false;
+  if(/24 hours/i.test(today)){open=true;known=true}
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const a=mins(p[0]);let b=mins(p[1]);if(a===null||b===null)return;known=true;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  const el=document.getElementById("status"),txt=document.getElementById("status-text");
+  if(/closed/i.test(today))txt.textContent="Closed today";
+  else if(!known)txt.textContent="Today: "+today;
+  else if(open){el.classList.add("open");txt.textContent=closes?"Open now, until "+closes:"Open now, 24 hours"}
+  else txt.textContent="Closed now · today "+today;
+}
+</script>"""
+
+
+def contact_links(shop, wa_default):
+    """WhatsApp, call and email links, only for methods the business lists publicly."""
+    name = shop["name"]
+    wa_url = call_url = mail_url = ""
+    if shop.get("whatsapp"):
+        msg = quote(shop.get("whatsapp_message", wa_default.format(name=name)))
+        wa_url = f"https://wa.me/{digits(shop['whatsapp'])}?text={msg}"
+    if shop.get("phone"):
+        call_url = f"tel:+{digits(shop['phone'])}"
+    if shop.get("email"):
+        mail_url = "mailto:" + shop["email"] + "?subject=" + quote(shop.get("email_subject", f"Enquiry for {name}"))
+    return wa_url, call_url, mail_url
+
+
+def common_values(shop, preview, theme_default):
+    """Values every newer layout fills the same way: theme, hours, address, footer, preview banner."""
+    name = shop["name"]
+    theme = dict(theme_default)
+    theme.update({k: v for k, v in shop.get("theme", {}).items() if k in theme})
+    map_q = shop.get("map_query") or f"{name} {shop['address']}"
+    map_url = "https://www.google.com/maps/search/?api=1&query=" + quote(map_q)
+    hours = shop["hours"]
+    hour_rows = "".join(f'<tr data-day="{i}"><th>{DAY_NAMES[d]}</th><td>{esc(hours.get(d, "Closed"))}</td></tr>'
+                        for i, d in enumerate(DAYS))
+    hours_json = json.dumps({str(i): hours.get(d, "Closed") for i, d in enumerate(DAYS)}).replace("<", "\\u003c")
+    credits = shop.get("photo_credits", [])
+    banner = robots = ""
+    if preview:
+        robots = '<meta name="robots" content="noindex, nofollow">'
+        banner = f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>'
+    hours_note = shop.get("hours_note", "")
+    if preview and shop.get("place_preview_note"):
+        hours_note = (hours_note + " " if hours_note else "") + shop["place_preview_note"]
+    return map_url, {
+        "TITLE": esc(f"{name} | {shop['category']}" + (f" in {shop['area']}" if shop.get("area") else "")),
+        "DESCRIPTION": esc(shop.get("description") or shop.get("tagline") or name),
+        "ROBOTS": robots, "BANNER": banner,
+        "DEEP": esc(theme["deep"]), "ACCENT": esc(theme["accent"]), "PAPER": esc(theme["paper"]),
+        "NAME": esc(name),
+        "KICKER": esc(shop.get("hero_kicker") or (shop["category"] + (f" in {shop['area']}" if shop.get("area") else ""))),
+        "HEADLINE": esc(shop.get("headline") or name), "TAGLINE": esc(shop.get("tagline", "")),
+        "HOUR_ROWS": hour_rows, "HOURS_NOTE": esc(hours_note),
+        "HOURS_SCRIPT": HOURS_SCRIPT.replace("__HOURS__", hours_json),
+        "ADDRESS": "<br>".join(esc(part.strip()) for part in shop["address"].split(",")),
+        "ADDRESS_LINE": esc(shop["address"]), "MAP_URL": esc(map_url),
+        "PLACE_TITLE": esc(shop.get("place_title", "Find us")),
+        "FOOTER_EXTRA": f'<span>{esc(shop["footer_note"])}</span>' if shop.get("footer_note") else "",
+        "CREDITS": f'<span>Photos: {esc(", ".join(credits))}</span>' if credits else "",
+    }
+
+
+def fill(template_path, values):
+    page = template_path.read_text(encoding="utf-8")
+    for key, val in values.items():
+        page = page.replace("{{" + key + "}}", val)
+    if "{{" in page:
+        left = page[page.index("{{"):page.index("{{") + 30]
+        sys.exit(f"Template still has an unfilled placeholder: {left}")
+    return page
+
+
+def review_parts(shop):
+    rating, count = shop.get("rating"), shop.get("review_count")
+    source = shop.get("rating_source", "Google")
+    line = (f"{count} reviews on {source}" if count else f"on {source}") if rating else ""
+    return rating, count, source, line
+
+
+# ---------------------------------------------------------------------------
+# Repair layout: plumbing, electrical and other call-out trades
+
+def render_repair(shop, preview):
+    """Phone first: call button and a 'what needs fixing?' picker up top, proof, what we fix,
+    emergency band, promise, reviews, call and visit."""
+    map_url, values = common_values(shop, preview, {"deep": "#0f2f27", "accent": "#c8f04a", "paper": "#f3f4f0"})
+    wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I need a plumber.")
+    # A call-out trade's hotline is the main way in; WhatsApp only if they list one.
+    main_url = call_url or wa_url or mail_url
+    phone = shop.get("phone_display") or shop.get("phone", "")
+    main_label = shop.get("action_label") or (f"Call {phone}" if call_url else "WhatsApp us")
+    main_icon = ICONS["call"] if call_url else ICONS["wa"]
+    buttons = f'<a class="btn btn-main" href="{esc(main_url)}">{main_icon}{esc(main_label)}</a>' if main_url else ""
+    if wa_url and call_url:
+        buttons += f'<a class="btn btn-ghost" href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp a photo</a>'
+    elif shop.get("service_groups"):
+        buttons += '<a class="btn btn-ghost" href="#services">See what we fix</a>'
+
+    top_cta = f'<a class="pill" href="{esc(main_url)}">{main_icon}{esc(shop.get("top_label") or phone or "Contact")}</a>' if main_url else ""
+    brand_sub = f'<span>{esc(shop["brand_sub"])}</span>' if shop.get("brand_sub") else ""
+    brand = esc(shop.get("brand") or shop["name"])
+
+    # "What needs fixing?" picker: each problem opens the main contact method.
+    pick = ""
+    problems = shop.get("problems", [])
+    if problems and main_url:
+        lis = "".join(
+            f'<li><a href="{esc(main_url)}" aria-label="{esc(shop.get("problem_verb", "Call about"))}: {esc(p["name"])}">'
+            f'<span class="ic">{line_icon(p.get("icon", "drop"), "1.8")}</span>{esc(p["name"])}</a></li>'
+            for p in problems[:6])
+        note = shop.get("pick_note") or (f"Tap one to call {phone}." if call_url else "Tap one to open WhatsApp.")
+        pick = (f'<div class="pick"><h2>{esc(shop.get("pick_title", "What needs fixing?"))}</h2>'
+                f'<ul>{lis}</ul><p>{esc(note)}</p></div>')
+
+    rating, count, source, rline = review_parts(shop)
+    proof = []
+    if rating:
+        proof.append(f'<li><b>{esc(rating)} <span class="stars" aria-hidden="true">{stars(rating)}</span></b>{esc(rline)}</li>')
+    for item in shop.get("trust", []):
+        proof.append(f'<li><b>{esc(item["title"])}</b>{esc(item.get("text", ""))}</li>')
+
+    nav = []
+    services_html = ""
+    groups = shop.get("service_groups", [])
+    if groups:
+        cards = "".join(
+            f'<div class="grp"><span class="ic">{line_icon(g.get("icon", "drop"), "1.8")}</span><h3>{esc(g["title"])}</h3>'
+            f'<ul>{"".join(f"<li>{esc(i)}</li>" for i in g.get("items", []))}</ul></div>' for g in groups)
+        intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else "<p></p>"
+        services_html = (f'<section class="fix" id="services"><div class="wrap"><div class="head"><h2>{esc(shop.get("services_title", "What we fix"))}</h2>{intro}</div>'
+                         f'<div class="groups" style="--n:{min(len(groups), 3)}">{cards}</div></div></section>')
+        nav.append('<a href="#services">What we fix</a>')
+
+    urgent_html = ""
+    if shop.get("urgent") and main_url:
+        u = shop["urgent"]
+        urgent_html = (f'<section class="urgent"><div class="wrap"><div><h2>{esc(u["title"])}</h2><p>{esc(u.get("text", ""))}</p></div>'
+                       f'<a class="btn btn-dark" href="{esc(main_url)}">{main_icon}{esc(main_label)}</a></div></section>')
+
+    promise_html = ""
+    promise = shop.get("promise", [])
+    if promise:
+        lis = "".join(f'<li><h3>{esc(p["title"])}</h3><p>{esc(p.get("text", ""))}</p></li>' for p in promise)
+        intro = f'<p>{esc(shop["promise_intro"])}</p>' if shop.get("promise_intro") else "<p></p>"
+        pnote = f'<p class="pnote">{esc(shop["promise_note"])}</p>' if preview and shop.get("promise_note") else ""
+        promise_html = (f'<section class="promise" id="promise"><div class="wrap"><div class="head"><h2>{esc(shop.get("promise_title", "What you can expect"))}</h2>{intro}</div>'
+                        f'<ol style="--n:{min(len(promise), 4)}">{lis}</ol>{pnote}</div></section>')
+        nav.append('<a href="#promise">Our promise</a>')
+
+    reviews_html = ""
+    reviews = shop.get("reviews", [])
+    if rating or reviews:
+        score = ""
+        if rating:
+            score = (f'<div class="score"><div class="n">{esc(rating)}</div><div class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</div>'
+                     f'<p>{esc(rline)}</p></div>')
+        topics = shop.get("review_topics", [])
+        chips = ""
+        if topics:
+            chips = '<ul class="chips">' + "".join(
+                f'<li>{esc(t["name"])}<span>{esc(t["count"])} reviews</span></li>' if t.get("count") else f'<li>{esc(t["name"])}</li>'
+                for t in topics) + "</ul>"
+        head = f'<div class="top-row">{score}<div class="topics"><h2>{esc(shop.get("reviews_title", "What customers say"))}</h2>{chips}</div></div>'
+        cards = ""
+        if reviews:
+            figs = "".join(f'<figure><div class="stars" aria-label="{esc(r.get("stars", 5))} out of 5">{stars(r.get("stars", 5))}</div>'
+                           f'<blockquote>“{esc(r["text"])}”</blockquote><figcaption>{esc(r["author"])}, on {esc(r.get("source", source))}</figcaption></figure>'
+                           for r in reviews[:3])
+            cards = f'<div class="cards" style="--n:{min(len(reviews), 3)}">{figs}</div>'
+        more = f'<p class="more"><a href="{esc(map_url)}" target="_blank" rel="noopener">Read all the reviews on Google Maps</a></p>' if rating else ""
+        reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{head}{cards}{more}</div></section>'
+        nav.append('<a href="#reviews">Reviews</a>')
+    nav.append('<a href="#contact">Contact</a>')
+
+    big = f'<a class="big" href="{esc(call_url)}">{esc(phone)}</a>' if call_url else ""
+    lines = []
+    for extra in shop.get("other_phones", []):
+        lines.append(f'<li><span>{esc(extra["label"])}</span><a href="tel:+{digits(extra["number"])}">{esc(extra["number"])}</a></li>')
+    if wa_url:
+        lines.append(f'<li><span>WhatsApp</span><a href="{esc(wa_url)}">{esc(shop["whatsapp"])}</a></li>')
+    if mail_url:
+        lines.append(f'<li><span>Email</span><a href="{esc(mail_url)}">{esc(shop["email"])}</a></li>')
+
+    bar = []
+    if call_url:
+        bar.append(f'<a href="{esc(call_url)}">{ICONS["call"]}Call now</a>')
+    if wa_url:
+        bar.append(f'<a href="{esc(wa_url)}">WhatsApp</a>')
+    if mail_url and not (wa_url and call_url):
+        bar.append(f'<a href="{esc(mail_url)}">Email</a>')
+    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>')
+
+    values.update({
+        "NAV": "".join(nav), "TOP_CTA": top_cta, "BRAND": brand, "BRAND_SUB": brand_sub,
+        "BUTTONS": buttons, "PICK": pick, "PROOF": "".join(proof), "PROOF_N": str(max(len(proof), 1)),
+        "SERVICES": services_html, "URGENT": urgent_html, "PROMISE": promise_html, "REVIEWS": reviews_html,
+        "CALL_KICKER": esc(shop.get("call_kicker", "Talk to a person")),
+        "CALL_TITLE": esc(shop.get("call_title", "Call us")),
+        "BIG": big, "CALL_TEXT": esc(shop.get("call_text", "")), "LINES": "".join(lines),
+        "BAR": "".join(bar),
+    })
+    return fill(REPAIR_TEMPLATE, values)
+
+
+# ---------------------------------------------------------------------------
+# Curtains layout: curtains, blinds and window furnishing
+
+DEFAULT_CURTAIN_STEPS = [
+    {"icon": "measure", "title": "Free home measurement", "text": "We come to your home, measure every window and give you a quotation."},
+    {"icon": "fabric", "title": "Choose your fabrics", "text": "Pick colours, fabrics and styles, with samples to see in your own light."},
+    {"icon": "install", "title": "Installation", "text": "We make your curtains and blinds to measure and put them up for you."},
+]
+
+
+def render_curtains(shop, preview):
+    """Light and photo-led: own installed windows, free home measurement as the one offer,
+    what we make, published offers, recent windows, three steps, reviews, showroom."""
+    map_url, values = common_values(shop, preview, {"deep": "#38332d", "accent": "#9a7650", "paper": "#f6f2ec"})
+    wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I'd like a free home measurement.")
+    main_url = wa_url or call_url or mail_url
+    main_icon = ICONS["wa"] if wa_url else (ICONS["call"] if call_url else "")
+    main_label = shop.get("action_label") or "Book a free measurement"
+    photos = shop.get("photos", [])
+    gallery = shop.get("gallery", [])
+
+    buttons = f'<a class="btn btn-main" href="{esc(main_url)}">{main_icon}{esc(main_label)}</a>' if main_url else ""
+    if gallery:
+        buttons += '<a class="btn btn-line" href="#work">See our work</a>'
+    elif shop.get("kinds"):
+        buttons += '<a class="btn btn-line" href="#make">What we make</a>'
+    top_cta = f'<a class="pill" href="{esc(main_url)}">{esc(shop.get("top_label", "Free measurement"))}</a>' if main_url else ""
+
+    # Headline: words between *stars* are set in italics.
+    headline = esc(shop.get("headline") or shop["name"])
+    parts = headline.split("*")
+    if len(parts) >= 3:
+        headline = "".join(f"<em>{p}</em>" if i % 2 else p for i, p in enumerate(parts))
+
+    facts = shop.get("facts", [])
+    facts_html = ""
+    if facts:
+        facts_html = (f'<ul class="facts" style="--n:{min(len(facts), 3)}">'
+                      + "".join(f'<li><b>{esc(f["title"])}</b><span>{esc(f.get("text", ""))}</span></li>' for f in facts[:3])
+                      + "</ul>")
+
+    def fig(p, lazy=True):
+        pos = f' style="object-position:{esc(p["position"])}"' if p.get("position") else ""
+        cap = f'<figcaption>{esc(p["caption"])}</figcaption>' if p.get("caption") else ""
+        load = ' loading="lazy"' if lazy else ' fetchpriority="high"'
+        return f'<figure><img src="photos/{esc(p["file"])}" alt="{esc(p.get("alt", ""))}"{load}{pos}>{cap}</figure>'
+
+    mosaic = ""
+    if photos:
+        mosaic = '<div class="mosaic">' + "".join(fig(p, lazy=i > 0) for i, p in enumerate(photos[:3])) + "</div>"
+
+    nav = []
+    make_html = ""
+    kinds = shop.get("kinds", [])
+    if kinds:
+        cols = []
+        for k in kinds:
+            if k.get("photo"):
+                top = f'<figure class="pic"><img src="photos/{esc(k["photo"])}" alt="{esc(k.get("alt", k["title"]))}" loading="lazy"></figure>'
+            else:
+                top = f'<span class="ic">{line_icon(k.get("icon", "curtain"), "1.3")}</span>'
+            items = "".join(
+                f'<li>{esc(i["name"])}<span>{esc(i.get("note", ""))}</span></li>' if isinstance(i, dict) else f"<li>{esc(i)}</li>"
+                for i in k.get("items", []))
+            text = f'<p>{esc(k["text"])}</p>' if k.get("text") else ""
+            cols.append(f'<div class="kind">{top}<h3>{esc(k["title"])}</h3>{text}<ul>{items}</ul></div>')
+        intro = f'<p>{esc(shop["make_intro"])}</p>' if shop.get("make_intro") else "<p></p>"
+        make_html = (f'<section class="make" id="make"><div class="wrap"><div class="head"><div><p class="eyebrow">{esc(shop.get("make_kicker", "Made to measure"))}</p>'
+                     f'<h2>{esc(shop.get("make_title", "What we make"))}</h2></div>{intro}</div>'
+                     f'<div class="kinds" style="--n:{min(len(kinds), 3)}">{"".join(cols)}</div></div></section>')
+        nav.append('<a href="#make">What we make</a>')
+
+    offers_html = ""
+    offers = shop.get("offers", [])
+    if offers:
+        cells = "".join(
+            '<div><div class="price">' + (f'<small>{esc(o["prefix"])}</small>' if o.get("prefix") else "") + f'{esc(o["price"])}</div>'
+            f'<p>{esc(o["text"])}</p></div>' for o in offers[:3])
+        pnote = f'<p class="pnote">{esc(shop["offers_note"])}</p>' if preview and shop.get("offers_note") else ""
+        offers_html = (f'<section class="offers" style="padding-bottom:clamp(72px,9vw,128px)"><div class="wrap">'
+                       f'<div class="box" style="--n:{min(len(offers), 3)}">{cells}</div>{pnote}</div></section>')
+
+    work_html = ""
+    if gallery:
+        pics = "".join(fig(g) for g in gallery[:3])
+        intro = f'<p>{esc(shop["work_intro"])}</p>' if shop.get("work_intro") else ""
+        work_html = (f'<section class="work" id="work"><div class="wrap"><div class="row"><div><p class="eyebrow">{esc(shop.get("work_kicker", "Recent work"))}</p>'
+                     f'<h2>{esc(shop.get("work_title", "Windows we have dressed"))}</h2>{intro}</div>'
+                     f'<div class="pics" style="--n:{min(len(gallery), 3)}">{pics}</div></div></div></section>')
+        nav.append('<a href="#work">Our work</a>')
+
+    steps = shop.get("steps") or DEFAULT_CURTAIN_STEPS
+    lis = "".join(f'<li><span class="ic" style="display:block">{line_icon(s.get("icon", "measure"), "1.3")}</span><h3>{esc(s["title"])}</h3><p>{esc(s["text"])}</p></li>'
+                  for s in steps)
+    sintro = f'<p>{esc(shop["steps_intro"])}</p>' if shop.get("steps_intro") else "<p></p>"
+    snote = f'<p class="pnote">{esc(shop["steps_note"])}</p>' if preview and shop.get("steps_note") else ""
+    how_html = (f'<section class="how" id="how"><div class="wrap"><div class="head"><div><p class="eyebrow">{esc(shop.get("steps_kicker", "How it works"))}</p>'
+                f'<h2>{esc(shop.get("steps_title", "From measuring to hanging"))}</h2></div>{sintro}</div>'
+                f'<ol style="--n:{min(len(steps), 3)}">{lis}</ol>{snote}</div></section>')
+    nav.append('<a href="#how">How it works</a>')
+
+    rating, count, source, rline = review_parts(shop)
+    reviews = shop.get("reviews", [])
+    reviews_html = ""
+    if rating or reviews:
+        score = ""
+        if rating:
+            score = (f'<div class="score"><div class="n">{esc(rating)}</div><div class="stars" aria-label="{esc(rating)} out of 5">{stars(rating)}</div>'
+                     f'<p>{esc(rline)}</p><a href="{esc(map_url)}" target="_blank" rel="noopener">Read them on Google Maps</a></div>')
+        quotes = ""
+        if reviews:
+            r0 = reviews[0]
+            more = "".join(f'<div><p>“{esc(r["text"])}”</p><span>{esc(r["author"])}</span></div>' for r in reviews[1:3])
+            quotes = (f'<div class="quotes"><blockquote>“{esc(r0["text"])}”</blockquote><cite>{esc(r0["author"])}, on {esc(r0.get("source", source))}</cite>'
+                      + (f'<div class="more">{more}</div>' if more else "") + "</div>")
+        reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{score}{quotes}</div></section>'
+        nav.append('<a href="#reviews">Reviews</a>')
+    nav.append('<a href="#visit">Visit</a>')
+
+    tips = shop.get("book_tips", [])
+    tips_html = f'<ul class="send">{"".join(f"<li>{esc(t)}</li>" for t in tips)}</ul>' if tips else ""
+    bbtns = []
+    if wa_url:
+        bbtns.append(f'<a class="btn btn-main" href="{esc(wa_url)}">{ICONS["wa"]}{esc(main_label)}</a>')
+    if call_url:
+        cls = "btn-line" if wa_url else "btn-main"
+        bbtns.append(f'<a class="btn {cls}" href="{esc(call_url)}">{ICONS["call"]}Call {esc(shop["phone"])}</a>')
+    if mail_url:
+        cls = "btn-line" if (wa_url or call_url) else "btn-main"
+        bbtns.append(f'<a class="btn {cls}" href="{esc(mail_url)}">Email us</a>')
+
+    bar = []
+    if wa_url:
+        bar.append(f'<a href="{esc(wa_url)}">{ICONS["wa"]}WhatsApp</a>')
+    if call_url:
+        bar.append(f'<a href="{esc(call_url)}">Call</a>')
+    if mail_url and not (wa_url and call_url):
+        bar.append(f'<a href="{esc(mail_url)}">Email</a>')
+    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>')
+
+    values.update({
+        "WORDMARK": esc(shop.get("wordmark") or shop["name"]),
+        "NAV": "".join(nav), "TOP_CTA": top_cta, "HEADLINE": headline,
+        "BUTTONS": buttons, "FACTS": facts_html, "MOSAIC": mosaic,
+        "MAKE": make_html, "OFFERS": offers_html, "WORK": work_html, "HOW": how_html, "REVIEWS": reviews_html,
+        "BOOK_KICKER": esc(shop.get("book_kicker", "Free, no obligation")),
+        "BOOK_TITLE": esc(shop.get("book_title", "Book a home measurement")),
+        "BOOK_TEXT": esc(shop.get("book_text", "Send us a message with your area and a good time. These help us prepare:")),
+        "BOOK_TIPS": tips_html, "BOOK_BUTTONS": "".join(bbtns),
+        "PLACE_EXTRA": f'<a href="{esc(call_url)}">Call {esc(shop["phone"])}</a>' if call_url else "",
+        "BAR": "".join(bar),
+    })
+    return fill(CURTAIN_TEMPLATE, values)
 
 
 def main():

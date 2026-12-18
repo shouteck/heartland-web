@@ -10,7 +10,10 @@ the tracker and email drafts live in the private `heartland-web-leads` repositor
 
 ## Layout
 
-- `template/page.html`: the page design, with `{{PLACEHOLDERS}}`.
+- `template/page.html`: the general page design, with `{{PLACEHOLDERS}}`.
+- `template/renovation.html`: renovation, interior and handyman firms (`trade: renovation`).
+- `template/repair.html`: call-out trades such as plumbers and electricians (`trade: plumbing`, `electrical`, `repair`, `aircon` or `pest`). Phone first, with a "what needs fixing?" picker.
+- `template/curtains.html`: curtains, blinds and window furnishing (`trade: curtains` or `blinds`). Photo-led, with a free home measurement as the main offer.
 - `scripts/build.py`: fills the template from a shop folder (Python 3, standard library only).
 - `shops/<slug>/shop.json` + `shops/<slug>/photos/`: one folder per shop.
 - `docs/`: the built pages. GitHub Pages serves this folder straight from the `main` branch.
@@ -32,7 +35,7 @@ Add `--live` for the paid version (no preview banner, search engines allowed).
 | name, category, address | yes | |
 | hours | yes | `mon`..`sun`, e.g. `"7am - 2pm"`, `"11am - 3pm, 5pm - 9pm"` or `"Closed"` |
 | area, tagline, description | no | |
-| trade | no | `food`, `salon`, `beauty`, `renovation`, `tuition`, `clinic`, `florist`, `retail` or `other`; sets the main button (order, book, quote, enquire) |
+| trade | no | `food`, `salon`, `beauty`, `renovation`, `plumbing`, `electrical`, `repair`, `aircon`, `pest`, `curtains`, `blinds`, `tuition`, `clinic`, `florist`, `retail` or `other`; sets the main button (order, book, quote, enquire) |
 | phone, whatsapp, whatsapp_message, email | no | only methods the business lists publicly; each button appears only when given |
 | action_label | no | overrides the main button text when the trade default doesn't fit |
 | theme (`deep`, `accent`, `paper`) | no | `deep` is the header and menu board colour, `accent` the buttons; pick them from the trade (see the reference library) |

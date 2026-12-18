@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{ROBOTS}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,300..600&family=Figtree:wght@400..700&display=swap" rel="stylesheet">
+<style>
+/* Curtains, blinds and window furnishing layout. Built from docs/references.md in the private repo.
+   Light and calm: the shop's own installed windows first, a free home measurement as the one offer,
+   what they make, how a job goes, reviews and the showroom. */
+:root{
+  --deep:{{DEEP}};--accent:{{ACCENT}};--paper:{{PAPER}};
+  --ink:#24211d;--muted:#6a645c;--line:rgba(36,33,29,.13);
+  --serif:"Fraunces",Georgia,"Times New Roman",serif;
+  --sans:"Figtree",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(20px,4.5vw,64px);--max:1240px;--ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+svg{flex:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{margin:0;font-family:var(--serif);font-weight:380;letter-spacing:-.015em;line-height:1.08;font-variation-settings:"opsz" 96}
+h2{font-size:clamp(34px,3.8vw,52px);text-wrap:balance}
+h3{font-size:24px;font-variation-settings:"opsz" 36}
+section{padding:clamp(72px,9vw,128px) 0}
+:focus-visible{outline:2px solid var(--deep);outline-offset:3px}
+.preview{background:var(--ink);color:#ece8e1;font-size:13px;text-align:center;padding:8px 16px}
+.eyebrow{margin:0 0 18px;font-size:13px;font-weight:600;letter-spacing:.16em;text-transform:uppercase;color:var(--accent)}
+
+/* header: spaced wordmark, a few links, the free offer */
+.top{position:sticky;top:0;z-index:40;background:color-mix(in srgb,var(--paper) 92%,transparent);backdrop-filter:saturate(1.3) blur(10px);-webkit-backdrop-filter:saturate(1.3) blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:32px;height:70px}
+.brand{text-decoration:none;font-weight:650;font-size:15px;letter-spacing:.24em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:15px}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:600;font-size:14.5px;white-space:nowrap}
+.pill svg{width:16px;height:16px}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 26px;border-radius:999px;font-weight:600;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),background .2s,box-shadow .2s}
+.btn svg{width:19px;height:19px}
+.btn:active,.pill:active{transform:scale(.97)}
+.btn-main{background:var(--deep);color:#fff}
+.btn-main:hover{background:color-mix(in srgb,var(--deep) 86%,#000)}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line)}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+.btn-light{background:#fff;color:var(--ink)}
+
+/* hero: words on the left, the shop's own windows on the right */
+.hero{padding:clamp(40px,5vw,72px) 0 clamp(56px,7vw,96px)}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(36px,5vw,80px);align-items:center}
+.hero h1{font-size:clamp(40px,4.4vw,62px);font-weight:340;text-wrap:balance}
+.hero h1 em{font-style:italic;color:var(--accent)}
+.hero .tag{font-size:clamp(18px,1.4vw,20px);color:var(--muted);max-width:42ch;margin:24px 0 32px}
+.facts{list-style:none;margin:40px 0 0;padding:22px 0 0;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
+.facts b{display:block;font-family:var(--serif);font-weight:420;font-size:22px;line-height:1.2;font-variation-settings:"opsz" 36}
+.facts span{display:block;font-size:14px;color:var(--muted);line-height:1.45;margin-top:4px}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.mosaic figure{margin:0;position:relative;overflow:hidden;border-radius:4px;background:color-mix(in srgb,var(--deep) 10%,var(--paper));aspect-ratio:16/10}
+.mosaic figure:first-child{grid-column:span 2;aspect-ratio:16/9}
+.mosaic img{width:100%;height:100%;object-fit:cover}
+.mosaic figcaption,.work figcaption{position:absolute;left:12px;bottom:12px;background:rgba(255,255,255,.92);border-radius:999px;padding:5px 12px;font-size:13px;font-weight:600;line-height:1.3}
+
+/* what we make */
+.make{background:#fff}
+.head{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:end;margin-bottom:52px}
+.head>p{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
+.kinds{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:clamp(24px,3vw,44px)}
+.kind{display:flex;flex-direction:column}
+.kind .pic{margin:0 0 22px;border-radius:4px;overflow:hidden;aspect-ratio:4/3;background:var(--paper)}
+.kind .pic img{width:100%;height:100%;object-fit:cover}
+.kind .ic{width:44px;height:44px;color:var(--accent);margin-bottom:18px}
+.kind h3{margin-bottom:8px}
+.kind>p{margin:0 0 16px;color:var(--muted);font-size:16px}
+.kind ul{list-style:none;margin:0;padding:0;border-top:1px solid var(--line)}
+.kind li{padding:11px 0;border-bottom:1px solid var(--line);font-size:16px;display:flex;justify-content:space-between;gap:12px}
+.kind li span{color:var(--muted);font-size:14px;text-align:right}
+
+/* offers the shop publishes */
+.offers{padding:0;background:#fff}
+.offers .box{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.offers .box>div{padding:26px 28px;border-left:1px solid var(--line)}
+.offers .box>div:first-child{border-left:0}
+.offers .price{font-family:var(--serif);font-size:34px;font-weight:380;line-height:1.1;font-variation-settings:"opsz" 72}
+.offers .price small{font-family:var(--sans);font-size:14px;color:var(--muted);margin-right:6px}
+.offers p{margin:8px 0 0;font-size:15px;color:var(--muted)}
+.pnote{margin:18px 0 0;font-size:14px;color:var(--muted)}
+
+/* recent windows */
+.work .row{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);align-items:end}
+.work .row>div>p:not(.eyebrow){color:var(--muted);font-size:18px;margin:18px 0 0;max-width:40ch}
+.work .pics{display:grid;grid-template-columns:repeat(var(--n,2),minmax(0,1fr));gap:12px}
+.work figure{margin:0;position:relative;border-radius:4px;overflow:hidden;aspect-ratio:16/10;background:#fff}
+.work img{width:100%;height:100%;object-fit:cover}
+
+/* how it works: three steps with line icons */
+.how{background:var(--deep);color:#fff}
+.how .head>p{color:rgba(255,255,255,.72)}
+.how .eyebrow{color:color-mix(in srgb,var(--accent) 60%,#fff)}
+.how ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:16px;counter-reset:s}
+.how li{counter-increment:s;border:1px solid rgba(255,255,255,.18);border-radius:6px;padding:28px 26px 30px}
+.how .ic{width:40px;height:40px;color:#fff;opacity:.9;margin-bottom:26px}
+.how li h3::before{content:counter(s) ". ";color:color-mix(in srgb,var(--accent) 60%,#fff)}
+.how h3{margin-bottom:10px}
+.how p{margin:0;color:rgba(255,255,255,.74);font-size:16px}
+.how .pnote{color:rgba(255,255,255,.6);margin-top:28px}
+
+/* reviews */
+.reviews .wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(40px,6vw,96px);align-items:start}
+.score .n{font-family:var(--serif);font-weight:320;font-size:clamp(96px,10vw,140px);line-height:.85;letter-spacing:-.04em;font-variation-settings:"opsz" 144}
+.score .stars{color:var(--accent);font-size:20px;letter-spacing:4px;margin:16px 0 6px}
+.score p{margin:0 0 20px;color:var(--muted)}
+.score a{font-weight:600;font-size:15px}
+.quotes blockquote{margin:0;font-family:var(--serif);font-weight:340;font-size:clamp(24px,2.4vw,32px);line-height:1.35;font-variation-settings:"opsz" 48;text-wrap:pretty}
+.quotes cite{display:block;margin-top:18px;font-style:normal;color:var(--muted);font-size:15px}
+.quotes .more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;padding-top:30px;border-top:1px solid var(--line)}
+.quotes .more p{margin:0 0 10px;font-size:16.5px}
+.quotes .more span{font-size:14px;color:var(--muted)}
+
+/* visit and book */
+.visit{background:#fff}
+.visit .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,88px);align-items:start}
+.book>p:not(.eyebrow){color:var(--muted);font-size:18px;max-width:48ch;margin:20px 0 28px}
+.book .send{list-style:none;margin:0 0 32px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.book .send li{background:var(--paper);border-radius:6px;padding:13px 16px;font-size:16px;display:flex;gap:12px;align-items:flex-start}
+.book .send li::before{content:"";flex:none;width:7px;height:7px;margin-top:10px;border-radius:50%;background:var(--accent)}
+.card{background:var(--paper);border-radius:6px;padding:32px}
+.card h3{margin-bottom:12px}
+.card address{font-style:normal;font-size:17px;line-height:1.55}
+.card .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 24px;font-weight:600;font-size:15px}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#a29d96}
+.status.open .dot{background:#22a45d;box-shadow:0 0 0 4px rgba(34,164,93,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{padding:7px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.card .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+footer{background:var(--ink);color:#c9c4bc;padding:56px 0 120px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer strong{display:block;font-weight:600;font-size:15px;letter-spacing:.24em;text-transform:uppercase;color:#fff;margin-bottom:10px}
+footer .r{text-align:right;max-width:460px}
+footer .r span{display:block}
+
+.bar{display:none}
+@media (max-width:980px){
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between}
+  .hero .wrap{grid-template-columns:1fr}
+  .head,.work .row{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
+  .work .row{margin-bottom:0;gap:28px}
+  .kinds{grid-template-columns:1fr 1fr}
+  .reviews .wrap,.visit .wrap{grid-template-columns:1fr}
+  .how ol{grid-template-columns:1fr}
+  .offers .box{grid-template-columns:1fr}
+  .offers .box>div{border-left:0;border-top:1px solid var(--line)}
+  .offers .box>div:first-child{border-top:0}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top .wrap{height:62px;gap:12px}
+  .brand{font-size:13px;letter-spacing:.18em}
+  .pill{padding:9px 14px;font-size:13.5px}
+  .hero{padding-top:28px}
+  .hero .tag{margin:18px 0 26px}
+  .btns .btn{flex:1 1 100%}
+  .facts{grid-template-columns:1fr;gap:14px;margin-top:30px}
+  .facts li{display:flex;gap:12px;align-items:baseline}
+  .facts b{font-size:19px;flex:none}
+  .facts span{margin:0}
+  .mosaic{gap:8px}
+  .kinds,.quotes .more,.book .send{grid-template-columns:1fr}
+  .work .pics{grid-template-columns:1fr}
+  .card{padding:24px}
+  footer .r{text-align:left}
+  .bar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:999px;padding:6px;gap:6px;box-shadow:0 12px 32px -10px rgba(0,0,0,.4),0 0 0 1px var(--line)}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:7px;min-height:48px;border-radius:999px;text-decoration:none;font-weight:600;font-size:15px;color:var(--ink);white-space:nowrap}
+  .bar a:first-child{flex:1.6;background:var(--deep);color:#fff}
+  .bar svg{width:17px;height:17px}
+}
+@media (max-width:400px){
+  .brand{font-size:12.5px;letter-spacing:.12em}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lead>*,.mosaic{animation:up .9s var(--ease) both}
+  .hero h1{animation-delay:.05s}.hero .tag{animation-delay:.1s}.hero .btns{animation-delay:.15s}.hero .facts{animation-delay:.2s}.mosaic{animation-delay:.12s}
+  @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+{{BANNER}}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">{{WORDMARK}}</a>
+    <nav aria-label="Sections">{{NAV}}</nav>
+    {{TOP_CTA}}
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap">
+    <div class="lead">
+      <p class="eyebrow">{{KICKER}}</p>
+      <h1>{{HEADLINE}}</h1>
+      <p class="tag">{{TAGLINE}}</p>
+      <div class="btns">{{BUTTONS}}</div>
+      {{FACTS}}
+    </div>
+    {{MOSAIC}}
+  </div>
+</section>
+{{MAKE}}
+{{OFFERS}}
+{{WORK}}
+{{HOW}}
+{{REVIEWS}}
+<section class="visit" id="visit">
+  <div class="wrap">
+    <div class="book">
+      <p class="eyebrow">{{BOOK_KICKER}}</p>
+      <h2>{{BOOK_TITLE}}</h2>
+      <p>{{BOOK_TEXT}}</p>
+      {{BOOK_TIPS}}
+      <div class="btns">{{BOOK_BUTTONS}}</div>
+    </div>
+    <aside class="card" aria-label="Address and hours">
+      <h3>{{PLACE_TITLE}}</h3>
+      <address>{{ADDRESS}}</address>
+      <div class="links"><a href="{{MAP_URL}}" target="_blank" rel="noopener">Get directions</a>{{PLACE_EXTRA}}</div>
+      <p class="status" id="status"><span class="dot"></span><span id="status-text">Opening hours</span></p>
+      <table class="hours" id="hours">{{HOUR_ROWS}}</table>
+      <p class="note">{{HOURS_NOTE}}</p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>{{WORDMARK}}</strong>{{ADDRESS_LINE}}</div>
+    <div class="r">{{FOOTER_EXTRA}}<span>Website by Heartland Web</span>{{CREDITS}}</div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">{{BAR}}</nav>
+{{HOURS_SCRIPT}}
+</body>
+</html>

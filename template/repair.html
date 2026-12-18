@@ -1,0 +1,259 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{ROBOTS}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Plumbing, electrical and home repair layout. Built from docs/references.md in the private repo.
+   Phone first: the call button and "what's wrong?" sit in the first screen, proof right under them,
+   then what we fix, what to do in an emergency, the promise, reviews and how to reach us. */
+:root{
+  --deep:{{DEEP}};--accent:{{ACCENT}};--paper:{{PAPER}};
+  --ink:#111a17;--muted:#56605c;--line:rgba(17,26,23,.12);
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(20px,4.5vw,64px);--max:1240px;--ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+a{color:inherit}
+svg{flex:none}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{margin:0;font-weight:760;font-stretch:115%;letter-spacing:-.02em;line-height:1.04}
+h2{font-size:clamp(32px,3.8vw,50px);text-wrap:balance}
+section{padding:clamp(64px,8vw,112px) 0}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+.preview{background:#000;color:#e8e8e3;font-size:13px;text-align:center;padding:8px 16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
+.brand{text-decoration:none;line-height:1.15;min-width:0}
+.brand b{display:block;font-weight:780;font-stretch:112%;font-size:17px;letter-spacing:-.01em}
+.brand span{display:block;font-size:12.5px;color:var(--muted)}
+.top nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
+.pill svg{width:16px;height:16px;color:var(--accent)}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s var(--ease),filter .2s,background .2s}
+.btn svg{width:19px;height:19px}
+.btn:active,.pill:active,.pick a:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:var(--ink)}
+.btn-main:hover{filter:brightness(1.05)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.45)}
+.btn-ghost:hover{background:rgba(255,255,255,.08)}
+.btn-dark{background:var(--ink);color:#fff}
+
+/* hero: the offer and a "what's wrong?" picker in the first screen */
+.hero{padding:0;color:#fff;background:radial-gradient(900px 520px at 88% -8%,color-mix(in srgb,var(--accent) 16%,transparent),transparent 62%),var(--deep)}
+.hero .grid{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);gap:clamp(36px,5vw,72px);align-items:center;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,80px)}
+.kicker{margin:0 0 20px;font-size:15px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:10px}
+.kicker::before{content:"";width:9px;height:9px;border-radius:50%;background:currentColor;box-shadow:0 0 0 5px color-mix(in srgb,var(--accent) 22%,transparent)}
+.hero h1{font-size:clamp(38px,4.3vw,60px);text-wrap:balance}
+.hero .tag{font-size:clamp(18px,1.45vw,20px);line-height:1.55;color:rgba(255,255,255,.82);max-width:44ch;margin:22px 0 32px}
+
+.pick{background:#fff;color:var(--ink);border-radius:20px;padding:clamp(22px,2.4vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.55)}
+.pick h2{font-size:22px;font-stretch:108%;letter-spacing:-.01em;margin-bottom:16px}
+.pick ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.pick a{display:flex;align-items:center;gap:12px;min-height:64px;padding:12px 14px;border-radius:12px;background:var(--paper);text-decoration:none;font-weight:650;font-size:15.5px;line-height:1.25;transition:background .2s,transform .15s var(--ease)}
+.pick a:hover{background:color-mix(in srgb,var(--accent) 30%,var(--paper))}
+.pick .ic{width:38px;height:38px;border-radius:10px;display:grid;place-items:center;background:var(--deep);color:var(--accent)}
+.pick .ic svg{width:21px;height:21px}
+.pick p{margin:16px 0 0;font-size:14px;color:var(--muted)}
+
+.proof{background:rgba(0,0,0,.24);border-top:1px solid rgba(255,255,255,.12)}
+.proof ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
+.proof li{min-width:0;padding:20px 22px;border-left:1px solid rgba(255,255,255,.12);font-size:14px;color:rgba(255,255,255,.74);line-height:1.4}
+.proof li:first-child{border-left:0;padding-left:0}
+.proof b{display:block;color:#fff;font-size:18px;font-weight:720;line-height:1.25;margin-bottom:3px}
+.proof .stars{color:var(--accent);letter-spacing:2px;font-size:15px}
+
+/* section heads */
+.head{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:end;margin-bottom:48px}
+.head>p{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
+.pnote{margin:22px 0 0;font-size:14px;color:var(--muted)}
+
+/* what we fix */
+.fix{background:#fff}
+.groups{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
+.grp{background:var(--paper);border-radius:16px;padding:28px 28px 24px}
+.grp .ic{width:48px;height:48px;border-radius:12px;display:grid;place-items:center;background:var(--deep);color:var(--accent);margin-bottom:20px}
+.grp .ic svg{width:25px;height:25px}
+.grp h3{font-size:22px;font-stretch:108%;margin-bottom:14px}
+.grp ul{list-style:none;margin:0;padding:0}
+.grp li{padding:9px 0 9px 26px;border-top:1px solid var(--line);font-size:16px;position:relative}
+.grp li::before{content:"";position:absolute;left:2px;top:17px;width:11px;height:6px;border-left:2px solid var(--deep);border-bottom:2px solid var(--deep);transform:rotate(-45deg)}
+
+/* emergency */
+.urgent{background:var(--accent);color:var(--ink);padding:clamp(44px,5vw,64px) 0}
+.urgent .wrap{display:flex;align-items:center;justify-content:space-between;gap:28px 48px;flex-wrap:wrap}
+.urgent h2{font-size:clamp(28px,3.2vw,42px)}
+.urgent p{margin:10px 0 0;font-size:18px;max-width:56ch}
+
+/* promise */
+.promise ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 32px;counter-reset:p}
+.promise li{counter-increment:p;border-top:2px solid var(--ink);padding-top:20px}
+.promise li::before{content:counter(p,decimal-leading-zero);display:block;font-size:14px;font-weight:700;color:var(--muted);margin-bottom:16px;font-variant-numeric:tabular-nums}
+.promise h3{font-size:21px;font-stretch:108%;margin-bottom:8px}
+.promise li p{margin:0;color:var(--muted);font-size:16px}
+
+/* reviews */
+.reviews{background:#fff}
+.reviews .top-row{display:grid;grid-template-columns:4fr 8fr;gap:clamp(36px,5vw,80px);align-items:end;margin-bottom:44px}
+.score .n{font-weight:780;font-stretch:120%;font-size:clamp(84px,9vw,128px);line-height:.9;letter-spacing:-.04em}
+.score .stars{color:var(--deep);font-size:22px;letter-spacing:3px;margin:12px 0 4px}
+.score p{margin:0;color:var(--muted)}
+.topics h2{margin-bottom:18px}
+.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
+.chips li{background:var(--paper);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
+.chips span{color:var(--muted);font-weight:500;margin-left:6px}
+.cards{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
+.cards figure{margin:0;background:var(--paper);border-radius:16px;padding:26px;display:flex;flex-direction:column}
+.cards .stars{color:var(--deep);letter-spacing:2px;font-size:15px;margin-bottom:12px}
+.cards blockquote{margin:0 0 18px;font-size:17px;line-height:1.55;flex:1}
+.cards figcaption{font-size:14px;color:var(--muted)}
+.more{margin-top:26px;font-weight:650;font-size:15px}
+
+/* contact */
+.contact{background:var(--deep);color:#fff}
+.contact .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,88px);align-items:start}
+.call .kicker{margin-bottom:14px}
+.big{display:inline-block;font-weight:780;font-stretch:118%;font-size:clamp(46px,7vw,92px);letter-spacing:-.03em;line-height:1;text-decoration:none;color:#fff;margin:18px 0 10px;font-variant-numeric:tabular-nums}
+.big:hover{color:var(--accent)}
+.call>p:not(.kicker){margin:0 0 28px;color:rgba(255,255,255,.76);font-size:18px}
+.lines{list-style:none;margin:0 0 32px;padding:0;border-top:1px solid rgba(255,255,255,.16)}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16px}
+.lines li span{color:rgba(255,255,255,.66)}
+.lines a{font-weight:650;text-decoration:none;overflow-wrap:anywhere;text-align:right}
+.lines a:hover{color:var(--accent)}
+.card{background:#fff;color:var(--ink);border-radius:16px;padding:30px}
+.card h3{font-size:20px;font-stretch:108%;margin-bottom:12px}
+.card address{font-style:normal;font-size:17px;line-height:1.55}
+.card .links{margin:12px 0 24px;font-weight:650;font-size:15px}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 10px;padding-top:20px;border-top:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa0a3}
+.status.open .dot{background:#22a45d;box-shadow:0 0 0 4px rgba(34,164,93,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{padding:7px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.card .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+footer{background:#0b0f0e;color:#bfc4c1;padding:52px 0 120px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer strong{display:block;font-size:19px;font-weight:760;font-stretch:112%;color:#fff;margin-bottom:8px}
+footer .r{text-align:right;max-width:460px}
+footer .r span{display:block}
+
+.bar{display:none}
+@media (max-width:980px){
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between}
+  .hero .grid{grid-template-columns:1fr}
+  .proof ul{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .proof li{padding:16px 16px 16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .proof li:nth-child(2n){padding-left:16px;border-left:1px solid rgba(255,255,255,.12)}
+  .proof li:nth-child(-n+2){border-top:0}
+  .head,.reviews .top-row{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
+  .groups,.cards{grid-template-columns:1fr}
+  .promise ol{grid-template-columns:1fr 1fr;gap:32px 28px}
+  .contact .wrap{grid-template-columns:1fr}
+}
+@media (max-width:640px){
+  body{font-size:16px}
+  .top .wrap{height:62px;gap:14px}
+  .brand b{font-size:15.5px}
+  .pill{padding:10px 14px;font-size:14px}
+  .hero .grid{padding-top:36px;padding-bottom:36px;gap:28px}
+  .hero .tag{margin:18px 0 26px}
+  .btns .btn{flex:1 1 100%}
+  .pick{border-radius:16px;padding:20px 16px}
+  .pick ul{gap:8px}
+  .pick a{min-height:58px;padding:10px;gap:10px;font-size:14.5px}
+  .pick .ic{width:34px;height:34px}
+  .proof b{font-size:16px}
+  .grp{padding:24px 20px 18px}
+  .urgent .btn{flex:1 1 100%}
+  .promise ol{grid-template-columns:1fr}
+  .card{padding:24px}
+  .lines li{flex-direction:column;gap:2px}
+  .lines a{text-align:left}
+  footer .r{text-align:left}
+  .bar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:999px;padding:6px;gap:6px;box-shadow:0 12px 32px -10px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
+  .bar a:first-child{flex:1.5;background:var(--accent)}
+  .bar svg{width:17px;height:17px}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lead>*,.pick{animation:up .8s var(--ease) both}
+  .hero h1{animation-delay:.05s}.hero .tag{animation-delay:.1s}.hero .btns{animation-delay:.15s}.pick{animation-delay:.22s}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+{{BANNER}}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#"><b>{{BRAND}}</b>{{BRAND_SUB}}</a>
+    <nav aria-label="Sections">{{NAV}}</nav>
+    {{TOP_CTA}}
+  </div>
+</header>
+<main>
+<section class="hero">
+  <div class="wrap grid">
+    <div class="lead">
+      <p class="kicker">{{KICKER}}</p>
+      <h1>{{HEADLINE}}</h1>
+      <p class="tag">{{TAGLINE}}</p>
+      <div class="btns">{{BUTTONS}}</div>
+    </div>
+    {{PICK}}
+  </div>
+  <div class="proof"><div class="wrap"><ul style="--n:{{PROOF_N}}">{{PROOF}}</ul></div></div>
+</section>
+{{SERVICES}}
+{{URGENT}}
+{{PROMISE}}
+{{REVIEWS}}
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="call">
+      <p class="kicker">{{CALL_KICKER}}</p>
+      <h2>{{CALL_TITLE}}</h2>
+      {{BIG}}
+      <p>{{CALL_TEXT}}</p>
+      <ul class="lines">{{LINES}}</ul>
+    </div>
+    <aside class="card" aria-label="Address and hours">
+      <h3>{{PLACE_TITLE}}</h3>
+      <address>{{ADDRESS}}</address>
+      <div class="links"><a href="{{MAP_URL}}" target="_blank" rel="noopener">Get directions</a></div>
+      <p class="status" id="status"><span class="dot"></span><span id="status-text">Opening hours</span></p>
+      <table class="hours" id="hours">{{HOUR_ROWS}}</table>
+      <p class="note">{{HOURS_NOTE}}</p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>{{NAME}}</strong>{{ADDRESS_LINE}}</div>
+    <div class="r">{{FOOTER_EXTRA}}<span>Website by Heartland Web</span>{{CREDITS}}</div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">{{BAR}}</nav>
+{{HOURS_SCRIPT}}
+</body>
+</html>
