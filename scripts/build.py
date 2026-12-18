@@ -623,7 +623,7 @@ def render_repair(shop, preview):
     promise_html = ""
     promise = shop.get("promise", [])
     if promise:
-        lis = "".join(f'<li><h3>{esc(p["title"])}</h3><p>{esc(p.get("text", ""))}</p></li>' for p in promise)
+        lis = "".join(f'<li><h3>{esc(p["title"])}</h3>' + (f'<p>{esc(p["text"])}</p>' if p.get("text") else "") + "</li>" for p in promise)
         intro = f'<p>{esc(shop["promise_intro"])}</p>' if shop.get("promise_intro") else "<p></p>"
         pnote = f'<p class="pnote">{esc(shop["promise_note"])}</p>' if preview and shop.get("promise_note") else ""
         promise_html = (f'<section class="promise" id="promise"><div class="wrap"><div class="head"><h2>{esc(shop.get("promise_title", "What you can expect"))}</h2>{intro}</div>'
@@ -699,10 +699,10 @@ def render_curtains(shop, preview):
     """Light and photo-led: own installed windows, free home measurement as the one offer,
     what we make, published offers, recent windows, three steps, reviews, showroom."""
     map_url, values = common_values(shop, preview, {"deep": "#38332d", "accent": "#9a7650", "paper": "#f6f2ec"})
-    wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I'd like a free home measurement.")
+    wa_url, call_url, mail_url = contact_links(shop, "Hi {name}, I'd like a quote for curtains or blinds.")
     main_url = wa_url or call_url or mail_url
     main_icon = ICONS["wa"] if wa_url else (ICONS["call"] if call_url else "")
-    main_label = shop.get("action_label") or "Book a free measurement"
+    main_label = shop.get("action_label") or "Ask for a quote"
     photos = shop.get("photos", [])
     gallery = shop.get("gallery", [])
 
@@ -711,7 +711,7 @@ def render_curtains(shop, preview):
         buttons += '<a class="btn btn-line" href="#work">See our work</a>'
     elif shop.get("kinds"):
         buttons += '<a class="btn btn-line" href="#make">What we make</a>'
-    top_cta = f'<a class="pill" href="{esc(main_url)}">{esc(shop.get("top_label", "Free measurement"))}</a>' if main_url else ""
+    top_cta = f'<a class="pill" href="{esc(main_url)}">{esc(shop.get("top_label", "Get a quote"))}</a>' if main_url else ""
 
     # Headline: words between *stars* are set in italics.
     headline = esc(shop.get("headline") or shop["name"])
@@ -734,7 +734,10 @@ def render_curtains(shop, preview):
 
     mosaic = ""
     if photos:
-        mosaic = '<div class="mosaic">' + "".join(fig(p, lazy=i > 0) for i, p in enumerate(photos[:3])) + "</div>"
+        # Four photos make an even 2x2 grid, so small photos are never shown wide.
+        even = len(photos) >= 4
+        shown = photos[:4] if even else photos[:3]
+        mosaic = f'<div class="mosaic{" even" if even else ""}">' + "".join(fig(p, lazy=i > 0) for i, p in enumerate(shown)) + "</div>"
 
     nav = []
     make_html = ""
@@ -752,7 +755,7 @@ def render_curtains(shop, preview):
             text = f'<p>{esc(k["text"])}</p>' if k.get("text") else ""
             cols.append(f'<div class="kind">{top}<h3>{esc(k["title"])}</h3>{text}<ul>{items}</ul></div>')
         intro = f'<p>{esc(shop["make_intro"])}</p>' if shop.get("make_intro") else "<p></p>"
-        make_html = (f'<section class="make" id="make"><div class="wrap"><div class="head"><div><p class="eyebrow">{esc(shop.get("make_kicker", "Made to measure"))}</p>'
+        make_html = (f'<section class="make" id="make"><div class="wrap"><div class="head"><div><p class="eyebrow">{esc(shop.get("make_kicker", "Our range"))}</p>'
                      f'<h2>{esc(shop.get("make_title", "What we make"))}</h2></div>{intro}</div>'
                      f'<div class="kinds" style="--n:{min(len(kinds), 3)}">{"".join(cols)}</div></div></section>')
         nav.append('<a href="#make">What we make</a>')
@@ -782,7 +785,7 @@ def render_curtains(shop, preview):
     sintro = f'<p>{esc(shop["steps_intro"])}</p>' if shop.get("steps_intro") else "<p></p>"
     snote = f'<p class="pnote">{esc(shop["steps_note"])}</p>' if preview and shop.get("steps_note") else ""
     how_html = (f'<section class="how" id="how"><div class="wrap"><div class="head"><div><p class="eyebrow">{esc(shop.get("steps_kicker", "How it works"))}</p>'
-                f'<h2>{esc(shop.get("steps_title", "From measuring to hanging"))}</h2></div>{sintro}</div>'
+                f'<h2>{esc(shop.get("steps_title", "What to expect"))}</h2></div>{sintro}</div>'
                 f'<ol style="--n:{min(len(steps), 3)}">{lis}</ol>{snote}</div></section>')
     nav.append('<a href="#how">How it works</a>')
 
@@ -830,8 +833,8 @@ def render_curtains(shop, preview):
         "NAV": "".join(nav), "TOP_CTA": top_cta, "HEADLINE": headline,
         "BUTTONS": buttons, "FACTS": facts_html, "MOSAIC": mosaic,
         "MAKE": make_html, "OFFERS": offers_html, "WORK": work_html, "HOW": how_html, "REVIEWS": reviews_html,
-        "BOOK_KICKER": esc(shop.get("book_kicker", "Free, no obligation")),
-        "BOOK_TITLE": esc(shop.get("book_title", "Book a home measurement")),
+        "BOOK_KICKER": esc(shop.get("book_kicker", "Get in touch")),
+        "BOOK_TITLE": esc(shop.get("book_title", "Ask for a quote")),
         "BOOK_TEXT": esc(shop.get("book_text", "Send us a message with your area and a good time. These help us prepare:")),
         "BOOK_TIPS": tips_html, "BOOK_BUTTONS": "".join(bbtns),
         "PLACE_EXTRA": f'<a href="{esc(call_url)}">Call {esc(shop["phone"])}</a>' if call_url else "",
