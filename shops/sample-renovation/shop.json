@@ -1,0 +1,158 @@
+{
+  "preview": true,
+  "photo_license": "Pexels licence: free to use, credit given",
+  "slug": "sample-renovation",
+  "trade": "renovation",
+  "name": "Sample Home Renovation",
+  "category": "Bathroom and home renovation",
+  "area": "Sample Town",
+  "tagline": "We help you choose tiles and fittings, keep you updated while the work goes on, and hand over a finished room.",
+  "description": "Made-up renovation contractor, to show the Heartland Web renovation design. (Sample site.)",
+  "hero_lines": [
+    "Sample",
+    "Home Renovation"
+  ],
+  "phone": "+65 6000 0000",
+  "action_label": "Call for a quote",
+  "top_label": "Call",
+  "address": "Blk 000 Sample Avenue 1, #01-00, Singapore 000000",
+  "map_query": "Sample Town Singapore",
+  "about_title": "About us",
+  "about": [
+    "We renovate toilets, bathrooms and whole homes across Singapore, from our office at Sample Town.",
+    "Most of our customers come to us for a new toilet. We help you choose tiles and fittings, keep you updated as the work goes, and hand over a finished room."
+  ],
+  "highlights": [
+    "Toilet and bathroom renovation",
+    "Full home renovation",
+    "Help with tile selection",
+    "Mon to Sat, 8am to 6pm"
+  ],
+  "hours": {
+    "mon": "8am - 6pm",
+    "tue": "8am - 6pm",
+    "wed": "8am - 6pm",
+    "thu": "8am - 6pm",
+    "fri": "8am - 6pm",
+    "sat": "8am - 6pm",
+    "sun": "Closed"
+  },
+  "hours_note": "Hours may differ on public holidays.",
+  "rating": 4.8,
+  "review_count": 120,
+  "rating_source": "Google",
+  "reviews": [
+    {
+      "author": "Made-up review",
+      "stars": 5,
+      "text": "They explained each step and finished on the day they promised."
+    },
+    {
+      "author": "Made-up review",
+      "stars": 5,
+      "text": "Helped us choose tiles that fit our budget."
+    },
+    {
+      "author": "Made-up review",
+      "stars": 5,
+      "text": "Clean site every evening, which mattered with kids at home."
+    }
+  ],
+  "theme": {
+    "deep": "#1c3440",
+    "accent": "#e9a72b",
+    "paper": "#f1efea"
+  },
+  "photos": [
+    {
+      "file": "tiles.jpg",
+      "alt": "Hands holding a dark and a light marble-look tile side by side",
+      "position": "70% 50%"
+    }
+  ],
+  "photo_credits": [
+    "cottonbro studio on Pexels"
+  ],
+  "footer_note": "Sample site. The photo at the top is a stock picture.",
+  "headline": "Toilet and home renovation, handled from start to finish.",
+  "hero_kicker": "Renovation contractor (sample)",
+  "trust": [
+    {
+      "title": "Mon to Sat, 8am to 6pm",
+      "text": "Closed on Sundays"
+    },
+    {
+      "title": "Sample Town",
+      "text": "Our office"
+    }
+  ],
+  "services_title": "What we do",
+  "services_intro": "Most customers come to us for a new toilet. We also take on whole-home renovations, and help you choose the tiles and fittings that go into them.",
+  "services": [
+    {
+      "name": "Toilets and bathrooms",
+      "text": "New tiles, fittings and shower areas for common and master toilets."
+    },
+    {
+      "name": "Whole-home renovation",
+      "text": "When it's more than one room, we plan and carry out the whole job."
+    },
+    {
+      "name": "Tiles and fittings",
+      "text": "We help you pick tiles and fittings that work together and fit your budget."
+    }
+  ],
+  "work_title": "Recent work",
+  "gallery": [
+    {
+      "caption": "Common toilet",
+      "placeholder": "Your project photo here"
+    },
+    {
+      "caption": "Master bathroom",
+      "placeholder": "Your project photo here"
+    },
+    {
+      "caption": "Shower and wall tiles",
+      "placeholder": "Your project photo here"
+    },
+    {
+      "caption": "Whole home",
+      "placeholder": "Your project photo here"
+    }
+  ],
+  "gallery_note": "Preview note: photos of your own jobs go here, sorted by room. We never show stock photos as your work.",
+  "steps_note": "Preview note: these are typical job steps. We'd change them to match how you work.",
+  "steps": [
+    {
+      "title": "Call us",
+      "text": "Tell us which room and roughly what you have in mind. Photos help."
+    },
+    {
+      "title": "Site visit and quotation",
+      "text": "We come by, measure up and give you a quotation."
+    },
+    {
+      "title": "Choose tiles and fittings",
+      "text": "We help you pick, so everything works together."
+    },
+    {
+      "title": "Work and handover",
+      "text": "We keep you updated as the work goes, then hand over the finished room."
+    }
+  ],
+  "quote_title": "Ask for a quote",
+  "quote_text": "Call us during office hours, or email a few photos. These help us give you a price faster:",
+  "photo_sources": [
+    {
+      "file": "tiles.jpg",
+      "pexels_id": 6568682,
+      "photographer": "cottonbro studio",
+      "url": "https://www.pexels.com/photo/white-and-black-marble-tiles-in-hands-6568682/",
+      "use": "generic materials shot"
+    }
+  ],
+  "work_intro": "Toilets, bathrooms and whole homes we've renovated.",
+  "_note": "MADE-UP SAMPLE. This contractor, its address, phone number, rating and reviews are invented to show the renovation template. The photo is free-licence stock from Pexels.",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design."
+}

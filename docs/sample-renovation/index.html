@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample Home Renovation | Bathroom and home renovation in Sample Town</title>
+<meta name="description" content="Made-up renovation contractor, to show the Heartland Web renovation design. (Sample site.)">
+<meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Renovation, interior and handyman layout. Built from docs/references.md in the private repo:
+   finished room first, trust row, services, work by room, job steps, reviews, quote. */
+:root{
+  --deep:#1c3440;--accent:#e9a72b;--paper:#f1efea;
+  --ink:#15181a;--muted:#5b6064;--line:rgba(21,24,26,.13);--white:#fff;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(20px,4.5vw,64px);--max:1280px;--ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font);font-stretch:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{margin:0;font-weight:760;font-stretch:118%;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(34px,4.2vw,56px)}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:clamp(72px,9vw,128px) 0}
+
+.preview{background:var(--ink);color:#e6e4df;font-size:13px;text-align:center;padding:8px 16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;height:68px;gap:32px}
+.brand{font-weight:780;font-stretch:112%;font-size:18px;letter-spacing:-.01em;text-decoration:none;line-height:1.1}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:650;font-size:15px;white-space:nowrap;transition:transform .15s var(--ease)}
+.pill svg{width:17px;height:17px}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:8px;font-weight:650;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),background .2s,filter .2s}
+.btn svg{width:19px;height:19px}
+.btn:active,.pill:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:var(--ink)}
+.btn-main:hover{filter:brightness(1.06)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero: the finished room first, offer on the dark side */
+.hero{position:relative;padding:0;color:#fff;background:var(--deep);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 88%,transparent) 34%,color-mix(in srgb,var(--deep) 20%,transparent) 68%,transparent 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero.flip::before{background:linear-gradient(270deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 88%,transparent) 34%,color-mix(in srgb,var(--deep) 20%,transparent) 68%,transparent 100%)}
+.hero.flip .lead{margin-left:auto}
+.hero .lead{min-height:min(calc(100svh - 190px),640px);display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,7vw,96px) 0;max-width:640px}
+.kicker{margin:0 0 22px;font-size:15px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(44px,5.6vw,80px);text-wrap:balance}
+.hero .tag{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:rgba(255,255,255,.84);max-width:46ch;margin:24px 0 34px}
+.trust{position:relative;z-index:2;background:rgba(0,0,0,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.14)}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
+.trust li{padding:20px 24px;border-left:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.78);line-height:1.4}
+.trust li:first-child{border-left:0;padding-left:0}
+.trust b{display:block;color:#fff;font-size:17px;font-weight:700;margin-bottom:2px}
+.trust .stars{color:var(--accent);letter-spacing:2px}
+
+/* section heads */
+.head{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:end;margin-bottom:56px}
+.head p{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
+
+/* services */
+.services{background:#fff}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0 36px;counter-reset:s}
+.svc li{counter-increment:s;border-top:2px solid var(--ink);padding:22px 0 8px}
+.svc li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.svc h3{font-size:23px;font-stretch:110%;margin-bottom:10px}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+
+/* work, by room */
+.gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:repeat(2,minmax(220px,300px));gap:14px}
+.gallery figure{position:relative;margin:0;overflow:hidden;border-radius:6px;background:#ddd}
+.gallery figure:first-child{grid-row:span 2}
+.gallery figure:nth-child(4){grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.3;box-shadow:0 6px 20px -8px rgba(0,0,0,.35)}
+.gallery figcaption b{display:block;font-size:15px}
+.gallery figcaption span{color:var(--muted)}
+.gallery figure.ph{display:grid;place-items:center;text-align:center;padding:20px;background-color:color-mix(in srgb,var(--deep) 5%,#fff);background-image:linear-gradient(rgba(21,24,26,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,24,26,.07) 1px,transparent 1px);background-size:46px 46px;background-position:-1px -1px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--deep) 22%,transparent)}
+.ph svg{display:block;width:30px;height:30px;margin:0 auto 12px;color:var(--deep);opacity:.7}
+.ph b{display:block;font-size:18px;font-stretch:108%;margin-bottom:4px}
+.ph span{font-size:14px;color:var(--muted)}
+.pnote{margin:18px 0 0;font-size:14px;color:var(--muted)}
+
+/* how a job works */
+.steps{background:var(--deep);color:#fff}
+.steps .head p{color:rgba(255,255,255,.72)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:28px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-top:74px}
+.steps li::before{content:counter(st);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:760;font-size:19px}
+.steps li::after{content:"";position:absolute;top:24px;left:60px;right:-16px;height:1px;background:rgba(255,255,255,.25)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px;font-stretch:110%;margin-bottom:10px}
+.steps p{margin:0;color:rgba(255,255,255,.76);font-size:16px}
+.steps .pnote{color:rgba(255,255,255,.6);margin-top:40px}
+
+/* reviews */
+.reviews .wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(40px,6vw,96px);align-items:start}
+.score .n{font-weight:780;font-stretch:120%;font-size:clamp(88px,10vw,136px);line-height:.9;letter-spacing:-.04em}
+.score .stars{color:var(--accent);font-size:24px;letter-spacing:3px;margin:14px 0 6px}
+.score p{margin:0 0 22px;color:var(--muted)}
+.score a{font-weight:600;font-size:15px}
+.quotes blockquote{margin:0;font-size:clamp(24px,2.5vw,34px);line-height:1.3;font-weight:560;font-stretch:104%;letter-spacing:-.01em;text-wrap:pretty}
+.quotes cite{display:block;margin-top:18px;font-style:normal;color:var(--muted);font-size:15px}
+.quotes .more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+.quotes .more p{margin:0 0 10px;font-size:17px}
+.quotes .more span{font-size:14px;color:var(--muted)}
+
+/* quote and contact */
+.contact{background:#fff}
+.contact .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,88px);align-items:start}
+.ask p{color:var(--muted);font-size:18px;max-width:50ch;margin:20px 0 26px}
+.send{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.send li{display:flex;gap:12px;align-items:flex-start;font-size:16px;background:var(--paper);border-radius:6px;padding:14px 16px}
+.send li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--accent)}
+.card{background:var(--paper);border-radius:8px;padding:32px;box-shadow:0 1px 0 var(--line)}
+.card h3{font-size:20px;font-stretch:108%;margin-bottom:12px}
+.card address{font-style:normal;font-size:17px;line-height:1.55}
+.card .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 26px;font-weight:600;font-size:15px}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa0a3}
+.status.open .dot{background:#22a45d;box-shadow:0 0 0 4px rgba(34,164,93,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{padding:7px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.card .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+footer{background:var(--ink);color:#c5c7c8;padding:56px 0 120px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer strong{display:block;font-size:20px;font-weight:760;font-stretch:112%;color:#fff;margin-bottom:8px}
+footer .r{text-align:right;max-width:460px}
+footer .r span{display:block}
+
+.bar{display:none}
+@media (max-width:980px){
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .trust li{padding:16px 18px 16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .trust li:nth-child(2n){padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+  .trust li:nth-child(-n+2){border-top:0}
+  .head{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
+  .svc{grid-template-columns:1fr 1fr;gap:8px 28px}
+  .steps ol{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .steps li::after{display:none}
+  .reviews .wrap,.contact .wrap{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero>img{position:relative;height:auto;aspect-ratio:4/3;max-height:46svh}
+  .hero::before{display:none}
+  .hero .lead{min-height:0;padding:34px 0 36px}
+  .trust{background:rgba(0,0,0,.22)}
+  .btns .btn{flex:1 1 100%}
+  .svc,.steps ol,.send,.quotes .more{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}
+  .gallery figure:first-child{grid-row:auto;grid-column:span 2;height:250px}
+  .gallery figure:nth-child(4){grid-column:span 2}
+  .gallery figcaption{left:10px;bottom:10px;padding:7px 10px;font-size:13px}
+  .gallery figcaption span{display:none}
+  .hero.flip .lead{margin-left:0}
+  .card{padding:24px}
+  footer .r{text-align:left}
+  .bar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:12px;padding:6px;gap:6px;box-shadow:0 12px 32px -10px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;text-decoration:none;font-weight:650;font-size:15px;color:var(--ink)}
+  .bar a:first-child{background:var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lead>*{animation:up .8s var(--ease) both}
+  .hero h1{animation-delay:.05s}.hero .tag{animation-delay:.1s}.hero .btns{animation-delay:.15s}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+<div class="preview">Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.</div>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">Sample Home Renovation</a>
+    <nav aria-label="Sections"><a href="#services">Services</a><a href="#work">Our work</a><a href="#how">How it works</a><a href="#reviews">Reviews</a><a href="#contact">Contact</a></nav>
+    <a class="pill" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>+65 6000 0000</a>
+  </div>
+</header>
+<main>
+<section class="hero">
+  <img src="photos/tiles.jpg" alt="Hands holding a dark and a light marble-look tile side by side" fetchpriority="high" style="object-position:70% 50%">
+  <div class="wrap">
+    <div class="lead">
+      <p class="kicker">Renovation contractor (sample)</p>
+      <h1>Toilet and home renovation, handled from start to finish.</h1>
+      <p class="tag">We help you choose tiles and fittings, keep you updated while the work goes on, and hand over a finished room.</p>
+      <div class="btns"><a class="btn btn-main" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call for a quote</a><a class="btn btn-ghost" href="#work">See the work</a></div>
+    </div>
+  </div>
+  <div class="trust"><div class="wrap"><ul style="--n:3"><li><b>4.8 <span class="stars" aria-hidden="true">★★★★★</span></b>120 reviews on Google</li><li><b>Mon to Sat, 8am to 6pm</b>Closed on Sundays</li><li><b>Sample Town</b>Our office</li></ul></div></div>
+</section>
+<section class="services" id="services"><div class="wrap"><div class="head"><h2>What we do</h2><p>Most customers come to us for a new toilet. We also take on whole-home renovations, and help you choose the tiles and fittings that go into them.</p></div><ol class="svc" style="--n:3"><li><h3>Toilets and bathrooms</h3><p>New tiles, fittings and shower areas for common and master toilets.</p></li><li><h3>Whole-home renovation</h3><p>When it&#x27;s more than one room, we plan and carry out the whole job.</p></li><li><h3>Tiles and fittings</h3><p>We help you pick tiles and fittings that work together and fit your budget.</p></li></ol></div></section>
+<section class="work" id="work"><div class="wrap"><div class="head"><h2>Recent work</h2><p>Toilets, bathrooms and whole homes we&#x27;ve renovated.</p></div><div class="gallery"><figure class="ph"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.5-2h7.4l1.5 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg><b>Common toilet</b><span>Your project photo here</span></div></figure><figure class="ph"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.5-2h7.4l1.5 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg><b>Master bathroom</b><span>Your project photo here</span></div></figure><figure class="ph"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.5-2h7.4l1.5 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg><b>Shower and wall tiles</b><span>Your project photo here</span></div></figure><figure class="ph"><div><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 8.5A1.5 1.5 0 0 1 4.5 7h2.3l1.5-2h7.4l1.5 2h2.3A1.5 1.5 0 0 1 21 8.5v9A1.5 1.5 0 0 1 19.5 19h-15A1.5 1.5 0 0 1 3 17.5Z"/><circle cx="12" cy="12.5" r="3.5"/></svg><b>Whole home</b><span>Your project photo here</span></div></figure></div><p class="pnote">Preview note: photos of your own jobs go here, sorted by room. We never show stock photos as your work.</p></div></section>
+<section class="steps" id="how"><div class="wrap"><div class="head"><h2>How a job works</h2><p></p></div><ol style="--n:4"><li><h3>Call us</h3><p>Tell us which room and roughly what you have in mind. Photos help.</p></li><li><h3>Site visit and quotation</h3><p>We come by, measure up and give you a quotation.</p></li><li><h3>Choose tiles and fittings</h3><p>We help you pick, so everything works together.</p></li><li><h3>Work and handover</h3><p>We keep you updated as the work goes, then hand over the finished room.</p></li></ol><p class="pnote">Preview note: these are typical job steps. We&#x27;d change them to match how you work.</p></div></section>
+<section class="reviews" id="reviews"><div class="wrap"><div class="score"><div class="n">4.8</div><div class="stars" aria-label="4.8 out of 5">★★★★★</div><p>120 reviews on Google</p><a href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Town%20Singapore" target="_blank" rel="noopener">Read them on Google Maps</a></div><div class="quotes"><blockquote>“They explained each step and finished on the day they promised.”</blockquote><cite>Made-up review, on Google</cite><div class="more"><div><p>“Helped us choose tiles that fit our budget.”</p><span>Made-up review</span></div><div><p>“Clean site every evening, which mattered with kids at home.”</p><span>Made-up review</span></div></div></div></div></section>
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="ask">
+      <h2>Ask for a quote</h2>
+      <p>Call us during office hours, or email a few photos. These help us give you a price faster:</p>
+      <ul class="send"><li>Photos of the space as it is now</li><li>Rough size, or your floor plan</li><li>What you&#x27;d like changed</li><li>When you&#x27;d like it done</li></ul>
+      <div class="btns"><a class="btn btn-main" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call +65 6000 0000</a></div>
+    </div>
+    <aside class="card" aria-label="Address and hours">
+      <h3>Our office</h3>
+      <address>Blk 000 Sample Avenue 1<br>#01-00<br>Singapore 000000</address>
+      <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Town%20Singapore" target="_blank" rel="noopener">Get directions</a><a href="tel:+6560000000">Call +65 6000 0000</a></div>
+      <p class="status" id="status"><span class="dot"></span><span id="status-text">Opening hours</span></p>
+      <table class="hours" id="hours"><tr data-day="0"><th>Monday</th><td>8am - 6pm</td></tr><tr data-day="1"><th>Tuesday</th><td>8am - 6pm</td></tr><tr data-day="2"><th>Wednesday</th><td>8am - 6pm</td></tr><tr data-day="3"><th>Thursday</th><td>8am - 6pm</td></tr><tr data-day="4"><th>Friday</th><td>8am - 6pm</td></tr><tr data-day="5"><th>Saturday</th><td>8am - 6pm</td></tr><tr data-day="6"><th>Sunday</th><td>Closed</td></tr></table>
+      <p class="note">Hours may differ on public holidays.</p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>Sample Home Renovation</strong>Blk 000 Sample Avenue 1, #01-00, Singapore 000000</div>
+    <div class="r"><span>Sample site. The photo at the top is a stock picture.</span><span>Website by Heartland Web</span><span>Photos: cottonbro studio on Pexels</span></div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions"><a href="tel:+6560000000">Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Sample%20Town%20Singapore" target="_blank" rel="noopener">Directions</a></nav>
+<script>
+{
+  const hours={"0": "8am - 6pm", "1": "8am - 6pm", "2": "8am - 6pm", "3": "8am - 6pm", "4": "8am - 6pm", "5": "8am - 6pm", "6": "Closed"};
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const row=document.querySelector('#hours tr[data-day="'+idx+'"]');
+  if(row)row.className="today";
+  const mins=s=>{const m=s.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let open=false,closes="",known=false;
+  if(/24 hours/i.test(today)){open=true;known=true}
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const a=mins(p[0]);let b=mins(p[1]);if(a===null||b===null)return;known=true;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  const el=document.getElementById("status"),txt=document.getElementById("status-text");
+  if(/closed/i.test(today))txt.textContent="Closed today";
+  else if(!known)txt.textContent="Today: "+today;
+  else if(open){el.classList.add("open");txt.textContent=closes?"Open now, until "+closes:"Open now, 24 hours"}
+  else txt.textContent="Closed now · today "+today;
+}
+</script>
+</body>
+</html>

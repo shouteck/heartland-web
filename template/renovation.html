@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{{TITLE}}</title>
+<meta name="description" content="{{DESCRIPTION}}">
+{{ROBOTS}}
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<style>
+/* Renovation, interior and handyman layout. Built from docs/references.md in the private repo:
+   finished room first, trust row, services, work by room, job steps, reviews, quote. */
+:root{
+  --deep:{{DEEP}};--accent:{{ACCENT}};--paper:{{PAPER}};
+  --ink:#15181a;--muted:#5b6064;--line:rgba(21,24,26,.13);--white:#fff;
+  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
+  --gut:clamp(20px,4.5vw,64px);--max:1280px;--ease:cubic-bezier(.23,1,.32,1);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font);font-stretch:100%;-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent}
+img{display:block;max-width:100%}
+a{color:inherit}
+.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
+h1,h2,h3{margin:0;font-weight:760;font-stretch:118%;letter-spacing:-.02em;line-height:1.02}
+h2{font-size:clamp(34px,4.2vw,56px)}
+svg{flex:none}
+:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
+section{padding:clamp(72px,9vw,128px) 0}
+
+.preview{background:var(--ink);color:#e6e4df;font-size:13px;text-align:center;padding:8px 16px}
+
+/* header */
+.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.94);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;height:68px;gap:32px}
+.brand{font-weight:780;font-stretch:112%;font-size:18px;letter-spacing:-.01em;text-decoration:none;line-height:1.1}
+.top nav{display:flex;gap:28px;margin-left:auto;font-size:15px;font-weight:500}
+.top nav a{text-decoration:none;color:var(--muted)}
+.top nav a:hover{color:var(--ink)}
+.pill{display:inline-flex;align-items:center;gap:8px;padding:11px 18px;border-radius:8px;background:var(--deep);color:#fff;text-decoration:none;font-weight:650;font-size:15px;white-space:nowrap;transition:transform .15s var(--ease)}
+.pill svg{width:17px;height:17px}
+
+/* buttons */
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 24px;border-radius:8px;font-weight:650;font-size:16px;text-decoration:none;transition:transform .15s var(--ease),background .2s,filter .2s}
+.btn svg{width:19px;height:19px}
+.btn:active,.pill:active{transform:scale(.97)}
+.btn-main{background:var(--accent);color:var(--ink)}
+.btn-main:hover{filter:brightness(1.06)}
+.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.55)}
+.btn-ghost:hover{background:rgba(255,255,255,.1)}
+.btn-line{color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--line);background:#fff}
+.btn-line:hover{box-shadow:inset 0 0 0 1.5px var(--ink)}
+
+/* hero: the finished room first, offer on the dark side */
+.hero{position:relative;padding:0;color:#fff;background:var(--deep);overflow:hidden}
+.hero>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 88%,transparent) 34%,color-mix(in srgb,var(--deep) 20%,transparent) 68%,transparent 100%)}
+.hero .wrap{position:relative;z-index:2}
+.hero.flip::before{background:linear-gradient(270deg,var(--deep) 0%,color-mix(in srgb,var(--deep) 88%,transparent) 34%,color-mix(in srgb,var(--deep) 20%,transparent) 68%,transparent 100%)}
+.hero.flip .lead{margin-left:auto}
+.hero .lead{min-height:min(calc(100svh - 190px),640px);display:flex;flex-direction:column;justify-content:center;padding:clamp(56px,7vw,96px) 0;max-width:640px}
+.kicker{margin:0 0 22px;font-size:15px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:12px}
+.kicker::before{content:"";width:28px;height:2px;background:currentColor}
+.hero h1{font-size:clamp(44px,5.6vw,80px);text-wrap:balance}
+.hero .tag{font-size:clamp(18px,1.5vw,20px);line-height:1.55;color:rgba(255,255,255,.84);max-width:46ch;margin:24px 0 34px}
+.trust{position:relative;z-index:2;background:rgba(0,0,0,.34);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);border-top:1px solid rgba(255,255,255,.14)}
+.trust ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr)}
+.trust li{padding:20px 24px;border-left:1px solid rgba(255,255,255,.14);font-size:14px;color:rgba(255,255,255,.78);line-height:1.4}
+.trust li:first-child{border-left:0;padding-left:0}
+.trust b{display:block;color:#fff;font-size:17px;font-weight:700;margin-bottom:2px}
+.trust .stars{color:var(--accent);letter-spacing:2px}
+
+/* section heads */
+.head{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:end;margin-bottom:56px}
+.head p{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
+
+/* services */
+.services{background:#fff}
+.svc{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:0 36px;counter-reset:s}
+.svc li{counter-increment:s;border-top:2px solid var(--ink);padding:22px 0 8px}
+.svc li::before{content:counter(s,decimal-leading-zero);display:block;font-weight:700;font-size:14px;color:var(--muted);margin-bottom:18px;font-variant-numeric:tabular-nums}
+.svc h3{font-size:23px;font-stretch:110%;margin-bottom:10px}
+.svc p{margin:0;color:var(--muted);font-size:16px}
+
+/* work, by room */
+.gallery{display:grid;grid-template-columns:1.35fr 1fr 1fr;grid-template-rows:repeat(2,minmax(220px,300px));gap:14px}
+.gallery figure{position:relative;margin:0;overflow:hidden;border-radius:6px;background:#ddd}
+.gallery figure:first-child{grid-row:span 2}
+.gallery figure:nth-child(4){grid-column:span 2}
+.gallery img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease)}
+.gallery figure:hover img{transform:scale(1.03)}
+.gallery figcaption{position:absolute;left:14px;bottom:14px;background:#fff;border-radius:6px;padding:9px 13px;font-size:14px;line-height:1.3;box-shadow:0 6px 20px -8px rgba(0,0,0,.35)}
+.gallery figcaption b{display:block;font-size:15px}
+.gallery figcaption span{color:var(--muted)}
+.gallery figure.ph{display:grid;place-items:center;text-align:center;padding:20px;background-color:color-mix(in srgb,var(--deep) 5%,#fff);background-image:linear-gradient(rgba(21,24,26,.07) 1px,transparent 1px),linear-gradient(90deg,rgba(21,24,26,.07) 1px,transparent 1px);background-size:46px 46px;background-position:-1px -1px;box-shadow:inset 0 0 0 1.5px color-mix(in srgb,var(--deep) 22%,transparent)}
+.ph svg{display:block;width:30px;height:30px;margin:0 auto 12px;color:var(--deep);opacity:.7}
+.ph b{display:block;font-size:18px;font-stretch:108%;margin-bottom:4px}
+.ph span{font-size:14px;color:var(--muted)}
+.pnote{margin:18px 0 0;font-size:14px;color:var(--muted)}
+
+/* how a job works */
+.steps{background:var(--deep);color:#fff}
+.steps .head p{color:rgba(255,255,255,.72)}
+.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),1fr);gap:28px;counter-reset:st}
+.steps li{counter-increment:st;position:relative;padding-top:74px}
+.steps li::before{content:counter(st);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--accent);color:var(--ink);font-weight:760;font-size:19px}
+.steps li::after{content:"";position:absolute;top:24px;left:60px;right:-16px;height:1px;background:rgba(255,255,255,.25)}
+.steps li:last-child::after{display:none}
+.steps h3{font-size:22px;font-stretch:110%;margin-bottom:10px}
+.steps p{margin:0;color:rgba(255,255,255,.76);font-size:16px}
+.steps .pnote{color:rgba(255,255,255,.6);margin-top:40px}
+
+/* reviews */
+.reviews .wrap{display:grid;grid-template-columns:4fr 8fr;gap:clamp(40px,6vw,96px);align-items:start}
+.score .n{font-weight:780;font-stretch:120%;font-size:clamp(88px,10vw,136px);line-height:.9;letter-spacing:-.04em}
+.score .stars{color:var(--accent);font-size:24px;letter-spacing:3px;margin:14px 0 6px}
+.score p{margin:0 0 22px;color:var(--muted)}
+.score a{font-weight:600;font-size:15px}
+.quotes blockquote{margin:0;font-size:clamp(24px,2.5vw,34px);line-height:1.3;font-weight:560;font-stretch:104%;letter-spacing:-.01em;text-wrap:pretty}
+.quotes cite{display:block;margin-top:18px;font-style:normal;color:var(--muted);font-size:15px}
+.quotes .more{display:grid;grid-template-columns:1fr 1fr;gap:28px;margin-top:44px;padding-top:32px;border-top:1px solid var(--line)}
+.quotes .more p{margin:0 0 10px;font-size:17px}
+.quotes .more span{font-size:14px;color:var(--muted)}
+
+/* quote and contact */
+.contact{background:#fff}
+.contact .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,88px);align-items:start}
+.ask p{color:var(--muted);font-size:18px;max-width:50ch;margin:20px 0 26px}
+.send{list-style:none;margin:0 0 34px;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.send li{display:flex;gap:12px;align-items:flex-start;font-size:16px;background:var(--paper);border-radius:6px;padding:14px 16px}
+.send li::before{content:"";flex:none;width:8px;height:8px;margin-top:9px;border-radius:2px;background:var(--accent)}
+.card{background:var(--paper);border-radius:8px;padding:32px;box-shadow:0 1px 0 var(--line)}
+.card h3{font-size:20px;font-stretch:108%;margin-bottom:12px}
+.card address{font-style:normal;font-size:17px;line-height:1.55}
+.card .links{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 26px;font-weight:600;font-size:15px}
+.status{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 12px;padding-top:22px;border-top:1px solid var(--line)}
+.dot{width:9px;height:9px;border-radius:50%;background:#9aa0a3}
+.status.open .dot{background:#22a45d;box-shadow:0 0 0 4px rgba(34,164,93,.18)}
+.hours{width:100%;border-collapse:collapse;font-size:15px}
+.hours th,.hours td{padding:7px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
+.hours td{text-align:right;font-variant-numeric:tabular-nums}
+.hours tr.today th,.hours tr.today td{font-weight:700}
+.card .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
+
+footer{background:var(--ink);color:#c5c7c8;padding:56px 0 120px;font-size:14px}
+footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
+footer strong{display:block;font-size:20px;font-weight:760;font-stretch:112%;color:#fff;margin-bottom:8px}
+footer .r{text-align:right;max-width:460px}
+footer .r span{display:block}
+
+.bar{display:none}
+@media (max-width:980px){
+  .top nav{display:none}
+  .top .wrap{justify-content:space-between}
+  .trust ul{grid-template-columns:1fr 1fr}
+  .trust li{padding:16px 18px 16px 0;border-left:0;border-top:1px solid rgba(255,255,255,.12)}
+  .trust li:nth-child(2n){padding-left:18px;border-left:1px solid rgba(255,255,255,.12)}
+  .trust li:nth-child(-n+2){border-top:0}
+  .head{grid-template-columns:1fr;gap:16px;margin-bottom:36px}
+  .svc{grid-template-columns:1fr 1fr;gap:8px 28px}
+  .steps ol{grid-template-columns:1fr 1fr;gap:40px 28px}
+  .steps li::after{display:none}
+  .reviews .wrap,.contact .wrap{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  body{font-size:16px}
+  .hero>img{position:relative;height:auto;aspect-ratio:4/3;max-height:46svh}
+  .hero::before{display:none}
+  .hero .lead{min-height:0;padding:34px 0 36px}
+  .trust{background:rgba(0,0,0,.22)}
+  .btns .btn{flex:1 1 100%}
+  .svc,.steps ol,.send,.quotes .more{grid-template-columns:1fr}
+  .gallery{grid-template-columns:1fr 1fr;grid-template-rows:none;grid-auto-rows:170px}
+  .gallery figure:first-child{grid-row:auto;grid-column:span 2;height:250px}
+  .gallery figure:nth-child(4){grid-column:span 2}
+  .gallery figcaption{left:10px;bottom:10px;padding:7px 10px;font-size:13px}
+  .gallery figcaption span{display:none}
+  .hero.flip .lead{margin-left:0}
+  .card{padding:24px}
+  footer .r{text-align:left}
+  .bar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:12px;padding:6px;gap:6px;box-shadow:0 12px 32px -10px rgba(0,0,0,.45),0 0 0 1px var(--line)}
+  .bar a{flex:1;display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:8px;text-decoration:none;font-weight:650;font-size:15px;color:var(--ink)}
+  .bar a:first-child{background:var(--accent)}
+}
+@media (prefers-reduced-motion:no-preference){
+  .hero .lead>*{animation:up .8s var(--ease) both}
+  .hero h1{animation-delay:.05s}.hero .tag{animation-delay:.1s}.hero .btns{animation-delay:.15s}
+  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+}
+</style>
+</head>
+<body>
+{{BANNER}}
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#">{{NAME}}</a>
+    <nav aria-label="Sections">{{NAV}}</nav>
+    {{TOP_CTA}}
+  </div>
+</header>
+<main>
+<section class="hero{{HERO_CLASS}}">
+  {{HERO_IMG}}
+  <div class="wrap">
+    <div class="lead">
+      <p class="kicker">{{KICKER}}</p>
+      <h1>{{HEADLINE}}</h1>
+      <p class="tag">{{TAGLINE}}</p>
+      <div class="btns">{{BUTTONS}}</div>
+    </div>
+  </div>
+  <div class="trust"><div class="wrap"><ul style="--n:{{TRUST_N}}">{{TRUST}}</ul></div></div>
+</section>
+{{SERVICES}}
+{{WORK}}
+{{STEPS}}
+{{REVIEWS}}
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="ask">
+      <h2>{{QUOTE_TITLE}}</h2>
+      <p>{{QUOTE_TEXT}}</p>
+      {{QUOTE_TIPS}}
+      <div class="btns">{{QUOTE_BUTTONS}}</div>
+    </div>
+    <aside class="card" aria-label="Address and hours">
+      <h3>{{PLACE_TITLE}}</h3>
+      <address>{{ADDRESS}}</address>
+      <div class="links"><a href="{{MAP_URL}}" target="_blank" rel="noopener">Get directions</a>{{PLACE_EXTRA}}</div>
+      <p class="status" id="status"><span class="dot"></span><span id="status-text">Opening hours</span></p>
+      <table class="hours" id="hours">{{HOUR_ROWS}}</table>
+      <p class="note">{{HOURS_NOTE}}</p>
+    </aside>
+  </div>
+</section>
+</main>
+<footer>
+  <div class="wrap">
+    <div><strong>{{NAME}}</strong>{{ADDRESS_LINE}}</div>
+    <div class="r">{{FOOTER_EXTRA}}<span>Website by Heartland Web</span>{{CREDITS}}</div>
+  </div>
+</footer>
+<nav class="bar" aria-label="Quick actions">{{BAR}}</nav>
+<script>
+{
+  const hours={{HOURS_JSON}};
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const row=document.querySelector('#hours tr[data-day="'+idx+'"]');
+  if(row)row.className="today";
+  const mins=s=>{const m=s.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let open=false,closes="",known=false;
+  if(/24 hours/i.test(today)){open=true;known=true}
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const a=mins(p[0]);let b=mins(p[1]);if(a===null||b===null)return;known=true;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  const el=document.getElementById("status"),txt=document.getElementById("status-text");
+  if(/closed/i.test(today))txt.textContent="Closed today";
+  else if(!known)txt.textContent="Today: "+today;
+  else if(open){el.classList.add("open");txt.textContent=closes?"Open now, until "+closes:"Open now, 24 hours"}
+  else txt.textContent="Closed now · today "+today;
+}
+</script>
+</body>
+</html>
