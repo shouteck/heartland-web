@@ -24,6 +24,20 @@ DAY_NAMES = {"mon": "Monday", "tue": "Tuesday", "wed": "Wednesday",
 
 REQUIRED = ["slug", "name", "category", "address", "hours"]
 
+# What the main button asks for depends on the trade. A button only appears for a
+# contact method the business lists publicly (whatsapp, phone or email in shop.json).
+TRADES = {
+    "food":       {"label": "Order on WhatsApp", "path": "Order ahead", "path_text": "Message us, collect at the counter", "items": "Menu"},
+    "salon":      {"label": "Book an appointment", "path": "Book a visit", "path_text": "Pick a time that suits you", "items": "Services"},
+    "beauty":     {"label": "Book an appointment", "path": "Book a visit", "path_text": "Pick a time that suits you", "items": "Treatments"},
+    "renovation": {"label": "Ask for a free quote", "path": "Get a quote", "path_text": "Tell us about your home", "items": "Price guide"},
+    "tuition":    {"label": "Ask about classes", "path": "Enquire", "path_text": "Levels, timings and fees", "items": "Classes"},
+    "clinic":     {"label": "Book an appointment", "path": "Book a visit", "path_text": "Call or message the clinic", "items": "Services"},
+    "florist":    {"label": "Order flowers", "path": "Order flowers", "path_text": "Tell us the occasion and date", "items": "Bouquets"},
+    "retail":     {"label": "Ask us", "path": "Ask us", "path_text": "Check stock or opening hours", "items": "Products"},
+    "other":      {"label": "Get in touch", "path": "Get in touch", "path_text": "We reply quickly", "items": "Services"},
+}
+
 
 def esc(value):
     return html.escape(str(value), quote=True)
@@ -61,19 +75,25 @@ def render(shop, preview):
     map_q = shop.get("map_query") or f"{name} {shop['address']}"
     map_url = "https://www.google.com/maps/search/?api=1&query=" + quote(map_q)
 
-    wa_url = call_url = ""
+    trade = TRADES.get(shop.get("trade", "other"), TRADES["other"])
+    wa_url = call_url = mail_url = ""
     if shop.get("whatsapp"):
         msg = quote(shop.get("whatsapp_message", f"Hi {name}, I saw your website."))
         wa_url = f"https://wa.me/{digits(shop['whatsapp'])}?text={msg}"
     if shop.get("phone"):
         call_url = f"tel:+{digits(shop['phone'])}"
-    main_url = wa_url or call_url
-    main_label = shop.get("whatsapp_label", "WhatsApp us") if wa_url else (f"Call {shop['phone']}" if call_url else "")
-    main_icon = ICONS["wa"] if wa_url else ICONS["call"]
+    if shop.get("email"):
+        mail_url = "mailto:" + shop["email"] + "?subject=" + quote(shop.get("email_subject", f"Enquiry for {name}"))
+    # Main action: WhatsApp if listed, else phone, else email. Label follows the trade.
+    main_url = wa_url or call_url or mail_url
+    main_icon = ICONS["wa"] if wa_url else (ICONS["call"] if call_url else "")
+    main_label = shop.get("action_label") or trade["label"]
+    if not wa_url and call_url and not shop.get("action_label"):
+        main_label = f"Call {shop['phone']}"
     main_btn = f'<a class="btn btn-yolk" href="{esc(main_url)}">{main_icon}{esc(main_label)}</a>' if main_url else ""
 
     items = shop.get("items", [])
-    items_title = shop.get("items_title", "Menu")
+    items_title = shop.get("items_title", trade["items"])
     hero_buttons = main_btn
     if items:
         hero_buttons += f'<a class="btn btn-line" href="#menu">See the {esc(items_title.lower())}</a>'
@@ -81,16 +101,16 @@ def render(shop, preview):
         hero_buttons += f'<a class="btn btn-line" href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>'
 
     top_cta = ""
-    if wa_url:
-        top_cta = f'<a class="pill" href="{esc(wa_url)}">{ICONS["wa"]}{esc(shop.get("top_label", "WhatsApp"))}</a>'
-    elif call_url:
-        top_cta = f'<a class="pill" href="{esc(call_url)}">{ICONS["call"]}Call</a>'
+    if main_url:
+        top_cta = f'<a class="pill" href="{esc(main_url)}">{main_icon}{esc(shop.get("top_label", "WhatsApp" if wa_url else ("Call" if call_url else "Email us")))}</a>'
 
     bar = []
     if wa_url:
         bar.append(f'<a href="{esc(wa_url)}">WhatsApp</a>')
     if call_url:
         bar.append(f'<a href="{esc(call_url)}">Call</a>')
+    if mail_url and not (wa_url and call_url):
+        bar.append(f'<a href="{esc(mail_url)}">Email</a>')
     bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">Directions</a>')
 
     # Name in the hero: an "&" gets the accent colour
@@ -108,8 +128,8 @@ def render(shop, preview):
     # Three quick paths under the hero
     paths = []
     if main_url:
-        paths.append((main_url, shop.get("path_contact_title", "Order ahead" if wa_url else "Call us"),
-                      shop.get("path_contact_text", "WhatsApp us, we reply fast" if wa_url else shop.get("phone", ""))))
+        paths.append((main_url, shop.get("path_contact_title", trade["path"]),
+                      shop.get("path_contact_text", trade["path_text"])))
     if items:
         first = items[0]
         paths.append(("#menu", f"The {items_title.lower()}", shop.get("path_menu_text", f'{first["name"]}, {first.get("price", "")}'.strip(", "))))

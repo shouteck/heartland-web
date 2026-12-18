@@ -132,7 +132,6 @@
     "accent": "#f4b400",
     "paper": "#f4f2ec"
   },
-  "whatsapp_label": "Order on WhatsApp",
   "about_title": "The same charcoal stove since 1987",
   "items_note": "Breakfast all day until 2pm on weekdays and 3pm on weekends. Prices in Singapore dollars.",
   "picks_title": "Order these first",
@@ -187,10 +186,10 @@
     "Kopi & Toast"
   ],
   "top_label": "Order",
-  "path_contact_text": "WhatsApp us, collect at the counter",
   "path_menu_text": "Toast set with eggs and kopi, $4.80",
   "path_visit_text": "Sample Food Centre, stall #01-00",
   "picks_nav": "What to order",
   "items_foot": "PayNow and cash accepted. Order ahead and we'll have it ready.",
-  "place_note": "Stall at the corner near the drinks counter. Seats are shared with the food centre."
+  "place_note": "Stall at the corner near the drinks counter. Seats are shared with the food centre.",
+  "trade": "food"
 }
