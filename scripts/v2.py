@@ -455,7 +455,10 @@ def render_v2(shop, preview, H):
         bar_items = list(shop.get("hero_bar", []))
         ralt = f'<li><span>{len(bar_items) + 1:02d}</span><b>{esc(rating)} <i>{stars}</i></b><small>{esc(rline)}</small></li>' if rating else ""
         bar_lis = "".join(f'<li><span>{k + 1:02d}</span><b>{esc(b["title"])}</b><small>{esc(b.get("text", ""))}</small></li>' for k, b in enumerate(bar_items)) + ralt
-        call_link = f'<a class="hx-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        if design == "chill":
+            call_link = f'<a class="btn btn-2 hx-call" href="{esc(call_url)}">Call {esc(phone)}</a>' if call_url and first != call_url else ""
+        else:
+            call_link = f'<a class="hx-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
         cta = f'<div class="hx-cta">{main_btn}{call_link}</div>'
         copy = f'<div class="hx-copy"><span class="eyebrow"><i></i>{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{cta}</div>'
         if design == "copper":
@@ -864,6 +867,21 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .hero.hx-split .hx-cap li{font-family:"Inter",sans-serif;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:#e6e9ee}
 .hero.hx-split .hx-cap li::before{width:14px;height:1px;background:#9fb4c8}
 @media (max-width:900px){.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(16,19,24,.8) 0%,rgba(16,19,24,0) 45%)}}
+/* ref round 3 (Tesla, Rivian, Trane, British Gas, Apple): dark header that joins the hero, one accent only on the main button, a matching second button, a hard photo edge */
+.d-chill .top{background:#101318;color:#f4f5f7;border-bottom:1px solid #ffffff14}
+.d-chill .brand{font-family:"Inter Tight",sans-serif;font-weight:600;letter-spacing:-.02em}
+.d-chill .top nav{font-family:"Inter",sans-serif;font-weight:500;font-size:14.5px}.d-chill .top nav a{color:#c3c8d0;opacity:1}.d-chill .top nav a:hover{color:#fff}
+.d-chill .top .pill,.d-chill .bar .b1{background:#3a66db;color:#fff;border-radius:6px;font-family:"Inter",sans-serif;font-weight:600}
+.hero.hx-split .hx-cta{gap:12px}
+.hero.hx-split .btn-1{background:#3a66db;color:#fff;border-radius:6px;box-shadow:none;padding:17px 28px;font-size:16px}
+.hero.hx-split .btn-1 svg{color:#fff}.hero.hx-split .btn-1:hover{background:#2f57c4}
+.hero.hx-split .hx-call{background:transparent;color:#f4f5f7;border:1px solid #ffffff59;border-radius:6px;box-shadow:none;padding:16px 26px;font-family:"Inter",sans-serif;font-weight:600;font-size:16px}
+.hero.hx-split .hx-call:hover{border-color:#fff;background:#ffffff0d}
+.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(16,19,24,.78) 0%,rgba(16,19,24,0) 34%)}
+.hero.hx-split .hx-photo .hx-bg img{filter:saturate(.7) contrast(1.04)}
+.d-chill h2{font-weight:600;letter-spacing:-.03em}
+.d-chill .numbered .svc-card::before{background:none;-webkit-text-fill-color:#3a66db;color:#3a66db;font-weight:600}
+@media (max-width:560px){.hero.hx-split .hx-cta .btn{flex:1 1 100%;justify-content:center}}
 """,
 "copper": r"""
 :root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
@@ -894,7 +912,7 @@ h1 mark{color:var(--cu);font-style:italic}
 .signs h2{color:#fff;font-size:clamp(36px,4.4vw,58px);line-height:1;margin:0 0 14px}.sg-intro{font-size:18px;opacity:.8;max-width:440px;margin:0 0 26px}
 .sg-ph{position:relative;margin:0;border-radius:24px;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 30px 60px rgba(0,0,0,.3);background:#f6f2eb}
 .sg-ph img{display:block;flex:1 1 auto;height:0;min-height:240px;width:100%;object-fit:cover}
-.sg-ph figcaption{position:relative;border-radius:0;box-shadow:none;box-shadow:0 18px 40px rgba(0,0,0,.25);display:grid;gap:4px;padding:18px 20px;border-radius:20px;background:rgba(246,242,235,.95);color:var(--ink)}
+.sg-ph figcaption{position:relative;border-radius:0;box-shadow:none;display:grid;gap:4px;padding:20px 22px;background:#f6f2eb;color:var(--ink);border-top:1px solid rgba(0,0,0,.06)}
 .sg-ph figcaption b{font-size:20px}.sg-ph figcaption span{font-size:14.5px;opacity:.8;margin-bottom:10px}.sg-ph .btn{justify-self:start}
 .sg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px}
 .sign{position:relative;display:grid;align-content:start;gap:8px;min-height:0;padding:26px;border-radius:24px;background:var(--teal2);border:1px solid #ffffff14;overflow:hidden;transition:transform .2s}
