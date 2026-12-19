@@ -1,0 +1,153 @@
+{
+  "preview": true,
+  "design": "v2",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "slug": "sample-shoerepair",
+  "trade": "shoe",
+  "design_style": "cobbler",
+  "name": "Last & Sole Repairs",
+  "short_name": "Last & Sole",
+  "brand": "Last & Sole",
+  "category": "Shoe and bag repair",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 9000 0000",
+  "whatsapp_display": "9000 0000",
+  "email": "hello@example.com",
+  "rating": "4.7",
+  "review_count": 320,
+  "rating_source": "Google",
+  "address": "1 Sample Mall, #01-01, Singapore 000001",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "11 AM–9 PM",
+    "tue": "11 AM–9 PM",
+    "wed": "11 AM–9 PM",
+    "thu": "11 AM–9 PM",
+    "fri": "11 AM–9 PM",
+    "sat": "11 AM–9 PM",
+    "sun": "11 AM–9 PM"
+  },
+  "hero_kicker": "Shoe · bag · key repairs",
+  "headline": "Bring back the shoes you love.",
+  "headline_mark": "love.",
+  "tagline": "Resoling, heels, stitching, zips and straps, done by hand in the shop.",
+  "card_captions": [
+    "Resoled",
+    "Polished",
+    "Re-stitched",
+    ""
+  ],
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/40490853/pexels-photo-40490853.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Cobbler stitching the sole of a shoe"
+    },
+    {
+      "url": "https://images.pexels.com/photos/5894310/pexels-photo-5894310.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Shoe being polished in a workshop"
+    },
+    {
+      "url": "https://images.pexels.com/photos/6653995/pexels-photo-6653995.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Leather being worked with an awl"
+    },
+    {
+      "url": "https://images.pexels.com/photos/41123128/pexels-photo-41123128.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Sewing machine needle stitching fabric"
+    }
+  ],
+  "pick_title": "What needs fixing?",
+  "problems": [
+    {
+      "name": "Worn soles or heels",
+      "message": "my shoes need new soles or heels.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/40490853/pexels-photo-40490853.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Cobbler stitching the sole of a shoe"
+      }
+    },
+    {
+      "name": "Scuffed or faded",
+      "message": "my shoes need cleaning and polishing.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/5894310/pexels-photo-5894310.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Shoe being polished in a workshop"
+      }
+    },
+    {
+      "name": "Bag strap or zip",
+      "message": "my bag strap or zip needs fixing.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6653995/pexels-photo-6653995.jpeg?auto=compress&cs=tinysrgb&w=1200",
+        "alt": "Leather being worked with an awl"
+      }
+    }
+  ],
+  "services_title": "What we do",
+  "service_cards": [
+    {
+      "title": "Shoes",
+      "text": "Soles, heels, stitching, insoles and stretching."
+    },
+    {
+      "title": "Bags",
+      "text": "Zips, straps, handles, edges and tears."
+    },
+    {
+      "title": "Keys",
+      "text": "House and letterbox keys cut while you wait."
+    }
+  ],
+  "quote_card": {
+    "title": "Send a photo for a price",
+    "items": [
+      "Resoling and heel tips",
+      "Zip and strap repair",
+      "Cleaning and colour touch-up"
+    ],
+    "button": "WhatsApp a photo"
+  },
+  "prices_title": "Prices",
+  "prices_intro": "Every pair is different, so we price from a photo.",
+  "steps": [
+    {
+      "title": "Send a photo",
+      "text": "WhatsApp us the shoe or bag."
+    },
+    {
+      "title": "Get a price",
+      "text": "We reply with the cost and time."
+    },
+    {
+      "title": "Drop off and collect",
+      "text": "Most jobs are ready in a few days."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Jason W.",
+      "stars": 5,
+      "text": "New soles on my old boots. They feel new again."
+    },
+    {
+      "author": "Priya S.",
+      "stars": 5,
+      "text": "Fixed the strap on my handbag in a day."
+    },
+    {
+      "author": "Lin H.",
+      "stars": 5,
+      "text": "Fair price and honest advice."
+    }
+  ],
+  "faq": [
+    {
+      "q": "How long does resoling take?",
+      "a": "Usually three to five days."
+    },
+    {
+      "q": "Do you repair designer bags?",
+      "a": "Yes. Send a photo and we'll tell you what we can do."
+    }
+  ]
+}

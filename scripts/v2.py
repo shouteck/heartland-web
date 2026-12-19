@@ -39,10 +39,13 @@ FONTS = {
     "poster": "family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600..700",
     "garage": "family=Barlow+Condensed:wght@600;700;800&family=Barlow:wght@400;500;600;700&family=JetBrains+Mono:wght@500;700",
     "groom": "family=Fraunces:opsz,wght@9..144,500..800&family=DM+Sans:opsz,wght@9..40,400..700",
+    "atelier": "family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1",
+    "cobbler": "family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400..800",
 }
 DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "movers": "route",
                    "moving": "route", "plumbing": "hotline", "electrical": "hotline", "repair": "hotline",
-                   "car": "garage", "auto": "garage", "workshop": "garage", "grooming": "groom", "pet": "groom"}
+                   "car": "garage", "auto": "garage", "workshop": "garage", "grooming": "groom", "pet": "groom",
+                   "tailor": "atelier", "alterations": "atelier", "shoe": "cobbler", "cobbler": "cobbler"}
 
 BASE_CSS = r"""
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -510,6 +513,37 @@ def render_v2(shop, preview, H):
         menu = (f'<section class="sec gr-menu" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "The grooming menu"))}</h2>'
                 + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="gr-cards">{pr}</div></div></section>') if pr else ""
         order = [menu, picker("ptiles"), checklist(), steps(), reviews(), faq()]
+    elif design == "atelier":
+        # Refs: PDA Architecture (name split across a full-bleed photo, a statement band under it, two colours),
+        # Aonnoy Sengupta / Gladeye (roman headline with an italic accent), Likuid (work photos straight after).
+        words = shop.get("split_name") or name.split()
+        name_html = "".join(f"<span>{esc(w)}</span>" for w in words)
+        call_link = f'<a class="at-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        at_rate = f'<p class="at-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
+        thumb = ph(1)
+        thumb_html = f'<figure class="at-thumb">{img(thumb, "", True)}<figcaption>{esc(shop.get("thumb_caption", ""))}</figcaption></figure>' if thumb and len(photos) > 1 else ""
+        hero = (f'<section class="hero at"><figure class="at-bg">{img(ph(0), "", True)}</figure><span class="at-shade" aria-hidden="true"></span>'
+                f'<span class="at-k">{kicker}</span><div class="at-name" aria-hidden="true">{name_html}</div></section>'
+                f'<section class="at-band"><div class="wrap at-band-in">{thumb_html}<div class="at-copy"><h1>{headline}</h1>'
+                f'<p class="lede">{tagline}</p><div class="at-cta">{main_btn}{call_link}</div>{at_rate}</div></div></section>')
+        pr = prices()
+        ticket = (f'<section class="sec at-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
+                  + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="at-ticket">{pr}</div></div></section>') if pr else ""
+        order = [services("index"), photostrip(photos[2:5] or photos[1:4], img, "at-strip"), ticket, steps(), reviews(), faq()]
+    elif design == "cobbler":
+        # Refs: Garcy Studio (tilted photo cards scattered like a moodboard around one centred line),
+        # Premotio (floating tilted cards), Kiss Branding (one bold colour field).
+        caps = shop.get("card_captions", [])
+        cards = "".join(f'<figure class="cb-card c{i}">{img(p, "", True)}' + (f'<figcaption>{esc(caps[i])}</figcaption>' if i < len(caps) and caps[i] else "") + "</figure>"
+                        for i, p in enumerate(photos[:4]))
+        call_link = f'<a class="cb-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        cb_rate = f'<p class="cb-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
+        hero = (f'<section class="hero cb"><div class="cb-cards" aria-hidden="true">{cards}</div><div class="wrap cb-in"><div class="cb-copy">'
+                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p><div class="cb-cta">{main_btn}{call_link}</div>{cb_rate}</div></div></section>')
+        pr = prices()
+        cbq = (f'<section class="sec cb-quote" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
+                 + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="cb-q">{pr}</div></div></section>') if pr else ""
+        order = [picker("ptiles"), services(), cbq, steps(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -1122,6 +1156,106 @@ h1 mark,h2 mark{color:var(--co);font-style:italic;background:none}
 .contact-sec{background:var(--paper)}.card-place{background:var(--co);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff2a}
 .foot{background:var(--ink);color:#fff}
 @media (max-width:900px){.gr-in{grid-template-columns:1fr;padding-bottom:70px}.gr-art{width:min(440px,92%);margin-top:10px}.gr-sticker{width:104px;height:104px;font-size:16px}.steps-list{grid-template-columns:1fr}}
+""",
+"atelier": r"""
+:root{--paper:#eceae5;--ink:#161616;--line:rgba(22,22,22,.14);--head:"Inter Tight",sans-serif;--body:"Inter Tight",sans-serif;--serif:"Instrument Serif",serif;--thread:#b8412c;--r:0px;--r-btn:999px}
+.top{background:rgba(236,234,229,.92)}.brand{font-weight:700;letter-spacing:-.02em}.top .pill,.bar .b1{background:var(--ink);color:var(--paper)}.bar{background:#fff}
+h1,h2{font-weight:600;letter-spacing:-.045em}h2{font-size:clamp(40px,5.6vw,76px);line-height:.95}
+h1 mark,h2 mark{font-family:var(--serif);font-weight:400;font-style:italic;letter-spacing:-.01em;color:var(--thread)}
+.btn-1{background:var(--ink);color:var(--paper)}.btn-1:hover{background:#000}.btn-2,.btn-3{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+/* hero: full-bleed photo, the shop's name spread across it */
+.at{position:relative;height:clamp(420px,58vh,620px);overflow:hidden;isolation:isolate;background:#222;color:#fff}
+.at-bg{position:absolute;inset:0;margin:0;z-index:-2}.at-bg img{width:100%;height:100%;object-fit:cover}
+.at-shade{position:absolute;inset:0;z-index:-1;background:linear-gradient(180deg,rgba(0,0,0,.28) 0%,rgba(0,0,0,0) 30%,rgba(0,0,0,0) 55%,rgba(0,0,0,.45) 100%)}
+.at-k{position:absolute;left:clamp(18px,4vw,40px);top:26px;font-size:13px;font-weight:600;letter-spacing:.14em;text-transform:uppercase}
+.at-name{position:absolute;left:clamp(18px,4vw,40px);right:clamp(18px,4vw,40px);bottom:34px;display:flex;justify-content:space-between;align-items:baseline;gap:20px;
+ font-size:clamp(28px,3.4vw,52px);font-weight:500;letter-spacing:-.03em;line-height:1;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.at-name span:nth-child(2n){font-family:var(--serif);font-style:italic;font-weight:400}
+/* statement band */
+.at-band{background:var(--paper)}
+.at-band-in{display:grid;grid-template-columns:220px 1fr;gap:clamp(24px,4vw,56px);align-items:start;padding-top:clamp(40px,5vw,64px);padding-bottom:clamp(56px,7vw,96px)}
+.at-thumb{margin:8px 0 0}.at-thumb img{width:100%;aspect-ratio:4/5;object-fit:cover}.at-thumb figcaption{font-size:13px;margin-top:10px;opacity:.7}
+.at-copy h1{font-size:clamp(44px,5.8vw,92px);line-height:.95;margin:0 0 26px;max-width:15ch}
+.at-copy .lede{font-size:clamp(17px,1.5vw,21px);max-width:560px;margin:0 0 30px;opacity:.8}
+.at-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.at-cta .btn-1{padding:18px 30px}
+.at-link{text-decoration:none;font-size:16.5px;border-bottom:1.5px solid currentColor;padding-bottom:3px}.at-link b{font-weight:700}
+.at-rate{display:flex;align-items:center;gap:10px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px;max-width:560px}
+.at-rate b{font-size:28px;font-weight:600;letter-spacing:-.03em}.at-rate i{font-style:normal;color:var(--thread);letter-spacing:2px}.at-rate span{opacity:.7}
+/* services as an index */
+.svc{background:#fff}.svc .head2 h2{max-width:12ch}
+.svc.index .grid{display:block;counter-reset:sv}
+.svc.index .svc-card{counter-increment:sv;display:grid;grid-template-columns:110px 1fr auto;gap:6px 28px;align-items:baseline;padding:30px 0;border-top:1px solid var(--line);background:none;box-shadow:none;border-radius:0}
+.svc.index .svc-card:last-child{border-bottom:1px solid var(--line)}
+.svc.index .svc-card::before{content:"0" counter(sv);font-family:var(--serif);font-style:italic;font-size:30px;color:var(--thread)}
+.svc.index .svc-card .ic,.svc.index .svc-ph{display:none}.svc.index .svc-card h3{font-size:clamp(28px,3.2vw,44px);font-weight:600;letter-spacing:-.035em;line-height:1}
+.svc.index .svc-card p{margin:10px 0 0;opacity:.7;max-width:620px;font-size:17px}.svc.index .svc-tx{display:block}
+.svc.index .dur{display:inline-block;margin-top:12px;font-size:13px;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:var(--thread)}
+.strip.at-strip{background:#fff}.at-strip .strip-in{grid-template-columns:1.3fr 1fr 1fr;gap:14px;align-items:end}
+.at-strip img{border-radius:0;aspect-ratio:4/5}.at-strip figure:first-child img{aspect-ratio:5/4}
+/* prices as a ticket */
+.at-prices{background:var(--paper)}.at-ticket{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.at-ticket .price-card{background:#fff;padding:30px 30px 24px;border-top:4px solid var(--ink)}
+.at-ticket h3{font-size:26px;font-weight:600;letter-spacing:-.03em;margin-bottom:12px}
+.at-ticket ul:not(.checks){list-style:none;margin:0;padding:0}.at-ticket li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line);font-size:17px}
+.at-ticket li b{font-family:var(--serif);font-weight:400;font-size:26px;white-space:nowrap}.at-ticket .pn{font-size:13px;opacity:.65;margin:12px 0 0}
+.at-ticket .quote .checks li{border:0;padding:4px 0;display:grid;justify-content:stretch}.at-ticket .quote .checks svg{color:var(--thread)}.at-ticket .quote .btn{margin-top:22px}
+/* rest */
+.steps{background:var(--ink);color:var(--paper)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:0}
+.steps-list li{padding:28px 28px 8px 0;border-top:1px solid #ffffff2e}.steps-list .num{display:block;font-family:var(--serif);font-style:italic;font-size:56px;line-height:1;color:var(--thread);margin-bottom:14px}
+.steps-list h3{font-size:26px;font-weight:600;letter-spacing:-.03em}.steps-list p{opacity:.7}
+.reviews{background:#fff}.rev{background:var(--paper);border-radius:0}.rev blockquote{font-family:var(--serif);font-size:26px;line-height:1.2}.rev .stars{color:var(--thread)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-size:84px;font-weight:600;letter-spacing:-.05em;line-height:1}.bigscore span{color:var(--thread)}
+.narrow{max-width:860px}.faq summary{font-weight:600;font-size:21px;letter-spacing:-.02em}.faq summary::after{color:var(--thread)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--ink);color:var(--paper);border-radius:0}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:var(--ink);color:var(--paper)}
+@media (max-width:900px){.at{height:62vh;min-height:420px}.at-name{flex-wrap:wrap;justify-content:flex-start;gap:4px 16px;font-size:clamp(30px,9vw,44px)}
+ .at-band-in{grid-template-columns:1fr}.at-thumb{display:none}.svc.index .svc-card{grid-template-columns:56px 1fr}.svc.index .svc-card::before{font-size:24px}
+ .at-strip .strip-in{grid-template-columns:1fr 1fr}.at-strip figure:first-child{grid-column:1/-1}.steps-list{grid-template-columns:1fr}}
+""",
+"cobbler": r"""
+:root{--paper:#f3e9dc;--ink:#1f1712;--line:rgba(31,23,18,.14);--head:"DM Serif Display",serif;--body:"Manrope",sans-serif;--car:#d08a3e;--ox:#7a2e1f;--r:18px;--r-btn:999px}
+.top{background:rgba(31,23,18,.92);color:var(--paper)}.top .pill,.bar .b1{background:var(--car);color:var(--ink)}.bar{background:var(--ink)}.bar a{color:var(--paper)}.bar .b1{color:var(--ink)}
+h1,h2{font-weight:400;letter-spacing:-.015em}h2{font-size:clamp(40px,5.4vw,72px);line-height:.98}
+h1 mark,h2 mark{font-style:italic;color:var(--car)}
+.btn-1{background:var(--car);color:var(--ink)}.btn-1:hover{background:#e09a4c}.btn-2,.btn-3{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* hero: one centred line, work photos pinned around it like a moodboard */
+.cb{background:var(--ink);color:var(--paper);overflow:hidden;min-height:clamp(640px,86vh,860px);display:grid;place-items:center}
+.cb::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(208,138,62,.16),rgba(0,0,0,0) 70%)}
+.cb-in{position:relative;z-index:2;text-align:center}
+.cb-copy{max-width:720px;margin:0 auto;padding:clamp(60px,8vw,100px) 0}
+.cb .eyebrow{color:var(--car);letter-spacing:.18em}.cb h1{font-size:clamp(56px,7.4vw,112px);line-height:.95;margin:18px 0 22px}
+.cb .lede{font-size:clamp(17px,1.5vw,20px);max-width:520px;margin:0 auto 30px;opacity:.82}
+.cb-cta{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}.cb-cta .btn-1{padding:18px 30px}
+.cb-link{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px;font-size:16.5px}.cb-link b{font-weight:800}
+.cb-rate{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;font-size:15px}.cb-rate b{font-family:var(--head);font-size:30px;line-height:1}.cb-rate i{font-style:normal;color:var(--car);letter-spacing:2px}.cb-rate span{opacity:.7}
+.cb-cards{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cb-card{position:absolute;margin:0;background:var(--paper);padding:8px 8px 10px;box-shadow:0 26px 50px rgba(0,0,0,.45);width:clamp(170px,17vw,250px)}
+.cb-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cb-card figcaption{font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;padding:8px 4px 0;text-align:center}
+.cb-card.c0{left:4%;top:9%;transform:rotate(-8deg)}.cb-card.c1{right:5%;top:7%;transform:rotate(7deg);width:clamp(150px,15vw,220px)}
+.cb-card.c2{left:8%;bottom:6%;transform:rotate(5deg);width:clamp(150px,14vw,210px)}.cb-card.c3{right:7%;bottom:8%;transform:rotate(-6deg)}
+.cb-card.c2 img,.cb-card.c1 img{aspect-ratio:1/1}
+/* rest */
+.pick{background:var(--paper)}.ptiles li a{border-radius:var(--r);overflow:hidden}.ptiles .go{background:var(--car);color:var(--ink)}
+.svc{background:#fff}.svc-card{background:var(--paper);border-radius:var(--r);padding:28px}.svc-card h3{font-size:28px;margin-bottom:6px}.svc-card p{opacity:.75}
+.svc-card .ic{display:block;width:52px;height:52px;padding:13px;border-radius:50%;background:var(--ink);color:var(--car);margin-bottom:16px}
+.cb-quote{background:var(--ox);color:var(--paper)}.cb-quote .head2 p{opacity:.85}
+.cb-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.cb-q .price-card{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:30px}.cb-q h3{font-size:30px;margin-bottom:10px}
+.cb-q ul:not(.checks){list-style:none;margin:0;padding:0}.cb-q li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cb-q li b{font-family:var(--head);font-size:24px;white-space:nowrap}.cb-q .checks li{border:0;padding:3px 0;display:grid;justify-content:stretch}.cb-q .checks svg{color:var(--ox)}.cb-q .quote .btn{margin-top:22px}
+.steps{background:var(--paper)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}
+.steps-list li{padding:28px;border-radius:var(--r);background:#fff}.steps-list .num{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--car);font-family:var(--head);font-size:26px;margin-bottom:16px}
+.steps-list h3{font-size:26px}.steps-list p{opacity:.75}
+.reviews{background:var(--ink);color:var(--paper)}.rev{background:#ffffff0d;border:1px solid #ffffff1f}.rev blockquote{font-family:var(--head);font-size:24px;line-height:1.25}.rev .stars{color:var(--car)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:88px;line-height:1;color:var(--car)}.bigscore span{color:var(--car)}
+.narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:400;font-size:25px}.faq summary::after{color:var(--ox)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--ink);color:var(--paper)}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:#140f0b;color:var(--paper)}
+@media (max-width:900px){.cb{min-height:0;display:block}.cb-copy{padding:44px 0 20px}.cb-cards{position:relative;inset:auto;display:flex;justify-content:center;gap:0;padding:6px 0 54px}
+ .cb-card{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:42%!important;margin:0 -10px}
+ .cb-card.c2,.cb-card.c3{display:none}.steps-list{grid-template-columns:1fr}}
+@media (max-width:900px){.cb{display:flex;flex-direction:column}.cb-in{order:1}.cb-cards{order:2}}
 """,
 "studio": r"""
 :root{--paper:#f3ede3;--ink:#121212;--line:rgba(18,18,18,.14);--head:"Instrument Serif",serif;--body:"Inter Tight",sans-serif;--gold:#d8a24a;--r:0px;--r-btn:999px}

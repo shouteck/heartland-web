@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Last &amp; Sole Repairs | Shoe and bag repair</title><meta name="description" content="Resoling, heels, stitching, zips and straps, done by hand in the shop."><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400..800&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.preview{background:#111;color:#fff;font-size:13px;text-align:center;padding:9px 12px}
+h1,h2,h3{margin:0;font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
+mark{background:none;color:inherit}.hero h1{margin-top:16px}
+h2{font-size:clamp(34px,5vw,60px)}
+section{position:relative}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:var(--r-btn,999px);font-weight:700;font-size:17px;
+ text-decoration:none;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:translateY(2px)}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{font-family:var(--head);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:24px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+.top .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.top .pill svg{width:18px;height:18px}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.grid a{text-decoration:none}.contact .btns{margin:22px 0 6px}.lead-p{font-size:18px;opacity:.85}
+.ic svg{width:100%;height:100%}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
+.status.open::before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+#hours{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+#hours th,#hours td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+#hours td{text-align:right}#hours tr.today{font-weight:800}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+.lines{list-style:none;margin:28px 0 0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.lines a{font-weight:700;text-decoration:none}
+.card-place{padding:28px;border-radius:var(--r,22px)}
+.card-place h3{font-size:26px;margin-bottom:10px}
+.foot{padding:36px 0 110px;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.8}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 6px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.bar a svg{width:18px;height:18px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{padding:28px;border-radius:var(--r,22px)}
+.rev .stars{letter-spacing:2px;font-size:18px}
+.rev blockquote{margin:14px 0 18px;font-size:18px;line-height:1.5}
+.rev cite{font-style:normal;font-size:14px;opacity:.75}
+.faq details{padding:20px 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:.8}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;font-size:16.5px;opacity:.8;max-width:70ch}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.checks svg{width:20px;height:20px;margin-top:2px}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:15px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:10px}.facts span{opacity:.7}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;padding-right:48px;animation:mq 28s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+@media (max-width:900px){
+ .top nav{display:none}.contact{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:flex}
+}
+.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;padding-bottom:clamp(40px,6vw,80px)}.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+.d-frost .strip img{border-radius:26px;box-shadow:0 22px 44px rgba(6,34,70,.18)}
+.d-hotline .strip img{border-radius:var(--r,14px);border:3px solid var(--n,#0b1030);box-shadow:8px 8px 0 var(--c,#00e5ff)}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+
+:root{--paper:#f3e9dc;--ink:#1f1712;--line:rgba(31,23,18,.14);--head:"DM Serif Display",serif;--body:"Manrope",sans-serif;--car:#d08a3e;--ox:#7a2e1f;--r:18px;--r-btn:999px}
+.top{background:rgba(31,23,18,.92);color:var(--paper)}.top .pill,.bar .b1{background:var(--car);color:var(--ink)}.bar{background:var(--ink)}.bar a{color:var(--paper)}.bar .b1{color:var(--ink)}
+h1,h2{font-weight:400;letter-spacing:-.015em}h2{font-size:clamp(40px,5.4vw,72px);line-height:.98}
+h1 mark,h2 mark{font-style:italic;color:var(--car)}
+.btn-1{background:var(--car);color:var(--ink)}.btn-1:hover{background:#e09a4c}.btn-2,.btn-3{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+/* hero: one centred line, work photos pinned around it like a moodboard */
+.cb{background:var(--ink);color:var(--paper);overflow:hidden;min-height:clamp(640px,86vh,860px);display:grid;place-items:center}
+.cb::before{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 50%,rgba(208,138,62,.16),rgba(0,0,0,0) 70%)}
+.cb-in{position:relative;z-index:2;text-align:center}
+.cb-copy{max-width:720px;margin:0 auto;padding:clamp(60px,8vw,100px) 0}
+.cb .eyebrow{color:var(--car);letter-spacing:.18em}.cb h1{font-size:clamp(56px,7.4vw,112px);line-height:.95;margin:18px 0 22px}
+.cb .lede{font-size:clamp(17px,1.5vw,20px);max-width:520px;margin:0 auto 30px;opacity:.82}
+.cb-cta{display:flex;justify-content:center;align-items:center;gap:24px;flex-wrap:wrap}.cb-cta .btn-1{padding:18px 30px}
+.cb-link{text-decoration:none;border-bottom:1.5px solid currentColor;padding-bottom:3px;font-size:16.5px}.cb-link b{font-weight:800}
+.cb-rate{display:inline-flex;align-items:center;gap:10px;margin:28px 0 0;font-size:15px}.cb-rate b{font-family:var(--head);font-size:30px;line-height:1}.cb-rate i{font-style:normal;color:var(--car);letter-spacing:2px}.cb-rate span{opacity:.7}
+.cb-cards{position:absolute;inset:0;z-index:1;pointer-events:none}
+.cb-card{position:absolute;margin:0;background:var(--paper);padding:8px 8px 10px;box-shadow:0 26px 50px rgba(0,0,0,.45);width:clamp(170px,17vw,250px)}
+.cb-card img{width:100%;aspect-ratio:4/5;object-fit:cover}
+.cb-card figcaption{font-family:var(--head);font-style:italic;color:var(--ink);font-size:17px;padding:8px 4px 0;text-align:center}
+.cb-card.c0{left:4%;top:9%;transform:rotate(-8deg)}.cb-card.c1{right:5%;top:7%;transform:rotate(7deg);width:clamp(150px,15vw,220px)}
+.cb-card.c2{left:8%;bottom:6%;transform:rotate(5deg);width:clamp(150px,14vw,210px)}.cb-card.c3{right:7%;bottom:8%;transform:rotate(-6deg)}
+.cb-card.c2 img,.cb-card.c1 img{aspect-ratio:1/1}
+/* rest */
+.pick{background:var(--paper)}.ptiles li a{border-radius:var(--r);overflow:hidden}.ptiles .go{background:var(--car);color:var(--ink)}
+.svc{background:#fff}.svc-card{background:var(--paper);border-radius:var(--r);padding:28px}.svc-card h3{font-size:28px;margin-bottom:6px}.svc-card p{opacity:.75}
+.svc-card .ic{display:block;width:52px;height:52px;padding:13px;border-radius:50%;background:var(--ink);color:var(--car);margin-bottom:16px}
+.cb-quote{background:var(--ox);color:var(--paper)}.cb-quote .head2 p{opacity:.85}
+.cb-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:22px}
+.cb-q .price-card{background:var(--paper);color:var(--ink);border-radius:var(--r);padding:30px}.cb-q h3{font-size:30px;margin-bottom:10px}
+.cb-q ul:not(.checks){list-style:none;margin:0;padding:0}.cb-q li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}
+.cb-q li b{font-family:var(--head);font-size:24px;white-space:nowrap}.cb-q .checks li{border:0;padding:3px 0;display:grid;justify-content:stretch}.cb-q .checks svg{color:var(--ox)}.cb-q .quote .btn{margin-top:22px}
+.steps{background:var(--paper)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}
+.steps-list li{padding:28px;border-radius:var(--r);background:#fff}.steps-list .num{display:inline-grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--ink);color:var(--car);font-family:var(--head);font-size:26px;margin-bottom:16px}
+.steps-list h3{font-size:26px}.steps-list p{opacity:.75}
+.reviews{background:var(--ink);color:var(--paper)}.rev{background:#ffffff0d;border:1px solid #ffffff1f}.rev blockquote{font-family:var(--head);font-size:24px;line-height:1.25}.rev .stars{color:var(--car)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:88px;line-height:1;color:var(--car)}.bigscore span{color:var(--car)}
+.narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:400;font-size:25px}.faq summary::after{color:var(--ox)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--ink);color:var(--paper)}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:#140f0b;color:var(--paper)}
+@media (max-width:900px){.cb{min-height:0;display:block}.cb-copy{padding:44px 0 20px}.cb-cards{position:relative;inset:auto;display:flex;justify-content:center;gap:0;padding:6px 0 54px}
+ .cb-card{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:42%!important;margin:0 -10px}
+ .cb-card.c2,.cb-card.c3{display:none}.steps-list{grid-template-columns:1fr}}
+@media (max-width:900px){.cb{display:flex;flex-direction:column}.cb-in{order:1}.cb-cards{order:2}}
+
+.hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
+.hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}
+.hx .hx-shade{position:absolute;inset:0;z-index:-1}
+.hx .hx-copy{max-width:760px}
+.hx h1{font-size:clamp(58px,8.6vw,132px);line-height:.88;letter-spacing:-.05em;margin:20px 0 24px}
+.hx .lede{font-size:clamp(17px,1.45vw,21px);max-width:520px;margin:0 0 32px;opacity:1}
+.hx .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:none;box-shadow:none;padding:0}
+.hx .eyebrow i{width:9px;height:9px;border-radius:50%}
+.hx-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.hx-cta .btn-1{padding:19px 32px;font-size:18px}
+.hx-link{text-decoration:none;font-size:16.5px;padding-bottom:3px;border-bottom:1.5px solid currentColor}.hx-link b{font-weight:800}
+.hx-bar ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.hx-bar li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:20px 24px 0 0}
+.hx-bar li>span{grid-row:1/span 2;font-size:12px;font-weight:800;letter-spacing:.12em;padding-top:5px;opacity:.65}
+.hx-bar b{font-size:18px;line-height:1.2}.hx-bar b i{font-style:normal;color:#ffc53d;letter-spacing:1px;font-size:15px}.hx-bar small{font-size:14px;opacity:.75}
+@media (max-width:560px){.hx h1{font-size:clamp(46px,13.5vw,66px)}.hx-cta{gap:18px}.hx-bar ol{grid-template-columns:1fr}.hx-bar li{padding-top:14px}}
+
+/* Hero badges: one component on every look. Each sizes to its content, same height, even padding, icon and text centred. */
+.chips{align-items:center}
+.chip{grid-template-columns:auto;grid-auto-rows:auto;align-content:center;row-gap:2px;min-height:62px;line-height:1.25;flex:0 0 auto;padding:10px 20px}
+.chip b{font-size:16px;line-height:1.2}.chip small{font-size:13px;line-height:1.25}
+.chip.has-i,.chip.chip-rate{grid-template-columns:auto auto;column-gap:12px;align-items:center;padding:8px 20px 8px 8px}
+.chip.has-i b,.chip.has-i small,.chip.chip-rate i,.chip.chip-rate small{grid-column:2}
+.chip.has-i b,.chip.chip-rate i{align-self:end}.chip.has-i small,.chip.chip-rate small{align-self:start}
+.chip .chip-i,.chip.chip-rate b{grid-column:1;grid-row:1/span 2;width:46px;height:46px;border-radius:50%;display:grid;place-items:center}
+.chip.chip-rate b{background:var(--disc,#111);color:var(--disc-ink,#fff);font-size:17px;font-weight:800;letter-spacing:-.01em}
+.chip.chip-rate i{font-style:normal;font-size:14px;letter-spacing:2px;line-height:1}
+.chip .chip-i.ln{background:var(--ico-bg,#eee);color:var(--ico,#111)}.chip .chip-i.ln svg{width:24px;height:24px}
+.d-frost{--disc:#fff;--disc-ink:#062246;--ico-bg:rgba(255,255,255,.16);--ico:#fff}
+.d-hazard{--disc:#ffd400;--disc-ink:#0f2418;--ico-bg:#ffd400;--ico:#0f2418}
+.d-bubble{--disc:#2b2140;--disc-ink:#fff;--ico-bg:#ffe3ec;--ico:#e0527f}
+.d-route{--disc:#1a1206;--disc-ink:#fff;--ico-bg:#1a1206;--ico:#fff}
+.d-hotline{--disc:#00e5ff;--disc-ink:#0a1230;--ico-bg:#00e5ff;--ico:#0a1230}
+.d-studio{--disc:#d9a44a;--disc-ink:#111;--ico-bg:#ffffff14;--ico:#d9a44a}
+.d-copper{--disc:#0f3d3c;--disc-ink:#fff;--ico-bg:#f3dccd;--ico:#c4602f}
+.d-poster{--disc:#2a0d00;--disc-ink:#fff;--ico-bg:#ffc933;--ico:#2a0d00}
+@media(max-width:560px){.chips{gap:8px}.chip{min-height:56px}.chip.has-i,.chip.chip-rate{padding:6px 16px 6px 6px}.chip .chip-i,.chip.chip-rate b{width:42px;height:42px}}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.ptiles.c4{grid-template-columns:repeat(4,1fr)}.ptiles.c4 li a{aspect-ratio:3/4}
+.ptiles li a{position:relative;display:block;border-radius:var(--r,20px);overflow:hidden;aspect-ratio:4/3;color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.12);isolation:isolate}
+.ptiles .pt-img,.ptiles .pt-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ptiles li a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62));z-index:0}
+.ptiles .t{position:absolute;left:20px;bottom:18px;right:64px;z-index:1;font-family:var(--head);font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.1;text-align:left}
+.ptiles .go{position:absolute;right:16px;bottom:14px;z-index:1;display:grid!important;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font-weight:800;transition:transform .2s}
+.ptiles li a:hover .pt-img img{transform:scale(1.06)}.ptiles li a:hover .go{transform:translateX(3px)}
+.svc-card.has-ph{padding:0!important;overflow:hidden;display:flex;flex-direction:column}.svc-ph{display:block;aspect-ratio:3/2;overflow:hidden}.svc-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-card.has-ph .svc-tx{padding:24px 28px 28px}
+.d-bubble .chk .ic{width:54px;height:54px;padding:14px;border-radius:18px;background:#fff;color:#e0527f;box-shadow:0 8px 18px rgba(43,33,64,.08);margin-bottom:16px}
+.d-bubble .chip .chip-i.ln{background:#ffe3ec;color:#e0527f}.d-bubble .ptiles li a{border:6px solid #fff;box-shadow:0 16px 34px rgba(43,33,64,.14)}
+.d-bubble .svc-card.has-ph{background:#3a2e56}.d-bubble .svc-ph{margin:10px 10px 0;border-radius:24px}
+@media(max-width:820px){.ptiles,.ptiles.c4{grid-template-columns:1fr 1fr;gap:12px}.ptiles .t{left:14px;bottom:12px;right:52px;font-size:17px}.ptiles .go{width:32px;height:32px;right:10px;bottom:10px}}
+</style></head>
+<body class="d-cobbler"><div class="preview">Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.</div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Last &amp; Sole</a><nav aria-label="Sections"><a href="#services">Services</a><a href="#how">How it works</a><a href="#prices">Prices</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="pill" href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>9000 0000</a></div></header>
+<main><section class="hero cb"><div class="cb-cards" aria-hidden="true"><figure class="cb-card c0"><img class="" src="https://images.pexels.com/photos/40490853/pexels-photo-40490853.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Cobbler stitching the sole of a shoe"><figcaption>Resoled</figcaption></figure><figure class="cb-card c1"><img class="" src="https://images.pexels.com/photos/5894310/pexels-photo-5894310.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Shoe being polished in a workshop"><figcaption>Polished</figcaption></figure><figure class="cb-card c2"><img class="" src="https://images.pexels.com/photos/6653995/pexels-photo-6653995.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Leather being worked with an awl"><figcaption>Re-stitched</figcaption></figure><figure class="cb-card c3"><img class="" src="https://images.pexels.com/photos/41123128/pexels-photo-41123128.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Sewing machine needle stitching fabric"></figure></div><div class="wrap cb-in"><div class="cb-copy"><span class="eyebrow">Shoe · bag · key repairs</span><h1>Bring back the shoes you <mark>love.</mark></h1><p class="lede">Resoling, heels, stitching, zips and straps, done by hand in the shop.</p><div class="cb-cta"><a class="btn btn-1" href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp us</a><a class="cb-link" href="tel:+6560000000">or call <b>6000 0000</b></a></div><p class="cb-rate"><b>4.7</b><i>★★★★★</i><span>320 reviews on Google</span></p></div></div></section><section class="sec pick" id="pick"><div class="wrap"><div class="head2"><h2>What needs fixing?</h2><p>Tap one and WhatsApp opens with your message ready.</p></div><ul class="grid ptiles" style="--n:3"><li><a href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%2C%20my%20shoes%20need%20new%20soles%20or%20heels."><span class="pt-img"><img class="" src="https://images.pexels.com/photos/40490853/pexels-photo-40490853.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Cobbler stitching the sole of a shoe" loading="lazy"></span><span class="t">Worn soles or heels</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%2C%20my%20shoes%20need%20cleaning%20and%20polishing."><span class="pt-img"><img class="" src="https://images.pexels.com/photos/5894310/pexels-photo-5894310.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Shoe being polished in a workshop" loading="lazy"></span><span class="t">Scuffed or faded</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%2C%20my%20bag%20strap%20or%20zip%20needs%20fixing."><span class="pt-img"><img class="" src="https://images.pexels.com/photos/6653995/pexels-photo-6653995.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1200" alt="Leather being worked with an awl" loading="lazy"></span><span class="t">Bag strap or zip</span><span class="go" aria-hidden="true">→</span></a></li></ul></div></section><section class="sec svc " id="services"><div class="wrap"><div class="head2"><h2>What we do</h2></div><ul class="grid" style="--n:3"><li class="svc-card"><div class="svc-tx"><h3>Shoes</h3><p>Soles, heels, stitching, insoles and stretching.</p></div></li><li class="svc-card"><div class="svc-tx"><h3>Bags</h3><p>Zips, straps, handles, edges and tears.</p></div></li><li class="svc-card"><div class="svc-tx"><h3>Keys</h3><p>House and letterbox keys cut while you wait.</p></div></li></ul></div></section><section class="sec cb-quote" id="prices"><div class="wrap"><div class="head2"><h2>Prices</h2><p>Every pair is different, so we price from a photo.</p></div><div class="cb-q"><div class="price-card quote"><h3>Send a photo for a price</h3><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Resoling and heel tips</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Zip and strap repair</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Cleaning and colour touch-up</span></li></ul><a class="btn btn-1" href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp a photo</a></div></div></div></section><section class="sec steps " id="how"><div class="wrap"><div class="head2"><h2>How it works</h2></div><ol class="steps-list" style="--n:3"><li><span class="num">1</span><h3>Send a photo</h3><p>WhatsApp us the shoe or bag.</p></li><li><span class="num">2</span><h3>Get a price</h3><p>We reply with the cost and time.</p></li><li><span class="num">3</span><h3>Drop off and collect</h3><p>Most jobs are ready in a few days.</p></li></ol></div></section><section class="sec reviews" id="reviews"><div class="wrap"><div class="head2"><h2>What customers say</h2><div class="bigscore"><b>4.7</b><span>★★★★★</span><small>320 reviews on Google</small></div></div><div class="reviews-grid"><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“New soles on my old boots. They feel new again.”</blockquote><cite>Jason W., on Google</cite></figure><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Fixed the strap on my handbag in a day.”</blockquote><cite>Priya S., on Google</cite></figure><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Fair price and honest advice.”</blockquote><cite>Lin H., on Google</cite></figure></div></div></section><section class="sec faq" id="faq"><div class="wrap narrow"><div class="head2"><h2>Common questions</h2></div><details><summary>How long does resoling take?</summary><p>Usually three to five days.</p></details><details><summary>Do you repair designer bags?</summary><p>Yes. Send a photo and we&#x27;ll tell you what we can do.</p></details></div></section><section class="sec contact-sec" id="contact"><div class="wrap contact"><div><span class="eyebrow">Say hello</span><h2>Get in touch</h2><div class="btns"><a class="btn btn-1" href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp us</a></div><ul class="lines"><li><span>Phone</span><a href="tel:+6560000000">6000 0000</a></li><li><span>WhatsApp</span><a href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website.">9000 0000</a></li><li><span>Email</span><a href="mailto:hello@example.com?subject=Enquiry%20for%20Last%20%26%20Sole%20Repairs">hello@example.com</a></li></ul></div><aside class="card-place"><h3>Find us</h3><p>1 Sample Mall<br>#01-01<br>Singapore 000001</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener"><b>Get directions →</b></a></p><p id="status" class="status"><span id="status-text">Opening hours</span></p><table id="hours"><tbody><tr data-day="0"><th>Monday</th><td>11 AM–9 PM</td></tr><tr data-day="1"><th>Tuesday</th><td>11 AM–9 PM</td></tr><tr data-day="2"><th>Wednesday</th><td>11 AM–9 PM</td></tr><tr data-day="3"><th>Thursday</th><td>11 AM–9 PM</td></tr><tr data-day="4"><th>Friday</th><td>11 AM–9 PM</td></tr><tr data-day="5"><th>Saturday</th><td>11 AM–9 PM</td></tr><tr data-day="6"><th>Sunday</th><td>11 AM–9 PM</td></tr></tbody></table></aside></div></section></main>
+<footer class="foot"><div class="wrap"><span><b>Last &amp; Sole Repairs</b> · 1 Sample Mall, #01-01, Singapore 000001</span><span>Website by Heartland Web · Some photos are stock photos from Pexels.</span></div></footer>
+<nav class="bar" aria-label="Quick contact"><a class="b1" href="https://wa.me/6590000000?text=Hi%20Last%20%26%20Sole%20Repairs%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp</a><a href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a></nav>
+<script>
+{
+  const hours={"0": "11 AM\u20139 PM", "1": "11 AM\u20139 PM", "2": "11 AM\u20139 PM", "3": "11 AM\u20139 PM", "4": "11 AM\u20139 PM", "5": "11 AM\u20139 PM", "6": "11 AM\u20139 PM"};
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const row=document.querySelector('#hours tr[data-day="'+idx+'"]');
+  if(row)row.className="today";
+  const mins=s=>{const m=s.trim().match(/^(\d{1,2})(?::(\d{2}))?\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let open=false,closes="",known=false;
+  if(/24 hours/i.test(today)){open=true;known=true}
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const a=mins(p[0]);let b=mins(p[1]);if(a===null||b===null)return;known=true;if(b<=a)b+=1440;if(now>=a&&now<b){open=true;closes=p[1].trim()}});
+  const el=document.getElementById("status"),txt=document.getElementById("status-text");
+  if(/closed/i.test(today))txt.textContent="Closed today";
+  else if(!known)txt.textContent="Today: "+today;
+  else if(open){el.classList.add("open");txt.textContent=closes?"Open now, until "+closes:"Open now, 24 hours"}
+  else txt.textContent="Closed now · today "+today;
+}
+</script>
+</body></html>

@@ -1,0 +1,162 @@
+{
+  "preview": true,
+  "design": "v2",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "slug": "sample-tailor",
+  "trade": "tailor",
+  "design_style": "atelier",
+  "name": "Thread & Needle Tailors",
+  "short_name": "Thread & Needle",
+  "brand": "Thread & Needle",
+  "category": "Tailor and alterations",
+  "split_name": [
+    "Thread",
+    "&",
+    "Needle",
+    "Tailors"
+  ],
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 9000 0000",
+  "whatsapp_display": "9000 0000",
+  "email": "hello@example.com",
+  "rating": "4.8",
+  "review_count": 160,
+  "rating_source": "Google",
+  "address": "1 Sample Mall, #01-01, Singapore 000001",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "10 AM–8 PM",
+    "tue": "10 AM–8 PM",
+    "wed": "10 AM–8 PM",
+    "thu": "10 AM–8 PM",
+    "fri": "10 AM–8 PM",
+    "sat": "10 AM–8 PM",
+    "sun": "11 AM–6 PM"
+  },
+  "hero_kicker": "Tailoring · alterations · since 1995",
+  "headline": "Clothes that fit like they were made for you.",
+  "headline_mark": "made",
+  "tagline": "Hemming, taking in, letting out and made-to-measure suits. Drop it off, collect it in a few days.",
+  "thumb_caption": "Every stitch done in the shop.",
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/6766383/pexels-photo-6766383.jpeg?auto=compress&cs=tinysrgb&w=2000",
+      "alt": "Tailor laying out suit fabric on a cutting table",
+      "position": "40% 40%"
+    },
+    {
+      "url": "https://images.pexels.com/photos/41123128/pexels-photo-41123128.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Sewing machine needle stitching white fabric"
+    },
+    {
+      "url": "https://images.pexels.com/photos/6764914/pexels-photo-6764914.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Tailor with a tape measure at the cutting table"
+    },
+    {
+      "url": "https://images.pexels.com/photos/33078826/pexels-photo-33078826.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Tailor marking fabric in a workshop",
+      "position": "50% 60%"
+    }
+  ],
+  "services_title": "What we do",
+  "service_cards": [
+    {
+      "title": "Hemming",
+      "text": "Pants, jeans, skirts and dresses, taken up to the length you want.",
+      "duration": "Most in 2 days"
+    },
+    {
+      "title": "Taking in and letting out",
+      "text": "Waists, sides and sleeves, adjusted after a quick fitting.",
+      "duration": "Fitting first"
+    },
+    {
+      "title": "Made-to-measure",
+      "text": "Suits, shirts and dresses cut to your measurements.",
+      "duration": "Two fittings"
+    },
+    {
+      "title": "Repairs",
+      "text": "Zips, buttons, tears and linings.",
+      "duration": "While you wait for small jobs"
+    }
+  ],
+  "price_tables": [
+    {
+      "title": "Alterations",
+      "rows": [
+        [
+          "Pants hemming",
+          "from S$12"
+        ],
+        [
+          "Taking in a waist",
+          "from S$18"
+        ],
+        [
+          "Zip replacement",
+          "from S$15"
+        ]
+      ],
+      "note": "Sample prices."
+    },
+    {
+      "title": "Made-to-measure",
+      "rows": [
+        [
+          "Shirt",
+          "from S$90"
+        ],
+        [
+          "Two-piece suit",
+          "from S$480"
+        ]
+      ],
+      "note": "Sample prices."
+    }
+  ],
+  "prices_title": "Prices",
+  "prices_intro": "We quote before we cut.",
+  "steps": [
+    {
+      "title": "Bring it in",
+      "text": "We pin and measure while you wait."
+    },
+    {
+      "title": "We alter it",
+      "text": "Most jobs take two to three days."
+    },
+    {
+      "title": "Collect and try",
+      "text": "Not right? We adjust it again."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Grace L.",
+      "stars": 5,
+      "text": "Took in my dress for a wedding in two days. Fits perfectly."
+    },
+    {
+      "author": "Arun P.",
+      "stars": 5,
+      "text": "My suit finally fits across the shoulders."
+    },
+    {
+      "author": "Mei T.",
+      "stars": 5,
+      "text": "Hemmed five pairs of pants while I shopped."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an appointment?",
+      "a": "No. Walk in, or WhatsApp us first for made-to-measure."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Most alterations take two to three days."
+    }
+  ]
+}
