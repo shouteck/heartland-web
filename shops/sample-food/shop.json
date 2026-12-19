@@ -1,0 +1,82 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "7 AM–9 PM",
+  "tue": "7 AM–9 PM",
+  "wed": "7 AM–9 PM",
+  "thu": "7 AM–9 PM",
+  "fri": "7 AM–9 PM",
+  "sat": "7 AM–9 PM",
+  "sun": "7 AM–3 PM"
+ },
+ "slug": "sample-food",
+ "name": "Sample Noodle House",
+ "short_name": "Sample Noodle House",
+ "category": "Noodles",
+ "area": "Sample",
+ "tagline": "Fishball noodles and laksa Sample shop.",
+ "items_title": "Menu",
+ "items": [
+  {
+   "name": "Fishball noodles (dry)",
+   "price": "S$0.00",
+   "tags": [
+    "Signature"
+   ]
+  },
+  {
+   "name": "Laksa",
+   "price": "S$0.00",
+   "tags": [
+    "Spicy"
+   ]
+  },
+  {
+   "name": "Vegetarian bee hoon",
+   "price": "S$0.00",
+   "tags": [
+    "Vegetarian"
+   ]
+  }
+ ],
+ "last_order": "8:30 PM",
+ "getting_here": "2 minutes from Sample MRT, Exit B",
+ "payments": [
+  "Cash",
+  "PayNow"
+ ],
+ "faq": [
+  {
+   "q": "Can I order ahead?",
+   "a": "Sample answer: WhatsApp us your order and pick-up time."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

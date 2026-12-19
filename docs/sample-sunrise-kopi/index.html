@@ -188,6 +188,50 @@ footer .r span{display:block}
   .hero .tag{animation-delay:.08s}.hero .btns{animation-delay:.16s}
   @keyframes up{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
 }
+
+.hx{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line,rgba(0,0,0,.1))}
+.hx h3{margin:0;font-size:17px;line-height:1.3}
+.hx-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.hx-card{background:#fff;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;padding:22px 22px 20px}
+.hx-card .ic{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;margin-bottom:12px;
+ background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
+.hx-card .ic svg{width:22px;height:22px}
+.hx-ticks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hx-ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink,#1b1b1b)}
+.hx-ticks svg{width:18px;height:18px;margin-top:2px;color:var(--accent,var(--yolk,#f4b400))}
+.hx-pay .in svg{color:#1f8a4c}.hx-pay .maybe svg{color:#b7791f}.hx-pay .never svg{color:#9aa0a6}
+.hx-note{margin:18px 0 0;font-size:14px;color:var(--muted,#5f6368)}
+.hx-team .av{width:56px;height:56px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;
+ font-weight:700;font-size:18px;margin-bottom:12px;background:var(--deep,var(--jade,#0d3a30));color:#fff}
+.hx-team .role{display:block;font-size:14px;color:var(--muted,#5f6368);margin-top:2px}
+.hx-team p{margin:10px 0 0;font-size:15px;line-height:1.5}
+.hx-faq .list{max-width:820px}
+.hx-faq details{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding:18px 0}
+.hx-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:650;font-size:17px;line-height:1.35}
+.hx-faq summary::-webkit-details-marker{display:none}
+.hx-faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent,var(--yolk,#f4b400));flex:none}
+.hx-faq details[open] summary::after{content:"\2212"}
+.hx-faq details p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted,#4a4f55);max-width:68ch}
+.hx-facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.hx-facts li{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.hx-facts span{color:var(--muted,#5f6368)}
+.hx-dur{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;
+ background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
+.hx-tag{display:inline-block;margin-left:8px;vertical-align:2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+ padding:2px 7px;border-radius:5px;background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30))}
+.hx-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px 28px;counter-reset:s}
+.hx-steps li{counter-increment:s;position:relative;padding-top:64px}
+.hx-steps li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+ background:var(--deep,#14213d);color:#fff;font-weight:700;font-size:18px}
+.hx-steps li::after{content:"";position:absolute;top:23px;left:58px;right:-14px;height:2px;background:repeating-linear-gradient(90deg,var(--line,rgba(0,0,0,.15)) 0 6px,transparent 6px 12px)}
+.hx-steps li:last-child::after{display:none}
+.hx-steps .ic{display:none}
+.hx-steps h3{font-size:19px;margin:0 0 8px}
+.hx-steps li p{margin:0;color:var(--muted,#5f6368);font-size:15.5px;line-height:1.5}
+@media (max-width:860px){.hx-steps ol{grid-template-columns:1fr}.hx-steps li::after{display:none}}
+.hx-book{margin-left:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;
+ background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30));white-space:nowrap}
+@media (max-width:860px){.hx-grid{grid-template-columns:1fr}}
 </style>
 </head>
 <body>
@@ -219,12 +263,15 @@ footer .r span{display:block}
 <section class="band" id="reviews"><img src="photos/story.jpg" alt=""><div class="wrap"><blockquote>“Uncle starts my kopi before I reach the counter.”</blockquote><cite>Ravi K., on Google</cite><div class="rating"><span class="n">4.7</span><div><div class="stars" aria-label="4.7 out of 5">★★★★★</div>312 reviews on Google</div></div><div class="more-q"><div><p>“Best kaya toast in the estate. You can taste the charcoal.”</p><span>Mei L.</span></div><div><p>“Come before 9 on weekends. The toast sells out fast.”</p><span>Siti A.</span></div></div></div></section>
 <section class="story" id="story"><div class="wrap"><h2>The same charcoal stove since 1987</h2><div class="body"><p>Uncle Tan lights the charcoal at 5am every morning, the same as his father did when the stall opened in 1987. His daughter Mei now runs the kopi side.</p><p>The kaya is cooked here in small batches every two days, with pandan from the pots behind the stall. Most regulars have the same order every day, and Uncle usually starts it before they reach the counter.</p><ul class="tags"><li>Charcoal grilled</li><li>Kaya made in-house</li><li>Halal ingredients</li><li>PayNow accepted</li><li>Takeaway OK</li></ul></div></div></section>
 <section class="board" id="menu"><div class="wrap"><div class="head"><h2>The <em>menu</em></h2><p>Breakfast all day until 2pm on weekdays and 3pm on weekends. Prices in Singapore dollars.</p></div><ul class="menu"><li><span><span class="nm">Kaya butter toast set</span><span class="nt">Toast, 2 soft-boiled eggs, kopi or teh</span></span><span class="dots"></span><span class="pr">$4.80</span></li><li><span><span class="nm">Charcoal kaya toast</span><span class="nt">Thin and crisp, cold butter</span></span><span class="dots"></span><span class="pr">$1.80</span></li><li><span class="nm">Steamed bread with kaya</span><span class="dots"></span><span class="pr">$2.00</span></li><li><span class="nm">Soft-boiled eggs (2)</span><span class="dots"></span><span class="pr">$1.60</span></li><li><span><span class="nm">Kopi / Teh</span><span class="nt">Siew dai, gao, kosong: just ask</span></span><span class="dots"></span><span class="pr">$1.50</span></li><li><span class="nm">Kopi peng / Teh peng</span><span class="dots"></span><span class="pr">$1.90</span></li><li><span class="nm">Milo dinosaur</span><span class="dots"></span><span class="pr">$2.80</span></li><li><span><span class="nm">Teh tarik peng</span><span class="nt">Pulled tea over ice</span></span><span class="dots"></span><span class="pr">$2.20</span></li><li><span><span class="nm">Curry mee</span><span class="nt">Weekends only, till sold out</span></span><span class="dots"></span><span class="pr">$4.50</span></li></ul><div class="foot"><p>PayNow and cash accepted. Order ahead and we&#x27;ll have it ready.</p><a class="btn btn-yolk" href="https://wa.me/6580000000?text=Hi%20Sunrise%20Kopi%2C%20can%20I%20order%20for%20self-collection%3F">Order on WhatsApp</a></div></div></section>
+
+
 <section class="visit" id="visit">
   <div class="wrap">
     <div>
       <h2>Come by</h2>
       <table class="hours" id="hours"><tr data-day="0"><th>Monday</th><td>6am - 2pm</td></tr><tr data-day="1"><th>Tuesday</th><td>6am - 2pm</td></tr><tr data-day="2"><th>Wednesday</th><td>Closed</td></tr><tr data-day="3"><th>Thursday</th><td>6am - 2pm</td></tr><tr data-day="4"><th>Friday</th><td>6am - 2pm</td></tr><tr data-day="5"><th>Saturday</th><td>6am - 3pm</td></tr><tr data-day="6"><th>Sunday</th><td>6am - 3pm</td></tr></table>
       <p class="note">Closed on the eve and first two days of Chinese New Year.</p>
+      
     </div>
     <div class="place">
       <h3>Where to find us</h3>

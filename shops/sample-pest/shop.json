@@ -1,0 +1,152 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-pest",
+ "trade": "pest",
+ "name": "Sample Pest Co",
+ "short_name": "Sample Pest",
+ "brand": "Sample Pest Co",
+ "brand_sub": "Pest control · Sample",
+ "main": "call",
+ "category": "Pest control",
+ "hero_kicker": "Pest control in Singapore",
+ "headline": "Pests gone, home back to normal.",
+ "tagline": "Homes, condos and offices. Tell us what you're seeing and we'll suggest the treatment.",
+ "problems": [
+  {
+   "name": "Cockroaches",
+   "icon": "roach",
+   "message": "I have cockroaches."
+  },
+  {
+   "name": "Termites",
+   "icon": "termite",
+   "message": "I think I have termites."
+  },
+  {
+   "name": "Rats",
+   "icon": "rat",
+   "message": "I have rats."
+  },
+  {
+   "name": "Bed bugs",
+   "icon": "bedbug",
+   "message": "I think I have bed bugs."
+  },
+  {
+   "name": "Ants",
+   "icon": "ant",
+   "message": "I have ants."
+  },
+  {
+   "name": "Mosquitoes",
+   "icon": "mosquito",
+   "message": "I have mosquitoes."
+  }
+ ],
+ "pick_title": "What's your pest problem?",
+ "steps": [
+  {
+   "icon": "search",
+   "title": "Inspect",
+   "text": "We find where they come from."
+  },
+  {
+   "icon": "spray",
+   "title": "Treat",
+   "text": "We treat the areas that need it."
+  },
+  {
+   "icon": "calendar",
+   "title": "Follow up",
+   "text": "We come back to check it worked."
+  }
+ ],
+ "checklist": {
+  "title": "What we check",
+  "intro": "An inspection covers inside and outside your home.",
+  "groups": [
+   {
+    "title": "Inside your home",
+    "icon": "home",
+    "items": [
+     "Kitchen and cabinets",
+     "Bathrooms and drains",
+     "Behind appliances"
+    ]
+   },
+   {
+    "title": "Outside your home",
+    "icon": "building",
+    "items": [
+     "Corridor and doorways",
+     "Bin chutes and gaps",
+     "Planters and drains"
+    ]
+   }
+  ]
+ },
+ "service_cards": [
+  {
+   "icon": "home",
+   "title": "Homes",
+   "text": "HDB, condo and landed."
+  },
+  {
+   "icon": "building",
+   "title": "Condos and estates",
+   "text": "Common areas for management committees."
+  },
+  {
+   "icon": "shield",
+   "title": "Offices",
+   "text": "After-hours treatment."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Is it safe for children and pets?",
+   "a": "Sample answer: the shop says in its own words what it uses and how long to stay out."
+  },
+  {
+   "q": "How many visits will I need?",
+   "a": "Sample answer: depends on the pest; we tell you after the inspection."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

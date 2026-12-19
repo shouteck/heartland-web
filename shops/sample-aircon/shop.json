@@ -1,0 +1,184 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-aircon",
+ "trade": "aircon",
+ "name": "Sample Aircon Co",
+ "short_name": "Sample Aircon",
+ "brand": "Sample Aircon Co",
+ "brand_sub": "Aircon servicing · Sample",
+ "category": "Aircon servicing",
+ "hero_kicker": "Aircon servicing in Singapore",
+ "headline": "Cold air again, from one visit.",
+ "tagline": "Servicing, chemical wash and repairs for HDB, condo and landed homes. Tell us what's wrong on WhatsApp.",
+ "trust": [
+  {
+   "title": "Mon to Sat",
+   "text": "9 AM to 6 PM"
+  },
+  {
+   "title": "All major brands",
+   "text": "Wall and ceiling units"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Not cold",
+   "icon": "snow",
+   "message": "my aircon isn't cold."
+  },
+  {
+   "name": "Leaking water",
+   "icon": "drop",
+   "message": "my aircon is leaking water."
+  },
+  {
+   "name": "Noisy",
+   "icon": "noise",
+   "message": "my aircon is making noise."
+  },
+  {
+   "name": "Bad smell",
+   "icon": "smell",
+   "message": "my aircon smells bad."
+  },
+  {
+   "name": "Servicing",
+   "icon": "spray",
+   "message": "I'd like to book a servicing."
+  },
+  {
+   "name": "New install",
+   "icon": "install",
+   "message": "I'd like a quote for a new aircon."
+  }
+ ],
+ "pick_title": "What's wrong with your aircon?",
+ "price_tables": [
+  {
+   "title": "General servicing",
+   "columns": [
+    "Units",
+    "Price"
+   ],
+   "rows": [
+    [
+     "1 unit",
+     "S$00"
+    ],
+    [
+     "2 units",
+     "S$00"
+    ],
+    [
+     "3 units",
+     "S$00"
+    ]
+   ],
+   "note": "Sample prices."
+  }
+ ],
+ "service_cards": [
+  {
+   "icon": "spray",
+   "title": "General servicing",
+   "text": "Filters, coil and tray cleaned.",
+   "duration": "About 45 min per unit"
+  },
+  {
+   "icon": "drop",
+   "title": "Chemical wash",
+   "text": "Unit taken apart and washed.",
+   "duration": "About 1.5 hr per unit"
+  },
+  {
+   "icon": "snow",
+   "title": "Gas top-up",
+   "text": "Pressure checked and topped up.",
+   "duration": "About 30 min"
+  }
+ ],
+ "checklist": {
+  "title": "What a servicing includes",
+  "intro": "Every general servicing covers these, unit by unit.",
+  "groups": [
+   {
+    "title": "Indoor unit",
+    "icon": "unit",
+    "items": [
+     "Filters washed",
+     "Coil and blower cleaned",
+     "Drain tray and pipe flushed"
+    ]
+   },
+   {
+    "title": "Outdoor unit",
+    "icon": "heater",
+    "items": [
+     "Condenser coil brushed",
+     "Fan checked",
+     "Gas pressure read"
+    ]
+   },
+   {
+    "title": "Before we leave",
+    "icon": "tick",
+    "items": [
+     "Cooling tested",
+     "Area wiped down",
+     "Advice on the next service"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "How often should I service my aircon?",
+   "a": "Sample answer: most homes book every three to four months; a chemical wash about once a year."
+  },
+  {
+   "q": "Chemical wash or general servicing?",
+   "a": "Sample answer: general servicing for regular upkeep; chemical wash when it smells, leaks or cools weakly."
+  },
+  {
+   "q": "Do you top up gas?",
+   "a": "Sample answer: we check the pressure first and only top up if it's low."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

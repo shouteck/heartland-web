@@ -1,0 +1,89 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-plumbing",
+ "trade": "plumbing",
+ "name": "Sample Plumbing Co",
+ "short_name": "Sample Plumbing",
+ "brand": "Sample Plumbing Co",
+ "brand_sub": "Plumber · Sample",
+ "category": "Plumbing",
+ "hero_kicker": "Plumber in Singapore",
+ "headline": "Leaks and clogs, fixed properly.",
+ "tagline": "Choked toilets, leaking pipes, water heaters and taps.",
+ "pay_box": {
+  "title": "What you pay for",
+  "intro": "Sample: filled only from the shop's own price page.",
+  "included": [
+   "Checking the problem",
+   "Labour for the repair",
+   "Clean-up after"
+  ],
+  "extra": [
+   "Parts and materials",
+   "Work outside normal hours"
+  ],
+  "never": [
+   "Travel time",
+   "Parking"
+  ],
+  "note": "Sample text."
+ },
+ "checklist": {
+  "title": "Signs of a blocked drain",
+  "groups": [
+   {
+    "title": "Watch for",
+    "icon": "drain",
+    "items": [
+     "Water draining slowly",
+     "Gurgling sounds",
+     "Bad smell from the drain",
+     "Water coming back up"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "Do you charge to come and look?",
+   "a": "Sample answer: the shop states its own terms."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

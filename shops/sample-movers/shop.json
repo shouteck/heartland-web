@@ -1,0 +1,167 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-movers",
+ "trade": "movers",
+ "name": "Sample Movers Co",
+ "short_name": "Sample Movers",
+ "brand": "Sample Movers Co",
+ "brand_sub": "Movers · Sample",
+ "category": "Movers",
+ "hero_kicker": "House and office movers in Singapore",
+ "headline": "Your move, planned from the first visit.",
+ "tagline": "Home and office moves, packing, storage and disposal. WhatsApp us for a quote.",
+ "second_action": {
+  "label": "Book a site survey",
+  "message": "I'd like to book a site survey for my move."
+ },
+ "trust": [
+  {
+   "title": "Homes and offices",
+   "text": "Storage too"
+  },
+  {
+   "title": "Site survey",
+   "text": "Before we quote"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Whole home",
+   "icon": "home",
+   "message": "I'd like a quote for a whole home move."
+  },
+  {
+   "name": "A few items",
+   "icon": "sofa",
+   "message": "I'd like to move a few items."
+  },
+  {
+   "name": "Office move",
+   "icon": "building",
+   "message": "I'd like a quote for an office move."
+  },
+  {
+   "name": "Piano",
+   "icon": "piano",
+   "message": "I'd like to move a piano."
+  },
+  {
+   "name": "Storage",
+   "icon": "box",
+   "message": "I'd like storage."
+  },
+  {
+   "name": "Disposal",
+   "icon": "trash",
+   "message": "I'd like to dispose of furniture."
+  }
+ ],
+ "pick_title": "What are you moving?",
+ "quote_card": {
+  "title": "What we can quote for",
+  "items": [
+   "Whole home moves",
+   "Office moves",
+   "Packing",
+   "Storage and disposal"
+  ],
+  "note": "Sample text.",
+  "button": "Get a quote on WhatsApp"
+ },
+ "steps": [
+  {
+   "icon": "plan",
+   "title": "Tell us",
+   "text": "Both addresses and the date."
+  },
+  {
+   "icon": "search",
+   "title": "Site survey",
+   "text": "We see what's going."
+  },
+  {
+   "icon": "tick",
+   "title": "Fixed quote",
+   "text": "One price for the job."
+  },
+  {
+   "icon": "box",
+   "title": "Packing",
+   "text": "We bring boxes and wrap."
+  },
+  {
+   "icon": "truck",
+   "title": "Moving day",
+   "text": "We move, then you pay."
+  }
+ ],
+ "checklist": {
+  "title": "HDB and condo moves",
+  "intro": "What we handle for flats and condos.",
+  "groups": [
+   {
+    "title": "Before the day",
+    "icon": "calendar",
+    "items": [
+     "Lift booking with the management office",
+     "Parking for the lorry"
+    ]
+   },
+   {
+    "title": "On the day",
+    "icon": "shield",
+    "items": [
+     "Corridor and lift protection",
+     "Furniture taken apart and put back"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "How far ahead should I book?",
+   "a": "Sample answer: two to three weeks for a whole home."
+  },
+  {
+   "q": "Do you provide boxes?",
+   "a": "Sample answer: the shop states what it provides."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

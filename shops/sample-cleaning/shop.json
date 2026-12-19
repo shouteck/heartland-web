@@ -1,0 +1,164 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-cleaning",
+ "trade": "cleaning",
+ "name": "Sample Cleaning Co",
+ "short_name": "Sample Cleaning",
+ "brand": "Sample Cleaning Co",
+ "brand_sub": "Home cleaning · Sample",
+ "category": "Home cleaning",
+ "hero_kicker": "Home cleaning in Singapore",
+ "headline": "A clean home, every other week.",
+ "tagline": "Regular, deep and move-in cleaning. We bring our own supplies.",
+ "trust": [
+  {
+   "title": "We bring supplies",
+   "text": "Tools and products"
+  },
+  {
+   "title": "No contract",
+   "text": "Pause any time"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Regular clean",
+   "icon": "broom",
+   "message": "I'd like a regular clean."
+  },
+  {
+   "name": "Deep clean",
+   "icon": "sparkle",
+   "message": "I'd like a deep clean."
+  },
+  {
+   "name": "Move in or out",
+   "icon": "box",
+   "message": "I'd like a move-in clean."
+  },
+  {
+   "name": "After renovation",
+   "icon": "install",
+   "message": "I'd like a post-renovation clean."
+  },
+  {
+   "name": "Sofa or mattress",
+   "icon": "sofa",
+   "message": "I'd like my sofa cleaned."
+  },
+  {
+   "name": "Office",
+   "icon": "building",
+   "message": "I'd like an office clean."
+  }
+ ],
+ "pick_title": "What kind of clean?",
+ "service_cards": [
+  {
+   "icon": "broom",
+   "title": "Regular clean",
+   "text": "Weekly or every two weeks.",
+   "duration": "3 to 4 hours"
+  },
+  {
+   "icon": "sparkle",
+   "title": "Deep clean",
+   "text": "Top to bottom, inside cabinets.",
+   "duration": "6 to 8 hours"
+  },
+  {
+   "icon": "box",
+   "title": "Move-in clean",
+   "text": "Empty home, ready to move in.",
+   "duration": "About 6 hours"
+  }
+ ],
+ "checklist": {
+  "title": "What a regular clean covers",
+  "groups": [
+   {
+    "title": "Kitchen",
+    "icon": "tap",
+    "items": [
+     "Counters and stove",
+     "Sink and taps",
+     "Floor mopped"
+    ]
+   },
+   {
+    "title": "Bathrooms",
+    "icon": "toilet",
+    "items": [
+     "Toilet and basin",
+     "Shower and glass",
+     "Mirror and floor"
+    ]
+   },
+   {
+    "title": "Living areas",
+    "icon": "sofa",
+    "items": [
+     "Dusting",
+     "Vacuum and mop",
+     "Bins emptied"
+    ]
+   },
+   {
+    "title": "Bedrooms",
+    "icon": "bed",
+    "items": [
+     "Beds made",
+     "Dusting",
+     "Vacuum and mop"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "Do I need to be home?",
+   "a": "Sample answer: no, as long as we can get in."
+  },
+  {
+   "q": "Do you bring supplies?",
+   "a": "Sample answer: yes, all tools and products."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

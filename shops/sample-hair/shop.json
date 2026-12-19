@@ -1,0 +1,106 @@
+{
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": "312",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "10 AM–9 PM",
+  "tue": "10 AM–9 PM",
+  "wed": "10 AM–9 PM",
+  "thu": "10 AM–9 PM",
+  "fri": "10 AM–9 PM",
+  "sat": "10 AM–9 PM",
+  "sun": "10 AM–6 PM"
+ },
+ "slug": "sample-hair",
+ "name": "Sample Barbers",
+ "short_name": "Sample Barbers",
+ "category": "Barber",
+ "area": "Sample",
+ "tagline": "Fades, classic cuts and beard trims. Book a seat on WhatsApp.",
+ "items_title": "Services",
+ "book_per_item": true,
+ "items": [
+  {
+   "name": "Haircut",
+   "price": "S$00",
+   "duration": "30 to 45 min"
+  },
+  {
+   "name": "Skin fade",
+   "price": "S$00",
+   "duration": "45 min",
+   "tags": [
+    "Popular"
+   ]
+  },
+  {
+   "name": "Beard trim",
+   "price": "S$00",
+   "duration": "20 min"
+  },
+  {
+   "name": "Kid's cut",
+   "price": "S$00",
+   "note": "Ages 12 and under",
+   "duration": "30 min"
+  }
+ ],
+ "team": {
+  "title": "Meet the barbers",
+  "people": [
+   {
+    "name": "Sample Barber One",
+    "role": "Senior barber",
+    "note": "Known for skin fades."
+   },
+   {
+    "name": "Sample Barber Two",
+    "role": "Barber",
+    "note": "Classic cuts and beard work."
+   },
+   {
+    "name": "Sample Barber Three",
+    "role": "Junior barber",
+    "note": "Kids' cuts."
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "Do you take walk-ins?",
+   "a": "Sample answer: yes when a chair is free; booking is quicker."
+  }
+ ],
+ "getting_here": "3 minutes from Sample MRT, Exit A",
+ "payments": [
+  "Cash",
+  "PayNow",
+  "NETS"
+ ],
+ "reviews": [
+  {
+   "author": "Sample customer A",
+   "stars": 5,
+   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+  },
+  {
+   "author": "Sample customer B",
+   "stars": 5,
+   "text": "Made-up review. Clear price before they started and they cleaned up after."
+  },
+  {
+   "author": "Sample customer C",
+   "stars": 5,
+   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+  }
+ ]
+}

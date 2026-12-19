@@ -222,9 +222,15 @@ def render(shop, preview):
     if items:
         rows = []
         for i in items:
-            label = (f'<span><span class="nm">{esc(i["name"])}</span><span class="nt">{esc(i["note"])}</span></span>'
-                     if i.get("note") else f'<span class="nm">{esc(i["name"])}</span>')
-            rows.append(f'<li>{label}<span class="dots"></span><span class="pr">{esc(i.get("price", ""))}</span></li>')
+            tags = "".join(f'<span class="hx-tag">{esc(tg)}</span>' for tg in i.get("tags", []))
+            note = " · ".join(x for x in (i.get("note"), i.get("duration")) if x)
+            label = (f'<span><span class="nm">{esc(i["name"])}{tags}</span><span class="nt">{esc(note)}</span></span>'
+                     if note else f'<span class="nm">{esc(i["name"])}{tags}</span>')
+            book = ""
+            if shop.get("book_per_item") and wa_url:  # hair and beauty: one Book link per service
+                bmsg = quote(f'Hi {shop.get("short_name") or name}, I\'d like to book a {i["name"].lower()}.')
+                book = f'<a class="hx-book" href="https://wa.me/{digits(shop["whatsapp"])}?text={bmsg}">Book</a>'
+            rows.append(f'<li>{label}<span class="dots"></span><span class="pr">{esc(i.get("price", ""))}</span>{book}</li>')
         words = items_title.split(" ", 1)
         title = f"The <em>{esc(items_title.lower())}</em>" if len(words) == 1 else f"{esc(words[0])} <em>{esc(words[1])}</em>"
         note = f'<p>{esc(shop["items_note"])}</p>' if shop.get("items_note") else "<p></p>"
@@ -233,6 +239,7 @@ def render(shop, preview):
         items_html = (f'<section class="board" id="menu"><div class="wrap"><div class="head"><h2>{title}</h2>{note}</div>'
                       f'<ul class="menu">{"".join(rows)}</ul><div class="foot">{foot_note}{order}</div></div></section>')
         nav.append(f'<a href="#menu">{esc(items_title)}</a>')
+    nav += extras_nav(shop)
     nav.append('<a href="#visit">Visit</a>')
 
     hours = shop["hours"]
@@ -272,10 +279,7 @@ def render(shop, preview):
     }
     for key, val in values.items():
         page = page.replace("{{" + key + "}}", val)
-    if "{{" in page:
-        left = page[page.index("{{"):page.index("{{") + 30]
-        sys.exit(f"Template still has an unfilled placeholder: {left}")
-    return page
+    return finish(page, shop)
 
 
 # Typical job steps, used when a shop gives none. The preview says they are typical.
@@ -391,6 +395,7 @@ def render_renovation(shop, preview):
                       + (f'<div class="more">{more}</div>' if more else "") + "</div>")
         reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{score}{quotes}</div></section>'
         nav.append('<a href="#reviews">Reviews</a>')
+    nav += extras_nav(shop)
     nav.append('<a href="#contact">Contact</a>')
 
     tips = shop.get("quote_tips", DEFAULT_TIPS)
@@ -452,10 +457,7 @@ def render_renovation(shop, preview):
     }
     for key, val in values.items():
         page = page.replace("{{" + key + "}}", val)
-    if "{{" in page:
-        left = page[page.index("{{"):page.index("{{") + 30]
-        sys.exit(f"Template still has an unfilled placeholder: {left}")
-    return page
+    return finish(page, shop)
 
 
 # ---------------------------------------------------------------------------
@@ -595,14 +597,158 @@ def common_values(shop, preview, theme_default):
     }
 
 
-def fill(template_path, values):
-    page = template_path.read_text(encoding="utf-8")
-    for key, val in values.items():
+# ---------------------------------------------------------------------------
+# Optional sections every layout can show (added Dec 2026 from the round 2 references).
+# Each one appears only when shop.json has it, and its words must come from the shop
+# (see docs/claims.md in the private repo).
+#   checklist: {"title", "intro", "groups": [{"title", "icon", "items": [...]}], "note"}
+#       what a service includes, room by room, inside and outside, signs of a problem.
+#   pay_box:   {"title", "intro", "included": [...], "extra": [...], "never": [...], "note"}
+#       what the price covers, what may cost extra, what is never charged.
+#   team:      {"title", "intro", "people": [{"name", "role", "note", "photo"}]}
+#       photo only if it is the shop's own; otherwise initials are shown.
+#   faq:       [{"q", "a"}] with "faq_title"
+#   getting_here, last_order, payments: extra rows in the "Find us" block.
+
+HX_CSS = """
+.hx{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line,rgba(0,0,0,.1))}
+.hx h3{margin:0;font-size:17px;line-height:1.3}
+.hx-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
+.hx-card{background:#fff;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;padding:22px 22px 20px}
+.hx-card .ic{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;margin-bottom:12px;
+ background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
+.hx-card .ic svg{width:22px;height:22px}
+.hx-ticks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
+.hx-ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink,#1b1b1b)}
+.hx-ticks svg{width:18px;height:18px;margin-top:2px;color:var(--accent,var(--yolk,#f4b400))}
+.hx-pay .in svg{color:#1f8a4c}.hx-pay .maybe svg{color:#b7791f}.hx-pay .never svg{color:#9aa0a6}
+.hx-note{margin:18px 0 0;font-size:14px;color:var(--muted,#5f6368)}
+.hx-team .av{width:56px;height:56px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;
+ font-weight:700;font-size:18px;margin-bottom:12px;background:var(--deep,var(--jade,#0d3a30));color:#fff}
+.hx-team .role{display:block;font-size:14px;color:var(--muted,#5f6368);margin-top:2px}
+.hx-team p{margin:10px 0 0;font-size:15px;line-height:1.5}
+.hx-faq .list{max-width:820px}
+.hx-faq details{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding:18px 0}
+.hx-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:650;font-size:17px;line-height:1.35}
+.hx-faq summary::-webkit-details-marker{display:none}
+.hx-faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent,var(--yolk,#f4b400));flex:none}
+.hx-faq details[open] summary::after{content:"\\2212"}
+.hx-faq details p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted,#4a4f55);max-width:68ch}
+.hx-facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
+.hx-facts li{display:grid;grid-template-columns:110px 1fr;gap:12px}
+.hx-facts span{color:var(--muted,#5f6368)}
+.hx-dur{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;
+ background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
+.hx-tag{display:inline-block;margin-left:8px;vertical-align:2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
+ padding:2px 7px;border-radius:5px;background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30))}
+.hx-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px 28px;counter-reset:s}
+.hx-steps li{counter-increment:s;position:relative;padding-top:64px}
+.hx-steps li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
+ background:var(--deep,#14213d);color:#fff;font-weight:700;font-size:18px}
+.hx-steps li::after{content:"";position:absolute;top:23px;left:58px;right:-14px;height:2px;background:repeating-linear-gradient(90deg,var(--line,rgba(0,0,0,.15)) 0 6px,transparent 6px 12px)}
+.hx-steps li:last-child::after{display:none}
+.hx-steps .ic{display:none}
+.hx-steps h3{font-size:19px;margin:0 0 8px}
+.hx-steps li p{margin:0;color:var(--muted,#5f6368);font-size:15.5px;line-height:1.5}
+@media (max-width:860px){.hx-steps ol{grid-template-columns:1fr}.hx-steps li::after{display:none}}
+.hx-book{margin-left:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;
+ background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30));white-space:nowrap}
+@media (max-width:860px){.hx-grid{grid-template-columns:1fr}}
+"""
+
+HX_TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
+           'stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+HX_DASH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="none" stroke="currentColor" '
+           'stroke-width="2.2" stroke-linecap="round"/></svg>')
+
+
+def _hx_head(title, intro):
+    return f'<div class="head"><h2>{esc(title)}</h2>' + (f'<p>{esc(intro)}</p>' if intro else "<p></p>") + "</div>"
+
+
+def _hx_ticks(items, mark=HX_TICK):
+    return '<ul class="hx-ticks">' + "".join(f"<li>{mark}<span>{esc(i)}</span></li>" for i in items) + "</ul>"
+
+
+def extras(shop):
+    """HTML for the optional sections, the extra "Find us" rows and the shared CSS."""
+    mid = []
+    c = shop.get("checklist")
+    if c and c.get("groups"):
+        groups = c["groups"]
+        cards = "".join(
+            '<li class="hx-card">' + (f'<span class="ic">{line_icon(g["icon"], "1.7")}</span>' if g.get("icon") else "")
+            + f'<h3>{esc(g["title"])}</h3>{_hx_ticks(g.get("items", []))}</li>' for g in groups)
+        note = f'<p class="hx-note">{esc(c["note"])}</p>' if c.get("note") else ""
+        mid.append(f'<section class="hx hx-check" id="included"><div class="wrap">{_hx_head(c.get("title", "What it includes"), c.get("intro"))}'
+                   f'<ul class="hx-grid" style="--n:{min(len(groups), 4)}">{cards}</ul>{note}</div></section>')
+    pb = shop.get("pay_box")
+    if pb:
+        cols = [("in", pb.get("included_title", "What the price covers"), pb.get("included", []), HX_TICK),
+                ("maybe", pb.get("extra_title", "What may cost extra"), pb.get("extra", []), HX_DASH),
+                ("never", pb.get("never_title", "What we never charge for"), pb.get("never", []), HX_DASH)]
+        cols = [x for x in cols if x[2]]
+        if cols:
+            cards = "".join(f'<li class="hx-card {cls}"><h3>{esc(title)}</h3>{_hx_ticks(items, mark)}</li>' for cls, title, items, mark in cols)
+            note = f'<p class="hx-note">{esc(pb["note"])}</p>' if pb.get("note") else ""
+            mid.append(f'<section class="hx hx-pay" id="what-you-pay"><div class="wrap">{_hx_head(pb.get("title", "What you pay for"), pb.get("intro"))}'
+                       f'<ul class="hx-grid" style="--n:{len(cols)}">{cards}</ul>{note}</div></section>')
+    tm = shop.get("team")
+    if tm and tm.get("people"):
+        people = tm["people"]
+        cards = []
+        for person in people:
+            initials = "".join(w[0] for w in person["name"].split()[:2]).upper()
+            av = (f'<img class="av" src="{esc(person["photo"])}" alt="{esc(person["name"])}" width="56" height="56" loading="lazy">'
+                  if person.get("photo") else f'<span class="av" aria-hidden="true">{esc(initials)}</span>')
+            cards.append(f'<li class="hx-card">{av}<h3>{esc(person["name"])}</h3>'
+                         + (f'<span class="role">{esc(person["role"])}</span>' if person.get("role") else "")
+                         + (f'<p>{esc(person["note"])}</p>' if person.get("note") else "") + "</li>")
+        mid.append(f'<section class="hx hx-team" id="team"><div class="wrap">{_hx_head(tm.get("title", "Meet the team"), tm.get("intro"))}'
+                   f'<ul class="hx-grid" style="--n:{min(len(people), 4)}">{"".join(cards)}</ul></div></section>')
+    end = ""
+    if shop.get("faq"):
+        qs = "".join(f'<details><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in shop["faq"])
+        end = (f'<section class="hx hx-faq" id="faq"><div class="wrap">{_hx_head(shop.get("faq_title", "Common questions"), shop.get("faq_intro"))}'
+               f'<div class="list">{qs}</div></div></section>')
+    facts = []
+    if shop.get("last_order"):
+        facts.append(("Last order", shop["last_order"]))
+    if shop.get("getting_here"):
+        facts.append(("Getting here", shop["getting_here"]))
+    if shop.get("payments"):
+        facts.append(("We accept", ", ".join(shop["payments"])))
+    facts_html = ('<ul class="hx-facts">' + "".join(f"<li><span>{esc(a)}</span><b>{esc(b)}</b></li>" for a, b in facts) + "</ul>") if facts else ""
+    return {"EXTRAS_MID": "\n".join(mid), "EXTRAS_END": end, "PLACE_FACTS": facts_html}
+
+
+def extras_nav(shop):
+    """Nav links for the optional sections that need one."""
+    links = []
+    if shop.get("checklist", {}).get("groups"):
+        label = shop["checklist"].get("nav", "What's included")
+        links.append(f'<a href="#included">{esc(label)}</a>')
+    if shop.get("faq"):
+        links.append('<a href="#faq">FAQ</a>')
+    return links
+
+
+def finish(page, shop):
+    """Fill the optional sections and add their CSS, then check nothing is left unfilled."""
+    for key, val in extras(shop).items():
         page = page.replace("{{" + key + "}}", val)
+    page = page.replace("</style>", HX_CSS + "</style>", 1)
     if "{{" in page:
         left = page[page.index("{{"):page.index("{{") + 30]
         sys.exit(f"Template still has an unfilled placeholder: {left}")
     return page
+
+
+def fill(template_path, values, shop=None):
+    page = template_path.read_text(encoding="utf-8")
+    for key, val in values.items():
+        page = page.replace("{{" + key + "}}", val)
+    return finish(page, shop or {})
 
 
 def review_parts(shop):
@@ -705,6 +851,7 @@ def render_repair(shop, preview):
         more = f'<p class="more"><a href="{esc(map_url)}" target="_blank" rel="noopener">Read all the reviews on Google Maps</a></p>' if rating else ""
         reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{head}{cards}{more}</div></section>'
         nav.append('<a href="#reviews">Reviews</a>')
+    nav += extras_nav(shop)
     nav.append('<a href="#contact">Contact</a>')
 
     big = f'<a class="big" href="{esc(call_url)}">{esc(phone)}</a>' if call_url else ""
@@ -734,7 +881,7 @@ def render_repair(shop, preview):
         "BIG": big, "CALL_TEXT": esc(shop.get("call_text", "")), "LINES": "".join(lines),
         "BAR": "".join(bar),
     })
-    return fill(REPAIR_TEMPLATE, values)
+    return fill(REPAIR_TEMPLATE, values, shop)
 
 
 # ---------------------------------------------------------------------------
@@ -857,6 +1004,7 @@ def render_curtains(shop, preview):
                       + (f'<div class="more">{more}</div>' if more else "") + "</div>")
         reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{score}{quotes}</div></section>'
         nav.append('<a href="#reviews">Reviews</a>')
+    nav += extras_nav(shop)
     nav.append('<a href="#visit">Visit</a>')
 
     tips = shop.get("book_tips", [])
@@ -892,7 +1040,7 @@ def render_curtains(shop, preview):
         "PLACE_EXTRA": f'<a href="{esc(call_url)}">Call {esc(shop["phone"])}</a>' if call_url else "",
         "BAR": "".join(bar),
     })
-    return fill(CURTAIN_TEMPLATE, values)
+    return fill(CURTAIN_TEMPLATE, values, shop)
 
 
 # ---------------------------------------------------------------------------
@@ -938,6 +1086,11 @@ def render_service(shop, preview, template):
             subject = quote(shop.get("email_subject", "Enquiry"))
             return f"mailto:{shop['email']}?subject={subject}&body={quote(f'Hi {hi}, {msg}')}"
         return wa_url or call_url or mail_url
+
+    # Optional second action in the hero, e.g. "Book a site survey", opening a chat with that message typed.
+    if shop.get("second_action") and first:
+        sa = shop["second_action"]
+        buttons += f'<a class="btn btn-ghost" href="{esc(chat_link(sa.get("message", "")))}">{esc(sa["label"])}</a>'
 
     # Picker: each tile opens WhatsApp with the problem already typed, or the main contact.
     pick = ""
@@ -1003,7 +1156,8 @@ def render_service(shop, preview, template):
     cards = shop.get("service_cards", [])
     if cards:
         lis = "".join(f'<li><span class="ic">{line_icon(c.get("icon", "drop"), "1.7")}</span><h3>{esc(c["title"])}</h3>'
-                      + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "") + "</li>" for c in cards)
+                      + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
+                      + (f'<span class="hx-dur">{esc(c["duration"])}</span>' if c.get("duration") else "") + "</li>" for c in cards)
         intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else "<p></p>"
         brands = ""
         if shop.get("brands"):
@@ -1019,8 +1173,9 @@ def render_service(shop, preview, template):
         lis = "".join(f'<li><span class="ic">{line_icon(st.get("icon", "drop"), "1.7")}</span><h3>{esc(st["title"])}</h3>'
                       + (f'<p>{esc(st["text"])}</p>' if st.get("text") else "") + "</li>" for st in steps)
         intro = f'<p>{esc(shop["steps_intro"])}</p>' if shop.get("steps_intro") else "<p></p>"
-        steps_html = (f'<section class="steps" id="how"><div class="wrap"><div class="head"><h2>{esc(shop.get("steps_title", "How it works"))}</h2>{intro}</div>'
-                      f'<ol style="--n:{min(len(steps), 4)}">{lis}</ol></div></section>')
+        cls = "steps" if template == PEST_TEMPLATE else "steps hx hx-steps"  # the pest page styles its own steps
+        steps_html = (f'<section class="{cls}" id="how"><div class="wrap"><div class="head"><h2>{esc(shop.get("steps_title", "How it works"))}</h2>{intro}</div>'
+                      f'<ol style="--n:{min(len(steps), 5)}">{lis}</ol></div></section>')
         nav.append('<a href="#how">How it works</a>')
 
     creds_html = ""
@@ -1062,9 +1217,10 @@ def render_service(shop, preview, template):
         more = f'<p class="more"><a href="{esc(map_url)}" target="_blank" rel="noopener">Read all the reviews on Google Maps</a></p>' if rating else ""
         reviews_html = f'<section class="reviews" id="reviews"><div class="wrap">{head}{cards}{more}</div></section>'
         nav.append('<a href="#reviews">Reviews</a>')
+    nav += extras_nav(shop)
     nav.append('<a href="#contact">Contact</a>')
     if not is_aircon:  # the pest page shows its steps before its services
-        order = ["#how", "#prices", "#services", "#about", "#reviews", "#contact"]
+        order = ["#how", "#prices", "#services", "#included", "#about", "#reviews", "#faq", "#contact"]
         nav.sort(key=lambda a: next(i for i, k in enumerate(order) if k in a))
 
     lines = []
@@ -1095,7 +1251,7 @@ def render_service(shop, preview, template):
         "CALL_KICKER": esc(shop.get("call_kicker", "Talk to us")), "CALL_TITLE": esc(shop.get("call_title", "Get in touch")),
         "CALL_TEXT": esc(shop.get("call_text", "")), "BIG": big, "LINES": "".join(lines), "BAR": "".join(bar),
     })
-    return fill(template, values)
+    return fill(template, values, shop)
 
 
 def main():
