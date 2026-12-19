@@ -1511,7 +1511,7 @@ h1 mark,h2 mark{background:none;color:var(--oak);font-style:italic;font-weight:4
 .fp-in{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
 .fp .eyebrow{color:#e8c36a}.fp h2{margin:12px 0 16px;color:var(--paper)}.fp-i{font-size:18px;opacity:.8;max-width:420px;margin:0}
 .fp-cs{display:flex;gap:14px;margin-top:36px}
-.fp-cs i{width:62px;height:62px;border-top:14px solid;border-left:14px solid;box-shadow:inset 3px 3px 0 #ffffff1f,-1px -1px 0 #0006}
+.fp-cs i{width:66px;height:66px;border-top:14px solid;border-left:14px solid;background:#fbf8f1;box-shadow:inset 3px 3px 6px rgba(0,0,0,.25),0 10px 20px rgba(0,0,0,.35)}
 .fp-cs .c0{border-color:#a8743f}.fp-cs .c1{border-color:#1b1916}.fp-cs .c2{border-color:#c9a24f}.fp-cs .c3{border-color:#efe9dd}
 .fp-frame{position:relative;padding:20px;background:linear-gradient(135deg,#b78752,#8d5f34 60%,#7a4f2b);box-shadow:0 34px 60px rgba(0,0,0,.5),inset 0 0 0 1px #ffffff2e;margin-top:30px}
 .fp-frame .fr-nail{top:-40px}
