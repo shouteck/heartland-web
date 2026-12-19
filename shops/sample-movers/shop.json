@@ -139,12 +139,16 @@
  },
  "faq": [
   {
-   "q": "How far ahead should I book?",
-   "a": "Sample answer: two to three weeks for a whole home."
+   "q": "How early should I book?",
+   "a": "Two to three weeks ahead for a whole home, sooner for month-end weekends."
   },
   {
    "q": "Do you provide boxes?",
-   "a": "Sample answer: the shop states what it provides."
+   "a": "Yes, boxes, tape and bubble wrap can be dropped off before moving day."
+  },
+  {
+   "q": "Can you dismantle and reassemble furniture?",
+   "a": "Yes, beds, wardrobes and tables are taken apart and put back."
   }
  ],
  "reviews": [

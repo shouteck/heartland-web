@@ -83,18 +83,18 @@
    "rows": [
     [
      "1 unit",
-     "S$00"
+     "S$25"
     ],
     [
      "2 units",
-     "S$00"
+     "S$45"
     ],
     [
      "3 units",
-     "S$00"
+     "S$60"
     ]
    ],
-   "note": "Sample prices."
+   "note": "Sample prices, per visit."
   }
  ],
  "service_cards": [
@@ -153,15 +153,15 @@
  "faq": [
   {
    "q": "How often should I service my aircon?",
-   "a": "Sample answer: most homes book every three to four months; a chemical wash about once a year."
+   "a": "Most homes book every three to four months, and a chemical wash about once a year."
   },
   {
    "q": "Chemical wash or general servicing?",
-   "a": "Sample answer: general servicing for regular upkeep; chemical wash when it smells, leaks or cools weakly."
+   "a": "General servicing for regular upkeep. Chemical wash when the unit smells, leaks or cools weakly."
   },
   {
    "q": "Do you top up gas?",
-   "a": "Sample answer: we check the pressure first and only top up if it's low."
+   "a": "We check the pressure first and only top up if it's low."
   }
  ],
  "reviews": [

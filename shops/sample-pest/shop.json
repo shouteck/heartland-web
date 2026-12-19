@@ -124,12 +124,16 @@
  ],
  "faq": [
   {
-   "q": "Is it safe for children and pets?",
-   "a": "Sample answer: the shop says in its own words what it uses and how long to stay out."
+   "q": "Is the treatment safe for kids and pets?",
+   "a": "We tell you what we use and how long to keep everyone out of the room before we start."
   },
   {
    "q": "How many visits will I need?",
-   "a": "Sample answer: depends on the pest; we tell you after the inspection."
+   "a": "It depends on the pest. We tell you after the first inspection."
+  },
+  {
+   "q": "Do you treat offices and shops?",
+   "a": "Yes, after hours if that suits you better."
   }
  ],
  "reviews": [

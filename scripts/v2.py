@@ -46,6 +46,7 @@ img{display:block;max-width:100%}a{color:inherit}
 .wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
 .preview{background:#111;color:#fff;font-size:13px;text-align:center;padding:9px 12px}
 h1,h2,h3{margin:0;font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
+mark{background:none;color:inherit}.hero h1{margin-top:16px}
 h2{font-size:clamp(34px,5vw,60px)}
 section{position:relative}
 .sec{padding:clamp(64px,9vw,120px) 0}
@@ -465,7 +466,8 @@ THEMES = {
 .top{background:rgba(238,246,255,.85)}.top .pill,.bar .b1{background:var(--a);color:#fff}.bar{background:#fff}
 h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{font-weight:800}
 .hero{color:#fff;overflow:hidden;background:var(--deep)}
-.hero .bg{position:absolute;inset:0}.hero .bgimg{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .bg{position:absolute;inset:0}.hero .bgimg{width:100%;height:100%;object-fit:cover;opacity:.8}
+.d-frost h1 mark{background:linear-gradient(90deg,var(--a2),#fff);-webkit-background-clip:text;background-clip:text;color:transparent}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#03142cf2 15%,#0059b3b3 55%,#00b4ff55 100%)}
 .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:clamp(70px,10vw,130px) clamp(18px,4vw,40px)}
 .hero .eyebrow{color:var(--a2)}.hero .lede{font-size:20px;max-width:540px;opacity:.9;margin:22px 0 30px}
@@ -603,6 +605,7 @@ h1 mark{background:none;color:transparent;-webkit-text-stroke:2.5px var(--ink)}
 """,
 # ---------------------------------------------------------------- plumbing: Hotline
 "hotline": r"""
+.d-hotline h1 mark{color:var(--hot,#ff3d8b)}
 :root{--paper:#f2f5ff;--ink:#0a1230;--line:rgba(10,18,48,.15);--head:"Sora",sans-serif;--body:"Sora",sans-serif;--c:#00e5ff;--n:#0a1230;--hot:#ff3d71;--r:16px;--r-btn:14px}
 .top{background:var(--n);color:#fff}.top .pill,.bar .b1{background:var(--c);color:var(--n)}.bar{background:var(--n)}.bar a{color:#fff}.bar .b1{color:var(--n)}
 h1{font-weight:800;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em}h2{font-weight:800}

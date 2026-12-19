@@ -66,7 +66,15 @@
  "faq": [
   {
    "q": "Do you charge to come and look?",
-   "a": "Sample answer: the shop states its own terms."
+   "a": "We tell you any call-out fee on the phone before we come."
+  },
+  {
+   "q": "Can you come today?",
+   "a": "Call us. Same-day visits depend on where you are and how busy we are."
+  },
+  {
+   "q": "Do you replace water heaters?",
+   "a": "Yes, storage and instant heaters, with the old one taken away."
   }
  ],
  "reviews": [

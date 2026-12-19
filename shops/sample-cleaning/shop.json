@@ -137,11 +137,15 @@
  "faq": [
   {
    "q": "Do I need to be home?",
-   "a": "Sample answer: no, as long as we can get in."
+   "a": "No, as long as we can get in. Many customers leave a key with the guard."
   },
   {
-   "q": "Do you bring supplies?",
-   "a": "Sample answer: yes, all tools and products."
+   "q": "Do you bring your own supplies?",
+   "a": "Yes, every tool and product. Tell us if you'd like us to use yours."
+  },
+  {
+   "q": "Can I keep the same cleaners?",
+   "a": "Yes. We send the same team each visit whenever we can."
   }
  ],
  "reviews": [
