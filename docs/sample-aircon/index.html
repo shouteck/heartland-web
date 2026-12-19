@@ -193,6 +193,35 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .d-chill h2{font-weight:600;letter-spacing:-.03em}
 .d-chill .numbered .svc-card::before{background:none;-webkit-text-fill-color:#3a66db;color:#3a66db;font-weight:600}
 @media (max-width:560px){.hero.hx-split .hx-cta .btn{flex:1 1 100%;justify-content:center}}
+/* neutral palette for the whole page: greys and one cobalt, no pale baby blue */
+.d-chill{--paper:#f5f6f8;--ice:#eef1f5;--blue:#3a66db;--blue2:#2f57c4;--navy:#101318;--ink:#111418;--line:rgba(17,20,24,.1);--r:16px}
+.d-chill .included{background:#fff}.d-chill .chk{box-shadow:none;border:1px solid var(--line)}.d-chill .chk .ic{border-radius:10px}
+.d-chill .numbered .svc-card{box-shadow:none;border:1px solid var(--line)}.d-chill .dur{background:var(--ice);color:var(--ink)}
+.d-chill .ptiles .go{background:#fff;color:#111}
+/* phone layout of its own (Rivian, Tesla, Dyson on phones): the photo fills the first screen, words sit at the bottom over a dark fade */
+@media (max-width:900px){
+.hero.hx-split{display:grid;grid-template-columns:1fr;grid-template-rows:auto auto;min-height:0}
+.hero.hx-split .hx-field{display:contents}
+.hero.hx-split .hx-photo{grid-row:1;grid-column:1;height:auto;min-height:0}
+.hero.hx-split .hx-in{grid-row:1;grid-column:1;position:relative;z-index:1;min-height:calc(100svh - 150px);display:flex;flex-direction:column;justify-content:flex-end;padding:140px 20px 26px;box-sizing:border-box}
+.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,#101318 0%,rgba(16,19,24,.94) 36%,rgba(16,19,24,.4) 68%,rgba(16,19,24,.12) 100%)}
+.hero.hx-split .hx-photo .hx-bg img{object-position:50% 18%;filter:saturate(.8) contrast(1.04)}
+.hero.hx-split .hx-cap{display:none}
+.hero.hx-split h1{font-size:clamp(40px,11vw,54px)}
+.hero.hx-split .lede{font-size:16.5px;color:#c9ced6;margin:16px 0 24px}
+.hero.hx-split .hx-bar{grid-row:2;grid-column:1;padding:0 20px 28px;background:#101318}
+.hero.hx-split .hx-bar ol{grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;padding-top:18px}
+.hero.hx-split .hx-bar li{padding:0;grid-template-columns:1fr}.hero.hx-split .hx-bar li>span{display:none}
+.hero.hx-split .hx-bar b{font-size:15px}.hero.hx-split .hx-bar small{font-size:12px;line-height:1.35}
+.d-chill .top .pill{display:none}
+.d-chill .bar{background:rgba(16,19,24,.94);-webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);border-radius:16px;border:1px solid #ffffff1f}
+.d-chill .bar a{color:#e9ecf0;border-radius:10px}.d-chill .bar .b1{background:#3a66db;color:#fff}
+.d-chill .ptiles{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * clamp(18px,4vw,40px));margin-right:calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 10px;scrollbar-width:none}
+.d-chill .ptiles::-webkit-scrollbar{display:none}
+.d-chill .ptiles li{flex:0 0 74%;scroll-snap-align:start}
+.d-chill .ptiles li a{aspect-ratio:4/5}.d-chill .ptiles .t{font-size:24px}
+.d-chill .pick .head2 p::after{content:" Swipe for more \2192";white-space:nowrap;opacity:.7}
+}
 
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
 .hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}
