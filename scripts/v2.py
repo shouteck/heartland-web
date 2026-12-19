@@ -1847,7 +1847,11 @@ h2 mark{background:none;color:var(--clay)}h1 mark{background:none;color:var(--mu
 @media (max-width:900px){.up{grid-template-columns:1fr;min-height:0}.up-ph{min-height:0;aspect-ratio:4/3.4}.up-copy{padding:40px 22px 36px}
  .up-sw i{width:34px;height:34px}.obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}
  .steps-list{grid-template-columns:1fr}.steps.tl .steps-list::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--clay)}
- .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}
+ .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}@media (max-width:600px){.obj-grid{grid-template-columns:1fr;gap:10px}
+ .obj-grid a{grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:12px 16px 12px 12px;height:auto}
+ .obj-art{grid-column:auto;width:64px;height:48px;margin:0}.obj-grid .t{font-size:20px}
+ .obj-grid .go{width:30px;height:30px;font-size:15px;background:none;color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}}
+
 
 /* prices: a fabric swatch book with a tape measure, over the sofa */
 .pb-upholster .eyebrow{color:#d9a441}

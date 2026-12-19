@@ -156,7 +156,11 @@ h2 mark{background:none;color:var(--clay)}h1 mark{background:none;color:var(--mu
 @media (max-width:900px){.up{grid-template-columns:1fr;min-height:0}.up-ph{min-height:0;aspect-ratio:4/3.4}.up-copy{padding:40px 22px 36px}
  .up-sw i{width:34px;height:34px}.obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}
  .steps-list{grid-template-columns:1fr}.steps.tl .steps-list::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--clay)}
- .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}
+ .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}@media (max-width:600px){.obj-grid{grid-template-columns:1fr;gap:10px}
+ .obj-grid a{grid-template-columns:64px 1fr auto;align-items:center;gap:14px;padding:12px 16px 12px 12px;height:auto}
+ .obj-art{grid-column:auto;width:64px;height:48px;margin:0}.obj-grid .t{font-size:20px}
+ .obj-grid .go{width:30px;height:30px;font-size:15px;background:none;color:var(--clay);box-shadow:inset 0 0 0 1.5px var(--clay)}}
+
 
 /* prices: a fabric swatch book with a tape measure, over the sofa */
 .pb-upholster .eyebrow{color:#d9a441}
@@ -193,15 +197,18 @@ backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) satu
 @media (prefers-reduced-motion:reduce){.st-t.on i{animation:none;width:100%}}
 @media (max-width:820px){.st-card{flex-direction:column;min-height:0}.st-bg{position:relative;height:220px}.st-glass{margin:-40px 12px 12px;width:auto}
 .st-tabs{flex-direction:column;gap:0}.st-t{padding:12px 0;font-size:15px}}
-/* services as stacking colour cards (LORD, via details.so) */
-.sk-list{list-style:none;margin:0;padding:0}
-.svc-card.sk{position:sticky;top:calc(96px + var(--i) * 16px);display:grid;grid-template-columns:110px 1fr;gap:10px 28px;align-items:start;min-height:240px;margin:0 0 24px;
-padding:clamp(28px,4vw,52px);border-radius:var(--r,24px);color:var(--ink);box-shadow:0 -14px 40px rgba(0,0,0,.12);border:0}
-.svc-card.sk .sk-n{font-family:var(--head);font-weight:700;font-size:clamp(44px,5vw,72px);line-height:.9;opacity:.9}
-.svc-card.sk h3{font-size:clamp(30px,3.6vw,48px);line-height:1;margin:0 0 12px}.svc-card.sk p{font-size:19px;max-width:620px;opacity:.85;margin:0}
+/* services as big colour cards (after LORD, via details.so). The sticky stacking was taken out on 19 Dec: with three short cards it looked broken mid-scroll. */
+.sk-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.svc-card.sk{position:relative;display:flex;flex-direction:column;gap:14px;margin:0;padding:clamp(28px,3vw,40px);border-radius:var(--r,24px);color:var(--ink);border:0;box-shadow:none;transition:transform .25s}
+.svc-card.sk:hover{transform:translateY(-6px) rotate(-.6deg)}
+.svc-card.sk .sk-n{font-family:var(--head);font-weight:700;font-size:clamp(48px,4.4vw,64px);line-height:.9;opacity:.9}
+.svc-card.sk h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05;margin:0 0 8px}.svc-card.sk p{font-size:18px;opacity:.85;margin:0}
 .svc-card.sk .dur{margin-top:16px;background:rgba(255,255,255,.65)}
+.sk-ph{position:relative;display:block;aspect-ratio:3/2;margin:calc(-1 * clamp(14px,1.4vw,22px)) calc(-1 * clamp(14px,1.4vw,22px)) 4px;border-radius:max(8px,calc(var(--r,24px) - 12px));overflow:hidden}
+.sk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-card.sk .sk-ph .sk-n{position:absolute;left:14px;bottom:12px;padding:7px 14px 5px;border-radius:999px;font-size:22px;line-height:1;background:var(--skc,#fff);color:var(--ink);opacity:1}
+.sk0{--skc:var(--mint,#e9e3d8)}.sk1{--skc:var(--pink,#f3d7c8)}.sk2{--skc:var(--lav,#dfe3ea)}.sk3{--skc:var(--sun,#efe2b8)}
 .sk0{background:var(--mint,#e9e3d8)}.sk1{background:var(--pink,#f3d7c8)}.sk2{background:var(--lav,#dfe3ea)}.sk3{background:var(--sun,#efe2b8)}
-@media (max-width:820px){.svc-card.sk{grid-template-columns:1fr;top:calc(76px + var(--i) * 10px);min-height:200px}}
 
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
 .hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}
