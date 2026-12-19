@@ -808,8 +808,9 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 @media (max-width:900px){.hero-in{grid-template-columns:1fr;padding-bottom:110px}.pic{width:min(400px,84%);margin:30px auto 0}.dial{right:-22px;top:-30px;width:140px;height:140px}.dial b{font-size:38px}.dial em{font-size:9px;letter-spacing:.08em}.dial small{font-size:11px}
 .pricecard{left:-18px;bottom:-60px;width:240px}.steps-list{grid-template-columns:1fr}}
 
-.hx-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:clamp(620px,calc(100vh - 110px),800px);background:linear-gradient(160deg,#eaf4ff 0%,#d6e9ff 55%,#bfdcff 100%)}
-.hx-field{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(70px,9vh,120px) clamp(28px,4vw,56px) 34px max(clamp(18px,4vw,40px),calc((100vw - 1200px)/2));overflow:hidden}
+.hx-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:clamp(620px,calc(100vh - 110px),800px);background:linear-gradient(165deg,#e4f0ff 0%,#cfe4ff 50%,#a9cfff 100%)}
+.hx-split h1{font-size:clamp(52px,6.2vw,100px)}
+.hx-field{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(64px,8vh,100px) clamp(28px,4vw,72px) 34px max(clamp(18px,4vw,40px),calc((100vw - 1180px)/2 + clamp(18px,4vw,40px) - 8px));overflow:hidden}
 .hx-field .glow.g1{position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff6a3d33,transparent 65%);pointer-events:none}
 .hx-in{position:relative;padding:0}
 .hx h1{color:var(--navy)}.hx .lede{color:#33415c}
