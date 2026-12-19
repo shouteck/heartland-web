@@ -222,8 +222,12 @@ def render_v2(shop, preview, H):
         if rating:
             out.append(f'<span class="chip chip-rate"><b>{esc(rating)}</b><i>{stars}</i><small>{esc(rline)}</small></span>')
         for t in shop.get("trust", [])[:2]:
-            ico = (f'<img class="chip-i" src="{base}icons3d/{ICON3D.get(t["icon"], "check_mark_button")}.png" alt="" width="64" height="64">'
-                   if use3d and t.get("icon") else "")
+            if use3d and t.get("icon"):
+                ico = f'<img class="chip-i" src="{base}icons3d/{ICON3D.get(t["icon"], "check_mark_button")}.png" alt="" width="64" height="64">'
+            elif t.get("icon") and t["icon"] in PHOSPHOR:
+                ico = f'<span class="chip-i ln"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">{PHOSPHOR[t["icon"]]}</svg></span>'
+            else:
+                ico = ""
             out.append(f'<span class="chip{" has-i" if ico else ""}">{ico}<b>{esc(t["title"])}</b><small>{esc(t.get("text", ""))}</small></span>')
         return out
 
@@ -231,8 +235,13 @@ def render_v2(shop, preview, H):
         items = shop.get("problems", [])
         if not items or not first:
             return ""
-        lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}">{ic(p.get("icon", "drop"))}'
-                      f'<span class="t">{esc(p["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for p in items[:8])
+        if any(p.get("photo") for p in items):
+            cls = "ptiles"
+            lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}"><span class="pt-img">{img(p.get("photo"))}</span>'
+                          f'<span class="t">{esc(p["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for p in items[:8])
+        else:
+            lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}">{ic(p.get("icon", "drop"))}'
+                          f'<span class="t">{esc(p["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for p in items[:8])
         note = shop.get("pick_note") or ("Tap one and WhatsApp opens with your message ready." if wa_url else "Tap one to get in touch.")
         return (f'<section class="sec pick" id="pick"><div class="wrap"><div class="head2"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2><p>{esc(note)}</p></div>'
                 f'<ul class="grid {cls}" style="--n:{min(len(items[:8]), 4)}">{lis}</ul></div></section>')
@@ -241,9 +250,10 @@ def render_v2(shop, preview, H):
         cards = shop.get("service_cards", [])
         if not cards:
             return ""
-        lis = "".join(f'<li class="svc-card">{ic(c.get("icon", "drop"))}<h3>{esc(c["title"])}</h3>'
+        lis = "".join((f'<li class="svc-card has-ph"><span class="svc-ph">{img(c["photo"])}</span><div class="svc-tx"><h3>{esc(c["title"])}</h3>' if c.get("photo")
+                       else f'<li class="svc-card">{ic(c["icon"]) if c.get("icon") else ""}<div class="svc-tx"><h3>{esc(c["title"])}</h3>')
                       + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
-                      + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "") + "</li>" for c in cards)
+                      + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "") + "</div></li>" for c in cards)
         intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else ""
         return (f'<section class="sec svc {cls}" id="services"><div class="wrap"><div class="head2"><h2>{esc(shop.get("services_title", "What we do"))}</h2>{intro}</div>'
                 f'<ul class="grid" style="--n:{min(len(cards), 3)}">{lis}</ul></div></section>')
@@ -461,7 +471,7 @@ def render_v2(shop, preview, H):
 <title>{title}</title><meta name="description" content="{esc(shop.get("description") or shop.get("tagline") or name)}">{robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{FONTS[design]}&display=swap" rel="stylesheet">
-<style>{BASE_CSS}{THEMES[design]}{OBJ_CSS if use3d else ''}</style></head>
+<style>{BASE_CSS}{THEMES[design]}{OBJ_CSS if use3d else ''}{PHOTO_CSS}</style></head>
 <body class="d-{design}">{banner}
 <header class="top"><div class="wrap"><a class="brand" href="#">{esc(shop.get("brand") or name)}</a><nav aria-label="Sections">{"".join(nav)}</nav>{pill}</div></header>
 <main>{hero}{"".join(order)}{contact}</main>
@@ -488,8 +498,27 @@ OBJ_CSS = r"""
 .tiles .ic.obj,.stickers .ic.obj,.chunky .ic.obj{--obj:64px}.round .ic.obj{--obj:76px;margin:0 auto 6px}
 .svc-card .ic.obj{--obj:76px;margin-bottom:22px}.chk .ic.obj{--obj:60px;margin-bottom:16px}
 a:hover .ic.obj .i3{transform:translateY(-3px) rotate(-4deg);transition:transform .25s}
+.chip .chip-i{filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}
+"""
+
+# Photo-led cards (how Urban Company, Airbnb and Thumbtack show services) and a crisp line set for small UI icons.
+PHOTO_CSS = r"""
 .chip.has-i{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.chip.has-i b,.chip.has-i small{grid-column:2}
-.chip .chip-i{grid-row:1/span 2;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}
+.chip .chip-i{grid-row:1/span 2;width:36px;height:36px;object-fit:contain}
+.chip .chip-i.ln{display:grid;place-items:center;width:40px;height:40px;border-radius:12px;background:var(--a,#eef);color:var(--ink,#111)}.chip .chip-i.ln svg{width:24px;height:24px}
+.ptiles{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.ptiles li a{position:relative;display:block;border-radius:var(--r,20px);overflow:hidden;aspect-ratio:4/3;color:#fff;text-decoration:none;box-shadow:0 14px 30px rgba(0,0,0,.12);isolation:isolate}
+.ptiles .pt-img,.ptiles .pt-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block;transition:transform .5s}
+.ptiles li a::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.62));z-index:0}
+.ptiles .t{position:absolute;left:20px;bottom:18px;right:64px;z-index:1;font-family:var(--head);font-weight:700;font-size:clamp(19px,2vw,24px);line-height:1.1;text-align:left}
+.ptiles .go{position:absolute;right:16px;bottom:14px;z-index:1;display:grid!important;place-items:center;width:40px;height:40px;border-radius:50%;background:#fff;color:#111;font-weight:800;transition:transform .2s}
+.ptiles li a:hover .pt-img img{transform:scale(1.06)}.ptiles li a:hover .go{transform:translateX(3px)}
+.svc-card.has-ph{padding:0!important;overflow:hidden;display:flex;flex-direction:column}.svc-ph{display:block;aspect-ratio:3/2;overflow:hidden}.svc-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.svc-card.has-ph .svc-tx{padding:24px 28px 28px}
+.d-bubble .chk .ic{width:54px;height:54px;padding:14px;border-radius:18px;background:#fff;color:#e0527f;box-shadow:0 8px 18px rgba(43,33,64,.08);margin-bottom:16px}
+.d-bubble .chip .chip-i.ln{background:#ffe3ec;color:#e0527f}.d-bubble .ptiles li a{border:6px solid #fff;box-shadow:0 16px 34px rgba(43,33,64,.14)}
+.d-bubble .svc-card.has-ph{background:#3a2e56}.d-bubble .svc-ph{margin:10px 10px 0;border-radius:24px}
+@media(max-width:820px){.ptiles{grid-template-columns:1fr 1fr;gap:12px}.ptiles .t{left:14px;bottom:12px;right:52px;font-size:17px}.ptiles .go{width:32px;height:32px;right:10px;bottom:10px}}
 """
 
 THEMES = {

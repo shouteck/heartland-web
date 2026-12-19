@@ -46,32 +46,58 @@
     {
       "name": "Regular clean",
       "icon": "broom",
-      "message": "I'd like a regular clean."
+      "message": "I'd like a regular clean.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Cleaner vacuuming a living room"
+      }
     },
     {
       "name": "Deep clean",
       "icon": "sparkle",
-      "message": "I'd like a deep clean."
+      "message": "I'd like a deep clean.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Team mopping and wiping a kitchen"
+      }
     },
     {
       "name": "Move in or out",
       "icon": "box",
-      "message": "I'd like a move-in clean."
+      "message": "I'd like a move-in clean.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/7203702/pexels-photo-7203702.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Empty boxes in a bare room",
+        "position": "center 60%"
+      }
     },
     {
       "name": "After renovation",
       "icon": "paint",
-      "message": "I'd like a post-renovation clean."
+      "message": "I'd like a post-renovation clean.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/3616746/pexels-photo-3616746.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Vacuum and broom in a newly renovated room",
+        "position": "center 70%"
+      }
     },
     {
       "name": "Sofa or mattress",
       "icon": "sofa",
-      "message": "I'd like my sofa cleaned."
+      "message": "I'd like my sofa cleaned.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Vacuuming a fabric armchair"
+      }
     },
     {
       "name": "Office",
       "icon": "office",
-      "message": "I'd like an office clean."
+      "message": "I'd like an office clean.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Wiping down a desk"
+      }
     }
   ],
   "pick_title": "What kind of clean?",
@@ -80,19 +106,33 @@
       "icon": "broom",
       "title": "Regular clean",
       "text": "Weekly or every two weeks.",
-      "duration": "3 to 4 hours"
+      "duration": "3 to 4 hours",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Cleaners vacuuming and wiping a kitchen",
+        "position": "center 75%"
+      }
     },
     {
       "icon": "sponge",
       "title": "Deep clean",
       "text": "Top to bottom, inside cabinets.",
-      "duration": "6 to 8 hours"
+      "duration": "6 to 8 hours",
+      "photo": {
+        "url": "https://images.pexels.com/photos/9462105/pexels-photo-9462105.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Wiping a mirror with a cloth",
+        "position": "center 40%"
+      }
     },
     {
       "icon": "box",
       "title": "Move-in clean",
       "text": "Empty home, ready to move in.",
-      "duration": "About 6 hours"
+      "duration": "About 6 hours",
+      "photo": {
+        "url": "https://images.pexels.com/photos/4246119/pexels-photo-4246119.jpeg?auto=compress&cs=tinysrgb&w=1000",
+        "alt": "Packed boxes in an empty flat"
+      }
     }
   ],
   "checklist": {
@@ -186,5 +226,6 @@
       "url": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1600",
       "alt": "Fresh clean home"
     }
-  ]
+  ],
+  "icon_style": "line"
 }
