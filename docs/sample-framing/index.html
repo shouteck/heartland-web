@@ -234,7 +234,7 @@ h1 mark,h2 mark{background:none;color:var(--oak);font-style:italic;font-weight:4
   today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const x=mins(p[0]),y=mins(p[1]);if(x===null||y===null)return;if(a===null||x<a){a=x;op=p[0].trim()}if(b===null||y>b){b=y;cl=p[1].trim()}});
   const open=a!==null&&now>=a&&now<b;
   const fs=document.getElementById("fs-today");
-  if(fs)fs.innerHTML=a===null?"Closed today":(open?"<b>Open now</b> until "+cl:"Today "+op+" to "+cl);
+  if(fs)fs.innerHTML=a===null?"Closed today":(open?"<b>Open now</b> until "+cl:(now<a?"Opens at "+op+" today":"Closed now · today "+op+" to "+cl));
   const dot=document.getElementById("harc-dot");
   if(dot){
     const h=document.getElementById("harc-h"),pp=document.getElementById("harc-p");
