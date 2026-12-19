@@ -1,0 +1,144 @@
+{
+ "preview": true,
+ "design": "v2",
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "slug": "sample-framing",
+ "trade": "framing",
+ "design_style": "framer",
+ "name": "Oak & Mount Framers",
+ "short_name": "Oak & Mount",
+ "brand": "Oak & Mount",
+ "category": "Picture framing",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 9000 0000",
+ "whatsapp_display": "9000 0000",
+ "email": "hello@example.com",
+ "rating": "4.8",
+ "review_count": 210,
+ "rating_source": "Google",
+ "address": "1 Sample Street, #01-01, Singapore 000001",
+ "short_address": "1 Sample Street, #01-01",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "10 AM–7 PM",
+  "tue": "10 AM–7 PM",
+  "wed": "10 AM–7 PM",
+  "thu": "10 AM–7 PM",
+  "fri": "10 AM–7 PM",
+  "sat": "10 AM–7 PM",
+  "sun": "Closed"
+ },
+ "hero_kicker": "Picture framing · glass · mirrors",
+ "headline": "Frames made to fit what you love.",
+ "headline_mark": "what you love.",
+ "tagline": "Photos, certificates, paintings and jerseys, framed by hand in the shop.",
+ "stickers": [
+  "Framed by hand",
+  "Mats cut to size"
+ ],
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/4888924/pexels-photo-4888924.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Framing workshop with tools on the wall"
+  },
+  {
+   "url": "https://images.pexels.com/photos/7089003/pexels-photo-7089003.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Vintage picture frames on a green wall"
+  },
+  {
+   "url": "https://images.pexels.com/photos/2079670/pexels-photo-2079670.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Framed art on a gallery wall"
+  }
+ ],
+ "pick_title": "What are you framing?",
+ "objects": [
+  {
+   "name": "Photos and prints",
+   "art": "photo",
+   "message": "I would like to frame a photo."
+  },
+  {
+   "name": "Certificates",
+   "art": "certificate",
+   "message": "I would like to frame a certificate."
+  },
+  {
+   "name": "Jerseys",
+   "art": "jersey",
+   "message": "I would like to frame a jersey."
+  },
+  {
+   "name": "Paintings",
+   "art": "canvas",
+   "message": "I would like to frame a painting."
+  },
+  {
+   "name": "Mirrors",
+   "art": "mirror",
+   "message": "I would like a framed mirror."
+  },
+  {
+   "name": "Glass cut to size",
+   "art": "glass",
+   "message": "I need glass cut to size."
+  }
+ ],
+ "services_title": "What we do",
+ "service_cards": [
+  {
+   "title": "Custom frames",
+   "text": "Wood, metal and gilded mouldings, cut to your piece."
+  },
+  {
+   "title": "Mats and glass",
+   "text": "Acid-free mats, clear or anti-glare glass."
+  },
+  {
+   "title": "Delivery and hanging",
+   "text": "We can deliver and hang larger pieces."
+  }
+ ],
+ "quote_card": {
+  "title": "Send a photo for a price",
+  "items": [
+   "Size of the piece",
+   "Frame style you like",
+   "Glass or no glass"
+  ],
+  "button": "WhatsApp a photo"
+ },
+ "prices_title": "Prices",
+ "prices_intro": "Every piece is different, so we price from a photo and its size.",
+ "steps": [
+  {
+   "title": "Bring it in",
+   "text": "Or WhatsApp us a photo first."
+  },
+  {
+   "title": "Pick a frame",
+   "text": "We show you samples against your piece."
+  },
+  {
+   "title": "Collect",
+   "text": "We tell you the day it will be ready."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Mei L.",
+   "stars": 5,
+   "text": "They helped me pick a frame that suited the print and my budget."
+  },
+  {
+   "author": "Daniel T.",
+   "stars": 5,
+   "text": "My jersey looks great on the wall."
+  },
+  {
+   "author": "Aisha R.",
+   "stars": 5,
+   "text": "Quick, careful and fairly priced."
+  }
+ ]
+}

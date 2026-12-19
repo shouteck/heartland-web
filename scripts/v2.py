@@ -41,11 +41,14 @@ FONTS = {
     "groom": "family=Fraunces:opsz,wght@9..144,500..800&family=DM+Sans:opsz,wght@9..40,400..700",
     "atelier": "family=Inter+Tight:wght@400..700&family=Instrument+Serif:ital@0;1",
     "cobbler": "family=DM+Serif+Display:ital@0;1&family=Manrope:wght@400..800",
+    "framer": "family=Fraunces:ital,opsz,wght@0,9..144,400..700;1,9..144,400..600&family=Figtree:wght@400..700",
+    "upholster": "family=Young+Serif&family=Outfit:wght@400..700",
 }
 DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "movers": "route",
                    "moving": "route", "plumbing": "hotline", "electrical": "hotline", "repair": "hotline",
                    "car": "garage", "auto": "garage", "workshop": "garage", "grooming": "groom", "pet": "groom",
-                   "tailor": "atelier", "alterations": "atelier", "shoe": "cobbler", "cobbler": "cobbler"}
+                   "tailor": "atelier", "alterations": "atelier", "shoe": "cobbler", "cobbler": "cobbler",
+                   "framing": "framer", "upholstery": "upholster"}
 
 BASE_CSS = r"""
 *{box-sizing:border-box}html{scroll-behavior:smooth}
@@ -145,6 +148,52 @@ TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19
         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 DASH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="none" stroke="currentColor" '
         'stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+
+# Hand-drawn objects of the trade (Squarespace showcase: Xanadu, Camptown). One stroke colour, drawn by us.
+OBJ_ART = {
+    "sofa": '<path d="M20 46V33a8 8 0 0 1 8-8h64a8 8 0 0 1 8 8v13"/><path d="M10 50a7 7 0 0 1 14 0v8h72v-8a7 7 0 0 1 14 0v18H10z"/><path d="M60 25v33"/><path d="M18 68v8M102 68v8"/><path class="st" d="M30 35h22M68 35h22"/>',
+    "chair": '<path d="M42 8h36v40H42z"/><path class="st" d="M48 16h24M48 24h24M48 32h24"/><path d="M34 48h52v9H34z"/><path d="M40 57l-5 25M80 57l5 25M47 57v17M73 57v17"/>',
+    "cushion": '<path d="M22 22q38-10 76 0q8 23 0 46q-38 10-76 0q-8-23 0-46z"/><path class="st" d="M32 32q28-7 56 0q5 13 0 26q-28 7-56 0q-5-13 0-26z"/>',
+    "headboard": '<path d="M20 70V34q0-22 40-22t40 22v36"/><path d="M12 70h96v9H12z"/><circle cx="44" cy="34" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="76" cy="34" r="2"/><circle cx="44" cy="52" r="2"/><circle cx="60" cy="50" r="2"/><circle cx="76" cy="52" r="2"/>',
+    "curtain": '<path d="M12 12h96"/><path d="M22 12v66q9-4 18 0V12M80 12v66q9-4 18 0V12"/><path class="st" d="M40 30q-10 14-18 16M80 30q10 14 18 16"/>',
+    "bench": '<path d="M12 38h96v16H12z"/><path class="st" d="M20 46h80"/><path d="M18 54v20M102 54v20"/>',
+    "photo": '<rect x="22" y="10" width="76" height="70" rx="2"/><rect x="32" y="20" width="56" height="50"/><path d="M32 62l16-16 12 12 8-8 20 20"/><circle cx="74" cy="32" r="5"/>',
+    "certificate": '<rect x="18" y="12" width="84" height="66" rx="2"/><rect x="26" y="20" width="68" height="50"/><path d="M38 33h44M38 41h44M38 49h26"/><circle cx="78" cy="57" r="7"/><path d="M74 63l-3 10 7-4 7 4-3-10"/>',
+    "jersey": '<rect x="18" y="8" width="84" height="74" rx="2"/><path d="M48 24l-14 8 6 12 6-3v25h28V41l6 3 6-12-14-8q-6 6-12 6t-12-6z"/>',
+    "canvas": '<path d="M24 12h72v52H24z"/><path d="M30 56q14-26 28-10t30-22"/><path d="M40 64l-8 18M80 64l8 18M60 64v18"/>',
+    "mirror": '<ellipse cx="60" cy="45" rx="30" ry="38"/><ellipse cx="60" cy="45" rx="22" ry="30"/><path class="st" d="M48 30q6-9 15-9"/>',
+    "glass": '<rect x="20" y="14" width="80" height="62"/><path d="M34 60l20-20M46 68l32-32M70 30l10-10"/>',
+}
+
+ARC_SCRIPT = """<script>
+{
+  const hours=__HOURS__;
+  const parts=new Intl.DateTimeFormat("en-GB",{timeZone:"Asia/Singapore",weekday:"short",hour:"2-digit",minute:"2-digit",hour12:false}).formatToParts(new Date());
+  const get=t=>(parts.find(p=>p.type===t)||{}).value;
+  const idx=["Mon","Tue","Wed","Thu","Fri","Sat","Sun"].indexOf(get("weekday"));
+  const now=parseInt(get("hour"),10)%24*60+parseInt(get("minute"),10);
+  const mins=s=>{const m=s.trim().match(/^(\\d{1,2})(?::(\\d{2}))?\\s*(am|pm)?$/i);if(!m)return null;let h=+m[1];const mi=+(m[2]||0),ap=(m[3]||"").toLowerCase();if(ap==="pm"&&h<12)h+=12;if(ap==="am"&&h===12)h=0;return h*60+mi};
+  const today=hours[idx]||"Closed";let a=null,b=null,op="",cl="";
+  today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const x=mins(p[0]),y=mins(p[1]);if(x===null||y===null)return;if(a===null||x<a){a=x;op=p[0].trim()}if(b===null||y>b){b=y;cl=p[1].trim()}});
+  const open=a!==null&&now>=a&&now<b;
+  const fs=document.getElementById("fs-today");
+  if(fs)fs.innerHTML=a===null?"Closed today":(open?"<b>Open now</b> until "+cl:"Today "+op+" to "+cl);
+  const dot=document.getElementById("harc-dot");
+  if(dot){
+    const h=document.getElementById("harc-h"),pp=document.getElementById("harc-p");
+    if(a===null){h.textContent="Closed today";document.getElementById("harc").classList.add("shut")}
+    else{
+      document.getElementById("harc-open").textContent=op;document.getElementById("harc-close").textContent=cl;
+      const t=Math.max(0,Math.min(1,(now-a)/(b-a))),ang=Math.PI*(1-t);
+      dot.setAttribute("cx",(300+260*Math.cos(ang)).toFixed(1));dot.setAttribute("cy",(230-200*Math.sin(ang)).toFixed(1));
+      document.getElementById("harc-done").setAttribute("stroke-dasharray",(t*100).toFixed(1)+" 100");
+      h.textContent=open?"Open now":(now<a?"Opens at "+op:"Closed for today");
+      pp.textContent=open?"Come by before "+cl+".":(now<a?"Today "+op+" to "+cl+".":"See you tomorrow.");
+    }
+  }
+}
+</script>"""
 
 
 def render_v2(shop, preview, H):
@@ -321,7 +370,7 @@ def render_v2(shop, preview, H):
         st = shop.get("steps", [])
         if not st:
             return ""
-        lis = "".join(f'<li><span class="num">{i + 1}</span><h3>{esc(s["title"])}</h3>' + (f'<p>{esc(s["text"])}</p>' if s.get("text") else "") + "</li>"
+        lis = "".join(f'<li><span class="num">{i + 1}</span>' + (f'<span class="when">{esc(s["when"])}</span>' if s.get("when") else "") + f'<h3>{esc(s["title"])}</h3>' + (f'<p>{esc(s["text"])}</p>' if s.get("text") else "") + "</li>"
                       for i, s in enumerate(st))
         return (f'<section class="sec steps {cls}" id="how"><div class="wrap"><div class="head2"><h2>{esc(shop.get("steps_title", "How it works"))}</h2></div>'
                 f'<ol class="steps-list" style="--n:{min(len(st), 5)}">{lis}</ol></div></section>')
@@ -335,6 +384,31 @@ def render_v2(shop, preview, H):
         big = (f'<div class="bigscore"><b>{esc(rating)}</b><span>{stars}</span><small>{esc(rline)}</small></div>' if rating else "")
         return (f'<section class="sec reviews" id="reviews"><div class="wrap"><div class="head2"><h2>{esc(shop.get("reviews_title", "What customers say"))}</h2>{big}</div>'
                 f'<div class="reviews-grid">{cards}</div></div></section>')
+
+    def objects(title="What would you like done?"):
+        items = shop.get("objects", [])
+        if not items or not first:
+            return ""
+        lis = "".join(f'<li><a href="{esc(chat(o.get("message", "")))}"><svg class="obj-art" viewBox="0 0 120 90" aria-hidden="true">{OBJ_ART.get(o.get("art", ""), OBJ_ART["photo"])}</svg>'
+                      f'<span class="t">{esc(o["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for o in items[:6])
+        note = shop.get("pick_note") or ("Tap one and WhatsApp opens with your message ready." if wa_url else "Tap one to get in touch.")
+        return (f'<section class="sec objs" id="pick"><div class="wrap"><div class="head2"><h2>{esc(shop.get("pick_title", title))}</h2><p>{esc(note)}</p></div>'
+                f'<ul class="obj-grid" style="--n:{min(len(items[:6]), 3)}">{lis}</ul></div></section>')
+
+    def facts_strip():
+        # Little Ripper: where, when and how to reach them, before anything else.
+        short_addr = shop.get("short_address") or shop["address"].split(",")[0]
+        tel = f'<a href="{esc(call_url)}">{H.ICONS["call"]}{esc(phone)}</a>' if call_url else ""
+        return (f'<div class="facts-strip"><div class="wrap"><a href="{esc(map_url)}" target="_blank" rel="noopener">{H.ICONS["pin"]}{esc(short_addr)}</a>'
+                f'<span class="fs-t"><span class="dotp" aria-hidden="true"></span><span id="fs-today">Opening hours below</span></span>{tel}</div></div>')
+
+    def hours_arc():
+        # Bathhouse: today's hours drawn as an arc from opening to closing, with a dot for now.
+        return (f'<section class="sec harc" id="harc"><div class="wrap harc-in"><div class="harc-copy"><span class="eyebrow">{esc(shop.get("hours_kicker", "Today at the shop"))}</span>'
+                f'<h2 id="harc-h">Opening hours</h2><p id="harc-p">The full week is in the contact section.</p></div>'
+                f'<div class="harc-fig"><svg class="harc-svg" viewBox="0 0 600 250" aria-hidden="true"><path class="harc-track" d="M40 230 A260 200 0 0 1 560 230"/>'
+                f'<path id="harc-done" class="harc-done" pathLength="100" stroke-dasharray="0 100" d="M40 230 A260 200 0 0 1 560 230"/><circle id="harc-dot" r="11" cx="40" cy="230"/></svg>'
+                f'<div class="harc-ends"><span><b id="harc-open">·</b>Opens</span><span><b id="harc-close">·</b>Closes</span></div></div></div></section>')
 
     def faq():
         if not shop.get("faq"):
@@ -544,6 +618,40 @@ def render_v2(shop, preview, H):
         cbq = (f'<section class="sec cb-quote" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
                  + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="cb-q">{pr}</div></div></section>') if pr else ""
         order = [picker("ptiles"), services(), cbq, steps(), reviews(), faq()]
+    elif design == "framer":
+        # Refs (Squarespace showcase): Little Ripper (facts in the header strip), Frankly Good Coffee (round stickers with
+        # real facts on the hero), Xanadu and Camptown (hand-drawn objects as the menu), Bathhouse (hours as an arc),
+        # Hotel Weekend (an underlined text link as the second action).
+        frames = "".join(f'<figure class="fr-f f{i}"><span class="fr-nail" aria-hidden="true"></span><span class="fr-mat">{img(p, "", True)}</span></figure>'
+                         for i, p in enumerate(photos[:3]))
+        stickers = "".join(f'<span class="fr-st s{i}">{esc(t)}</span>' for i, t in enumerate(shop.get("stickers", [])[:2]))
+        call_link = f'<a class="fr-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        fr_rate = f'<p class="fr-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
+        hero = (facts_strip() + f'<section class="hero fr"><div class="wrap fr-in"><div class="fr-copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
+                f'<p class="lede">{tagline}</p><div class="fr-cta">{main_btn}{call_link}</div>{fr_rate}</div>'
+                f'<div class="fr-wall" aria-hidden="true">{frames}{stickers}</div></div></section>')
+        pr = prices()
+        frp = (f'<section class="sec fr-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
+               + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="fr-q">{pr}</div></div></section>') if pr else ""
+        order = [objects("What are you framing?"), services("labels"), frp, steps(), hours_arc(), reviews(), faq()]
+    elif design == "upholster":
+        # Refs (Squarespace showcase): Stretch Squared (a small two-line label ending in a dash), Frankly Good Coffee
+        # (one marquee band), Camptown (hand-drawn objects as the menu), Breathpod (a timeline of what happens next),
+        # Little Ripper (facts in the header strip).
+        label = "<br>".join(esc(x) for x in (shop.get("hero_label") or [shop.get("hero_kicker") or shop.get("category", "")]))
+        sw = shop.get("swatches") or ["#c8643b", "#d9a441", "#6f8a7a", "#3d5a80", "#e8dcc8"]
+        swatches = "".join(f'<i style="--c:{esc(c)}"></i>' for c in sw[:5])
+        call_link = f'<a class="up-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        up_rate = f'<p class="up-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
+        cap = f'<span>{esc(shop["swatch_caption"])}</span>' if shop.get("swatch_caption") else ""
+        hero = (facts_strip() + f'<section class="hero up"><div class="up-copy"><span class="up-label">{label}</span><h1>{headline}</h1><p class="lede">{tagline}</p>'
+                f'<div class="up-cta">{main_btn}{call_link}</div>{up_rate}</div>'
+                f'<figure class="up-ph">{img(ph(0), "", True)}<div class="up-sw" aria-hidden="true"><div class="sw">{swatches}</div>{cap}</div></figure></section>'
+                + marquee([c["title"] for c in shop.get("service_cards", [])], "✳"))
+        pr = prices()
+        upp = (f'<section class="sec up-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
+               + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="up-q">{pr}</div></div></section>') if pr else ""
+        order = [objects("What needs redoing?"), services(), upp, steps("tl"), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -575,6 +683,8 @@ def render_v2(shop, preview, H):
     banner = (f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>' if preview else "")
     title = esc(f"{name} | {shop['category']}" + (f" in {shop['area']}" if shop.get("area") else ""))
     hours_script = H.HOURS_SCRIPT.replace("__HOURS__", hours_json)
+    if design in ("framer", "upholster"):
+        hours_script += ARC_SCRIPT.replace("__HOURS__", hours_json)
     return f"""<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>{title}</title><meta name="description" content="{esc(shop.get("description") or shop.get("tagline") or name)}">{robots}
@@ -1256,6 +1366,128 @@ h1 mark,h2 mark{font-style:italic;color:var(--car)}
  .cb-card{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:42%!important;margin:0 -10px}
  .cb-card.c2,.cb-card.c3{display:none}.steps-list{grid-template-columns:1fr}}
 @media (max-width:900px){.cb{display:flex;flex-direction:column}.cb-in{order:1}.cb-cards{order:2}}
+""",
+"framer": r"""
+:root{--paper:#f2ede4;--ink:#1d1a16;--line:rgba(29,26,22,.14);--head:"Fraunces",serif;--body:"Figtree",sans-serif;--oak:#9a6a3a;--sage:#56664c;--r:4px;--r-btn:999px}
+.top{background:rgba(242,237,228,.94)}.brand{font-family:var(--head);font-weight:600;letter-spacing:-.01em}.top .pill,.bar .b1{background:var(--ink);color:var(--paper)}.bar{background:#fff}
+h1,h2{font-family:var(--head);font-weight:500;letter-spacing:-.025em}h2{font-size:clamp(38px,5vw,66px);line-height:1}
+h1 mark,h2 mark{background:none;color:var(--oak);font-style:italic;font-weight:400}
+.btn-1{background:var(--ink);color:var(--paper)}.btn-1:hover{background:#000}.btn-2,.btn-3{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1.5px var(--ink)}
+.facts-strip{background:var(--ink);color:var(--paper);font-size:14px}
+.facts-strip .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.facts-strip a,.facts-strip .fs-t{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.facts-strip svg{width:16px;height:16px}
+.facts-strip b{color:#a7d892;font-weight:600}.dotp{width:8px;height:8px;border-radius:50%;background:#a7d892}
+/* hero: a small gallery wall, frames hung on nails */
+.fr{background:var(--paper);overflow:hidden}
+.fr-in{display:grid;grid-template-columns:1fr 1.08fr;gap:clamp(28px,5vw,72px);align-items:center;padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(60px,7vw,100px)}
+.fr .eyebrow{color:var(--oak)}.fr h1{font-size:clamp(50px,6.4vw,98px);line-height:.97;margin:16px 0 22px}
+.fr .lede{font-size:clamp(17px,1.5vw,20px);max-width:500px;margin:0 0 30px;opacity:.8}
+.fr-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.fr-cta .btn-1{padding:18px 30px}
+.fr-link,.up-link{text-decoration:none;font-size:16.5px;border-bottom:1.5px solid currentColor;padding-bottom:3px}.fr-link b,.up-link b{font-weight:700}
+.fr-rate{display:flex;align-items:center;gap:10px;margin:28px 0 0;padding-top:20px;border-top:1px solid var(--line);font-size:15px;max-width:500px}
+.fr-rate b{font-family:var(--head);font-size:30px;font-weight:500}.fr-rate i{font-style:normal;color:var(--oak);letter-spacing:2px}.fr-rate span{opacity:.7}
+.fr-wall{position:relative;height:clamp(440px,46vw,580px)}
+.fr-f{position:absolute;margin:0;padding:12px;background:#2a211a;box-shadow:0 24px 44px rgba(29,26,22,.28),inset 0 0 0 1px #ffffff22}
+.fr-f.f0{background:linear-gradient(135deg,#b78752,#8d5f34);left:2%;top:9%;width:44%}
+.fr-f.f1{background:#1c1a18;right:3%;top:2%;width:38%}
+.fr-f.f2{background:linear-gradient(135deg,#d2b06a,#a98443);right:10%;bottom:3%;width:46%;padding:14px}
+.fr-mat{display:block;background:#fbf8f1;padding:clamp(14px,1.8vw,24px);box-shadow:inset 2px 2px 6px rgba(0,0,0,.18)}
+.fr-mat img{display:block;width:100%;aspect-ratio:4/5;object-fit:cover}.f1 .fr-mat img{aspect-ratio:1/1}.f2 .fr-mat img{aspect-ratio:5/4}
+.fr-nail{position:absolute;left:50%;top:-34px;width:96px;height:34px;transform:translateX(-50%);
+ background:linear-gradient(to top right,transparent calc(50% - 1px),#7a6a58 calc(50% - .5px),#7a6a58 calc(50% + .5px),transparent calc(50% + 1px)) left/50% 100% no-repeat,
+ linear-gradient(to top left,transparent calc(50% - 1px),#7a6a58 calc(50% - .5px),#7a6a58 calc(50% + .5px),transparent calc(50% + 1px)) right/50% 100% no-repeat}
+.fr-nail::before{content:"";position:absolute;left:50%;top:-5px;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#5c4d3e;box-shadow:0 2px 3px #0004}
+.fr-st{position:absolute;z-index:3;display:grid;place-items:center;width:124px;height:124px;border-radius:50%;padding:16px;text-align:center;
+ font-family:var(--head);font-style:italic;font-size:19px;line-height:1.05;background:var(--sage);color:var(--paper);box-shadow:0 12px 26px rgba(0,0,0,.22)}
+.fr-st.s0{left:38%;top:46%;transform:rotate(-12deg)}.fr-st.s1{left:0;bottom:0;background:#e8c36a;color:var(--ink);transform:rotate(9deg)}
+/* hand-drawn objects as the menu */
+.objs{background:#fff}.obj-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
+.obj-grid a{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;height:100%;padding:24px 24px 22px;background:var(--paper);border-radius:var(--r);text-decoration:none;color:inherit;transition:transform .2s}
+.obj-grid a:hover{transform:translateY(-3px)}
+.obj-art{grid-column:1/-1;width:118px;height:88px;margin:0 0 14px;fill:none;stroke:var(--ink);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.obj-art .st{stroke:var(--oak);stroke-dasharray:3 6}
+.obj-grid .t{font-family:var(--head);font-size:24px;font-weight:500;line-height:1.1}.obj-grid .go{font-size:20px;color:var(--oak)}
+/* services as gallery wall labels */
+.svc{background:var(--paper)}.svc.labels .grid{gap:18px}
+.svc.labels .svc-card{background:#fff;border-radius:0;padding:24px 26px;box-shadow:0 1px 0 var(--line);border-left:3px solid var(--oak)}
+.svc.labels .svc-card .ic{display:none}.svc.labels h3{font-family:var(--head);font-size:26px;font-weight:500;margin-bottom:6px}.svc.labels p{opacity:.75}
+.fr-prices{background:#fff}.fr-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.fr-q .price-card{background:var(--paper);padding:30px;border-radius:0;outline:1px solid var(--line);outline-offset:-10px}
+.fr-q h3{font-family:var(--head);font-size:28px;font-weight:500;margin-bottom:10px}.fr-q ul:not(.checks){list-style:none;margin:0;padding:0}
+.fr-q li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}.fr-q li b{font-family:var(--head);font-size:24px;font-weight:500}
+.fr-q .checks li{border:0;padding:4px 0;display:grid;justify-content:stretch}.fr-q .checks svg{color:var(--oak)}.fr-q .quote .btn{margin-top:22px}
+.steps{background:var(--paper)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}
+.steps-list li{padding:28px;background:#fff}.steps-list .num{display:block;font-family:var(--head);font-style:italic;font-size:54px;line-height:1;color:var(--oak);margin-bottom:12px}
+.steps-list h3{font-family:var(--head);font-size:26px;font-weight:500}.steps-list p{opacity:.75}
+/* today's hours as an arc */
+.harc{background:var(--ink);color:var(--paper)}.harc-in{display:grid;grid-template-columns:1fr 1.25fr;gap:clamp(24px,5vw,70px);align-items:center}
+.harc .eyebrow{color:#e8c36a}.harc h2{margin:12px 0}#harc-p{font-size:18px;opacity:.75;margin:0}
+.harc-svg{display:block;width:100%;height:auto;overflow:visible}.harc-track{fill:none;stroke:#ffffff45;stroke-width:2;stroke-dasharray:2 9;stroke-linecap:round}
+.harc-done{fill:none;stroke:#e8c36a;stroke-width:3;stroke-linecap:round}#harc-dot{fill:#fff;filter:drop-shadow(0 0 10px #e8c36a)}
+.harc.shut #harc-dot{display:none}.harc-ends{display:flex;justify-content:space-between;margin-top:10px}
+.harc-ends span{display:grid;gap:4px;font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}.harc-ends span:last-child{text-align:right}
+.harc-ends b{font-family:var(--head);font-size:30px;font-weight:500;letter-spacing:0;text-transform:none}
+.reviews{background:#fff}.rev{background:var(--paper);border-radius:0}.rev blockquote{font-family:var(--head);font-size:23px;line-height:1.3}.rev .stars{color:var(--oak)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:84px;font-weight:500;line-height:1}.bigscore span{color:var(--oak)}
+.narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:500;font-size:23px}.faq summary::after{color:var(--oak)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--ink);color:var(--paper);border-radius:0}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:var(--ink);color:var(--paper)}
+@media (max-width:900px){.fr-in{grid-template-columns:1fr}.fr-wall{height:clamp(360px,96vw,460px);margin-top:20px}.fr-st{width:100px;height:100px;font-size:16px}
+ .obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}.steps-list{grid-template-columns:1fr}.harc-in{grid-template-columns:1fr}
+ .facts-strip .wrap{font-size:13px;gap:6px 18px}}
+""",
+"upholster": r"""
+:root{--paper:#efe6d8;--ink:#1c2b2a;--teal:#1f3b3a;--clay:#c8643b;--mustard:#d9a441;--line:rgba(28,43,42,.15);--head:"Young Serif",serif;--body:"Outfit",sans-serif;--r:14px;--r-btn:999px}
+.top{background:var(--teal);color:var(--paper)}.top .pill,.bar .b1{background:var(--clay);color:#fff}.bar{background:var(--teal)}.bar a{color:var(--paper)}
+h1,h2{font-family:var(--head);font-weight:400;letter-spacing:-.02em}h2{font-size:clamp(38px,5vw,64px);line-height:1.02}
+h2 mark{background:none;color:var(--clay)}h1 mark{background:none;color:var(--mustard)}
+.btn-1{background:var(--clay);color:#fff}.btn-1:hover{background:#b5552f}.btn-2,.btn-3{background:transparent;color:inherit;box-shadow:inset 0 0 0 1.5px currentColor}
+.facts-strip{background:#162b2a;color:var(--paper);font-size:14px}
+.facts-strip .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+.facts-strip a,.facts-strip .fs-t{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.facts-strip svg{width:16px;height:16px}
+.facts-strip b{color:var(--mustard);font-weight:600}.dotp{width:8px;height:8px;border-radius:50%;background:var(--mustard)}
+/* hero: copy on deep teal, the work photo with a stitched edge and a strip of fabric swatches */
+.up{display:grid;grid-template-columns:1fr 1fr;background:var(--teal);color:var(--paper);min-height:clamp(560px,78vh,760px)}
+.up-copy{display:flex;flex-direction:column;justify-content:center;padding:clamp(48px,6vw,90px) clamp(18px,5vw,80px)}
+.up-label{display:block;font-size:14.5px;line-height:1.35;opacity:.85;margin-bottom:26px}
+.up h1{font-size:clamp(48px,5.8vw,88px);line-height:1;margin:0 0 22px;max-width:12ch}.up .lede{font-size:clamp(17px,1.5vw,20px);max-width:470px;margin:0 0 30px;opacity:.85}
+.up-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.up-cta .btn-1{padding:18px 30px}
+.up-rate{display:flex;align-items:center;gap:10px;margin:30px 0 0;font-size:15px}.up-rate b{font-family:var(--head);font-size:30px;line-height:1}
+.up-rate i{font-style:normal;color:var(--mustard);letter-spacing:2px}.up-rate span{opacity:.75}
+.up-ph{position:relative;margin:0;min-height:100%}.up-ph>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.up-ph::after{content:"";position:absolute;inset:18px;border:2px dashed rgba(255,255,255,.75);border-radius:6px;pointer-events:none}
+.up-sw{position:absolute;left:clamp(26px,3vw,40px);bottom:clamp(30px,4vw,46px);z-index:2;background:var(--paper);color:var(--ink);padding:12px 14px 10px;border-radius:10px;box-shadow:0 16px 34px rgba(0,0,0,.3)}
+.up-sw .sw{display:flex;gap:8px}.up-sw i{display:block;width:44px;height:44px;border-radius:4px;background:var(--c);outline:1.5px dashed rgba(255,255,255,.7);outline-offset:-6px}
+.up-sw i:nth-child(odd){transform:rotate(-3deg)}.up-sw span{display:block;margin-top:9px;font-size:13px;font-weight:600}
+.marquee{background:var(--mustard);color:var(--ink);font-family:var(--head);font-size:clamp(24px,2.6vw,34px);padding:12px 0}
+.objs{background:var(--paper)}.obj-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
+.obj-grid a{display:grid;grid-template-columns:1fr auto;align-items:end;gap:6px 12px;height:100%;padding:24px 24px 22px;background:#fff;border-radius:var(--r);text-decoration:none;color:inherit;transition:transform .2s}
+.obj-grid a:hover{transform:translateY(-3px)}
+.obj-art{grid-column:1/-1;width:118px;height:88px;margin:0 0 14px;fill:none;stroke:var(--teal);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.obj-art .st{stroke:var(--clay);stroke-dasharray:3 6}
+.obj-grid .t{font-family:var(--head);font-size:23px;line-height:1.1}.obj-grid .go{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--clay);color:#fff;font-size:17px}
+.svc{background:#fff}.svc-card{background:var(--paper);border-radius:var(--r);padding:28px}.svc-card h3{font-family:var(--head);font-size:26px;font-weight:400;margin-bottom:6px}.svc-card p{opacity:.75}
+.svc-card .ic{display:block;width:52px;height:52px;padding:13px;border-radius:50%;background:var(--teal);color:var(--mustard);margin-bottom:16px}
+.up-prices{background:var(--paper)}.up-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
+.up-q .price-card{background:#fff;border-radius:var(--r);padding:30px;outline:2px dashed var(--line);outline-offset:-10px}
+.up-q h3{font-family:var(--head);font-weight:400;font-size:28px;margin-bottom:10px}.up-q ul:not(.checks){list-style:none;margin:0;padding:0}
+.up-q li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}.up-q li b{font-family:var(--head);font-weight:400;font-size:24px}
+.up-q .checks li{border:0;padding:4px 0;display:grid;justify-content:stretch}.up-q .checks svg{color:var(--clay)}.up-q .quote .btn{margin-top:22px}
+/* steps as a timeline */
+.steps{background:#fff}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px}
+.steps.tl .steps-list{position:relative}.steps.tl .steps-list::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:2px dashed var(--clay)}
+.steps-list li{position:relative;padding:0 10px 0 0}.steps-list .num{position:relative;display:grid;place-items:center;width:56px;height:56px;border-radius:50%;background:var(--teal);color:var(--paper);font-family:var(--head);font-size:24px;margin-bottom:18px}
+.steps-list .when{display:block;font-size:12.5px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--clay);margin-bottom:6px}
+.steps-list h3{font-family:var(--head);font-weight:400;font-size:25px}.steps-list p{opacity:.75}
+.reviews{background:var(--teal);color:var(--paper)}.rev{background:#ffffff10;border:1px solid #ffffff22;border-radius:var(--r)}.rev blockquote{font-family:var(--head);font-size:22px;line-height:1.35}.rev .stars{color:var(--mustard)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:84px;line-height:1;color:var(--mustard)}.bigscore span{color:var(--mustard)}
+.narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:400;font-size:23px}.faq summary::after{color:var(--clay)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--teal);color:var(--paper)}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:#132625;color:var(--paper)}
+@media (max-width:900px){.up{grid-template-columns:1fr;min-height:0}.up-ph{min-height:0;aspect-ratio:4/3.4}.up-copy{padding:40px 22px 36px}
+ .up-sw i{width:34px;height:34px}.obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}
+ .steps-list{grid-template-columns:1fr}.steps.tl .steps-list::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--clay)}
+ .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}
 """,
 "studio": r"""
 :root{--paper:#f3ede3;--ink:#121212;--line:rgba(18,18,18,.14);--head:"Instrument Serif",serif;--body:"Inter Tight",sans-serif;--gold:#d8a24a;--r:0px;--r-btn:999px}
