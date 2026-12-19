@@ -395,7 +395,7 @@ def render_v2(shop, preview, H):
                 f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<div class="side"><div class="temp" aria-hidden="true"><b>18°</b><span>Cool again</span></div><div class="glass">{prices()}</div></div></div></section>'
                 + marquee([c["title"] for c in shop.get("service_cards", [])] + [p["name"] for p in shop.get("problems", [])[:4]], "❄"))
-        order = [picker("tiles"), services(), checklist(), steps(), reviews(), faq()]
+        order = [picker("tiles"), services(), checklist(), steps(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design == "hazard":
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">⚠ {kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
@@ -505,7 +505,7 @@ h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{fo
 .contact-sec .btn-1{color:#03142c}
 .chips{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}.chip{display:grid;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
 .chip b{font-size:18px}.chip i{font-style:normal;color:#ffd84d;letter-spacing:1px}.chip small{opacity:.8}
-.side{position:relative}.temp{position:absolute;top:-56px;right:-12px;width:150px;height:150px;border-radius:50%;background:#fff;color:var(--deep);
+.side{position:relative}.temp{position:absolute;top:-104px;right:-20px;width:136px;height:136px;border-radius:50%;background:#fff;color:var(--deep);
  display:grid;place-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 20px 40px #0006;z-index:2}
 .temp b{font-size:54px;line-height:1;font-weight:800;color:var(--a)}.temp span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
 .glass .price-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);border-radius:var(--r);padding:30px;color:#fff}
@@ -527,7 +527,7 @@ h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{fo
 .faq .narrow,.narrow{max-width:860px}
 .contact-sec{background:var(--deep);color:#fff}.contact-sec .lines li{border-color:#ffffff22}.card-place{background:#fff;color:var(--ink)}
 .foot{background:var(--deep);color:#fff}
-@media (max-width:900px){.hero-in{grid-template-columns:1fr}.temp{top:-40px;right:0;width:110px;height:110px}.temp b{font-size:38px}}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.temp{top:-70px;right:0;width:100px;height:100px}.temp b{font-size:38px}}
 """,
 # ---------------------------------------------------------------- pest: Hazard
 "hazard": r"""
