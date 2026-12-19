@@ -1,158 +1,194 @@
 {
-  "preview": true,
-  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
-  "phone": "+65 6000 0000",
-  "phone_display": "6000 0000",
-  "whatsapp": "+65 8000 0000",
-  "whatsapp_display": "8000 0000",
-  "email": "hello@example.com",
-  "rating": "4.9",
-  "review_count": "152",
-  "rating_source": "Google",
-  "address": "10 Sample Road, #01-01, Singapore 000000",
-  "map_query": "Singapore",
-  "hours": {
-    "mon": "9 AM–6 PM",
-    "tue": "9 AM–6 PM",
-    "wed": "9 AM–6 PM",
-    "thu": "9 AM–6 PM",
-    "fri": "9 AM–6 PM",
-    "sat": "9 AM–6 PM",
-    "sun": "Closed"
-  },
-  "slug": "sample-plumbing",
-  "trade": "plumbing",
-  "name": "Sample Plumbing Co",
-  "short_name": "Sample Plumbing",
-  "brand": "Sample Plumbing Co",
-  "brand_sub": "Plumber · Sample",
-  "category": "Plumbing",
-  "hero_kicker": "Plumber in Singapore",
-  "headline": "Leak? Choke? Call now.",
-  "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
-  "pay_box": {
-    "title": "What you pay for",
-    "intro": "No surprises. We tell you the price before we start.",
-    "included": [
-      "Checking the problem",
-      "Labour for the repair",
-      "Clean-up after"
-    ],
-    "extra": [
-      "Parts and materials",
-      "Work outside normal hours"
-    ],
-    "never": [
-      "Travel time",
-      "Parking"
-    ],
-    "note": "Sample text."
-  },
-  "checklist": {
-    "title": "Signs of a blocked drain",
-    "groups": [
-      {
-        "title": "Watch for",
-        "icon": "search",
-        "items": [
-          "Water draining slowly",
-          "Gurgling sounds",
-          "Bad smell from the drain",
-          "Water coming back up"
-        ]
-      }
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.9",
+ "review_count": "152",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-plumbing",
+ "trade": "plumbing",
+ "name": "Sample Plumbing Co",
+ "short_name": "Sample Plumbing",
+ "brand": "Sample Plumbing Co",
+ "brand_sub": "Plumber · Sample",
+ "category": "Plumbing",
+ "hero_kicker": "Plumber in Singapore",
+ "headline": "Leak? Choke? Call now.",
+ "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
+ "pay_box": {
+  "title": "What you pay for",
+  "intro": "No surprises. We tell you the price before we start.",
+  "included": [
+   "Checking the problem",
+   "Labour for the repair",
+   "Clean-up after"
+  ],
+  "extra": [
+   "Parts and materials",
+   "Work outside normal hours"
+  ],
+  "never": [
+   "Travel time",
+   "Parking"
+  ],
+  "note": "Sample text."
+ },
+ "checklist": {
+  "title": "Signs of a blocked drain",
+  "groups": [
+   {
+    "title": "Watch for",
+    "icon": "search",
+    "items": [
+     "Water draining slowly",
+     "Gurgling sounds",
+     "Bad smell from the drain",
+     "Water coming back up"
     ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "Do you charge to come and look?",
+   "a": "We tell you any call-out fee on the phone before we come."
   },
-  "faq": [
-    {
-      "q": "Do you charge to come and look?",
-      "a": "We tell you any call-out fee on the phone before we come."
-    },
-    {
-      "q": "Can you come today?",
-      "a": "Call us. Same-day visits depend on where you are and how busy we are."
-    },
-    {
-      "q": "Do you replace water heaters?",
-      "a": "Yes, storage and instant heaters, with the old one taken away."
-    }
-  ],
-  "reviews": [
-    {
-      "author": "Benjamin H.",
-      "stars": 5,
-      "text": "Toilet choked at 9pm. They picked up, came within the hour and cleared it."
-    },
-    {
-      "author": "Siti N.",
-      "stars": 5,
-      "text": "Told me the price before touching anything. Water heater swapped the same day."
-    },
-    {
-      "author": "Marcus Y.",
-      "stars": 5,
-      "text": "Found the hidden leak behind the kitchen cabinet that two others missed."
-    }
-  ],
-  "design": "v2",
-  "headline_mark": "Call now.",
-  "photos": [
-    {
-      "url": "https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?auto=compress&cs=tinysrgb&w=1400",
-      "alt": "Plumber cutting a copper pipe",
-      "position": "62% 45%"
-    },
-    {
-      "url": "https://images.pexels.com/photos/35290675/pexels-photo-35290675.jpeg?auto=compress&cs=tinysrgb&w=1400",
-      "alt": "Technician checking a water pump"
-    },
-    {
-      "url": "https://images.pexels.com/photos/34295402/pexels-photo-34295402.jpeg?auto=compress&cs=tinysrgb&w=1400",
-      "alt": "Kitchen tap dripping"
-    }
-  ],
-  "problems": [
-    {
-      "name": "Choked toilet",
-      "icon": "toilet",
-      "message": "my toilet is choked.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/9562388/pexels-photo-9562388.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Toilet cistern and flush button"
-      }
-    },
-    {
-      "name": "Leaking pipe",
-      "icon": "pipe",
-      "message": "I have a leaking pipe.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Plumber fitting a pipe joint",
-        "position": "40% 60%"
-      }
-    },
-    {
-      "name": "Water heater",
-      "icon": "heater",
-      "message": "my water heater is not working.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/4194864/pexels-photo-4194864.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Shower running"
-      }
-    },
-    {
-      "name": "Dripping tap",
-      "icon": "tap",
-      "message": "my tap keeps dripping.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/4494662/pexels-photo-4494662.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Wall tap on a blue pipe"
-      }
-    }
-  ],
-  "pick_title": "What's wrong?",
-  "design_style": "copper",
-  "icon_style": "line",
-  "price_card_title": "Price first",
-  "price_card_text": "You hear the price before we start."
+  {
+   "q": "Can you come today?",
+   "a": "Call us. Same-day visits depend on where you are and how busy we are."
+  },
+  {
+   "q": "Do you replace water heaters?",
+   "a": "Yes, storage and instant heaters, with the old one taken away."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Benjamin H.",
+   "stars": 5,
+   "text": "Toilet choked at 9pm. They picked up, came within the hour and cleared it."
+  },
+  {
+   "author": "Siti N.",
+   "stars": 5,
+   "text": "Told me the price before touching anything. Water heater swapped the same day."
+  },
+  {
+   "author": "Marcus Y.",
+   "stars": 5,
+   "text": "Found the hidden leak behind the kitchen cabinet that two others missed."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "Call now.",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "alt": "Plumber cutting a copper pipe",
+   "position": "62% 45%"
+  },
+  {
+   "url": "https://images.pexels.com/photos/35290675/pexels-photo-35290675.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "alt": "Technician checking a water pump"
+  },
+  {
+   "url": "https://images.pexels.com/photos/34295402/pexels-photo-34295402.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "alt": "Kitchen tap dripping"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Choked toilet",
+   "icon": "toilet",
+   "message": "my toilet is choked.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/9562388/pexels-photo-9562388.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Toilet cistern and flush button"
+   }
+  },
+  {
+   "name": "Leaking pipe",
+   "icon": "pipe",
+   "message": "I have a leaking pipe.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Plumber fitting a pipe joint",
+    "position": "40% 60%"
+   }
+  },
+  {
+   "name": "Water heater",
+   "icon": "heater",
+   "message": "my water heater is not working.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/4194864/pexels-photo-4194864.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Shower running"
+   }
+  },
+  {
+   "name": "Dripping tap",
+   "icon": "tap",
+   "message": "my tap keeps dripping.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/4494662/pexels-photo-4494662.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Wall tap on a blue pipe"
+   }
+  }
+ ],
+ "pick_title": "What's wrong?",
+ "design_style": "copper",
+ "icon_style": "line",
+ "price_card_title": "Price first",
+ "price_card_text": "You hear the price before we start.",
+ "signs": {
+  "kicker": "Know the signs",
+  "title": "Signs of a blocked drain",
+  "intro": "Most blockages give a warning first. Catch them early and the fix is usually quicker.",
+  "photo": {
+   "url": "https://images.pexels.com/photos/31213992/pexels-photo-31213992.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Water draining slowly in a basin",
+   "position": "45% 75%"
+  },
+  "callout_title": "Seeing two or more?",
+  "callout_text": "Send us a photo of the drain and we will tell you what we think.",
+  "cta": "WhatsApp a photo",
+  "message": "I think my drain is blocked. Here is a photo.",
+  "items": [
+   {
+    "icon": "drain",
+    "title": "Slow to drain",
+    "text": "The sink or shower takes longer and longer to empty."
+   },
+   {
+    "icon": "noise",
+    "title": "Gurgling sounds",
+    "text": "Bubbling from the drain after you flush or empty the sink."
+   },
+   {
+    "icon": "smell",
+    "title": "Bad smell",
+    "text": "A sewer smell that comes back even after you clean."
+   },
+   {
+    "icon": "leak",
+    "title": "Water coming back up",
+    "text": "Water rises in the floor trap when you use another tap."
+   }
+  ]
+ }
 }

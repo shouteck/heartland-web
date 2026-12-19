@@ -282,6 +282,21 @@ def render_v2(shop, preview, H):
         return (f'<section class="sec included" id="included"><div class="wrap"><div class="head2"><h2>{esc(c.get("title", "What it includes"))}</h2>{intro}</div>'
                 f'<ul class="grid" style="--n:{min(len(c["groups"]), 4)}">{cards}</ul></div></section>')
 
+    def signs():
+        sg = shop.get("signs")
+        if not sg or not sg.get("items"):
+            return ""
+        cards = "".join(f'<li class="sign"><span class="sg-n">{i + 1:02d}</span>'
+                        + (f'<span class="sg-i"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">{PHOSPHOR[it["icon"]]}</svg></span>' if it.get("icon") in PHOSPHOR else "")
+                        + f'<h3>{esc(it["title"])}</h3>' + (f'<p>{esc(it["text"])}</p>' if it.get("text") else "") + "</li>"
+                        for i, it in enumerate(sg["items"][:4]))
+        cta = (f'<a class="btn btn-1" href="{esc(chat(sg.get("message", "")))}">{H.ICONS["wa"]}{esc(sg.get("cta", "WhatsApp us a photo"))}</a>')
+        photo = (f'<figure class="sg-ph">{img(sg["photo"])}<figcaption><b>{esc(sg.get("callout_title", "Seeing two or more?"))}</b>'
+                 f'<span>{esc(sg.get("callout_text", "Send us a photo and we will tell you what it looks like."))}</span>{cta}</figcaption></figure>') if sg.get("photo") else ""
+        intro = f'<p class="sg-intro">{esc(sg["intro"])}</p>' if sg.get("intro") else ""
+        return (f'<section class="sec signs" id="signs"><div class="wrap sg-in"><div class="sg-side"><span class="sg-k">{esc(sg.get("kicker", "Know the signs"))}</span>'
+                f'<h2>{esc(sg.get("title", "Signs to watch for"))}</h2>{intro}{photo}</div><ol class="sg-grid">{cards}</ol></div></section>')
+
     def paybox():
         pb = shop.get("pay_box")
         if not pb:
@@ -444,12 +459,12 @@ def render_v2(shop, preview, H):
                 f'<div class="pricecard">{prices()}</div></div></div></section>')
         order = [picker("ptiles"), services("numbered"), checklist(), steps(), reviews(), faq()]
     elif design == "copper":
-        callcard = (f'<a class="callcard" href="{esc(call_url)}">{H.ICONS["call"]}<span><small>Call us now</small><b>{esc(phone)}</b></span></a>' if call_url else "")
+        pricebadge = (f'<div class="callcard"><span class="cc-i"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">{PHOSPHOR["money"]}</svg></span>'
+                      f'<span><b>{esc(shop.get("price_card_title", "Price first"))}</b><small>{esc(shop.get("price_card_text", "You hear the price before we start."))}</small></span></div>')
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow"><i></i>{kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
-                f'<div class="pic"><span class="pipe" aria-hidden="true"></span><figure class="ph-main">{img(ph(0), "", True)}</figure>{callcard}'
-                f'<div class="pricecard"><b>{esc(shop.get("price_card_title", "Price first"))}</b><small>{esc(shop.get("price_card_text", "You hear the price before we start."))}</small></div></div></div></section>')
-        order = [picker("ptiles"), checklist(), paybox(), reviews(), faq()]
+                f'<div class="pic"><span class="pipe" aria-hidden="true"></span><figure class="ph-main">{img(ph(0), "", True)}</figure>{pricebadge}</div></div></section>')
+        order = [picker("ptiles"), signs() or checklist(), paybox(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -787,10 +802,25 @@ h1 mark{color:var(--cu);font-style:italic}
 .pipe::after{content:"";position:absolute;right:-24px;bottom:-22px;width:32px;height:26px;border-radius:6px;background:#9c4a22}
 .ph-main{position:absolute;inset:0;margin:0;border-radius:200px 200px 28px 28px;overflow:hidden;z-index:1;box-shadow:0 40px 80px rgba(16,48,47,.25)}
 .ph-main img{width:100%;height:100%;object-fit:cover}
-.callcard{position:absolute;left:-36px;bottom:42px;z-index:2;display:flex;align-items:center;gap:14px;padding:16px 22px 16px 16px;border-radius:20px;background:var(--teal);color:#fff;text-decoration:none;box-shadow:0 20px 40px rgba(16,48,47,.3)}
-.callcard svg{width:44px;height:44px;padding:11px;border-radius:50%;background:var(--cu);flex:none}.callcard span{display:grid}.callcard small{font-size:13px;opacity:.75}.callcard b{font-size:26px;letter-spacing:-.02em}
-.pricecard{position:absolute;right:-20px;top:46%;z-index:2;display:grid;gap:2px;max-width:200px;padding:14px 18px;border-radius:18px;background:#fff;box-shadow:0 18px 36px rgba(16,48,47,.16)}
-.pricecard b{font-size:17px;color:var(--cu)}.pricecard small{font-size:13px;line-height:1.35;opacity:.8}
+.callcard{position:absolute;left:-36px;bottom:42px;z-index:2;display:flex;align-items:center;gap:14px;max-width:300px;padding:14px 22px 14px 14px;border-radius:20px;background:var(--teal);color:#fff;box-shadow:0 20px 40px rgba(16,48,47,.3)}
+.callcard .cc-i{display:grid;place-items:center;width:48px;height:48px;border-radius:50%;background:var(--cu);flex:none}.callcard .cc-i svg{width:26px;height:26px}
+.callcard span{display:grid;gap:2px}.callcard b{font-size:20px;letter-spacing:-.01em}.callcard small{font-size:13.5px;line-height:1.35;opacity:.8}
+.signs{background:var(--teal);color:#fff;position:relative;overflow:hidden}
+.signs::before{content:"";position:absolute;left:-120px;bottom:-120px;width:420px;height:420px;border:22px solid #c4602f33;border-radius:50%}
+.sg-in{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,64px);align-items:start}
+.sg-k{display:inline-block;font-size:13px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--cu2);margin-bottom:12px}
+.signs h2{color:#fff;font-size:clamp(36px,4.4vw,58px);line-height:1;margin:0 0 14px}.sg-intro{font-size:18px;opacity:.8;max-width:440px;margin:0 0 26px}
+.sg-ph{position:relative;margin:0}
+.sg-ph img{display:block;width:100%;aspect-ratio:16/10;object-fit:cover;border-radius:28px;box-shadow:0 30px 60px rgba(0,0,0,.3)}
+.sg-ph figcaption{position:relative;margin:-56px 18px 0;box-shadow:0 18px 40px rgba(0,0,0,.25);display:grid;gap:4px;padding:18px 20px;border-radius:20px;background:rgba(246,242,235,.95);color:var(--ink)}
+.sg-ph figcaption b{font-size:20px}.sg-ph figcaption span{font-size:14.5px;opacity:.8;margin-bottom:10px}.sg-ph .btn{justify-self:start}
+.sg-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:1fr 1fr;gap:16px;counter-reset:none}
+.sign{position:relative;display:grid;align-content:start;gap:8px;min-height:230px;padding:26px;border-radius:24px;background:var(--teal2);border:1px solid #ffffff14;overflow:hidden;transition:transform .2s}
+.sign:hover{transform:translateY(-4px)}
+.sign:nth-child(2),.sign:nth-child(3){background:#1b5d59}
+.sg-n{position:absolute;right:18px;top:6px;font-size:84px;font-weight:850;letter-spacing:-.05em;line-height:1;color:transparent;-webkit-text-stroke:2px #e8946a66}
+.sg-i{display:grid;place-items:center;width:56px;height:56px;border-radius:18px;background:var(--cu);color:#fff;margin-bottom:auto}.sg-i svg{width:30px;height:30px}
+.sign h3{font-size:22px;margin:40px 0 0;color:#fff}.sign p{margin:0;font-size:15px;line-height:1.45;opacity:.78}
 .pick{background:#fff}.ptiles li a{box-shadow:none}.ptiles .t{font-size:clamp(20px,2vw,26px)}.ptiles .go{background:var(--cu);color:#fff}
 .included{background:var(--teal);color:#fff}.chk{background:var(--teal2);border-radius:var(--r);padding:34px}.chk h3{font-size:24px;margin-bottom:6px}
 .chk .ic{display:block;width:52px;height:52px;padding:13px;border-radius:16px;background:var(--cu);color:#fff;margin-bottom:16px}.checks svg{color:var(--cu2)}
@@ -803,7 +833,8 @@ h1 mark{color:var(--cu);font-style:italic}
 .contact-sec{background:var(--paper)}.card-place{background:var(--teal);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
 .foot{background:var(--teal);color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.pic{width:min(420px,88%);margin:10px auto 30px}.pipe{right:-14px;top:-14px;border-width:12px}
-.callcard{left:-14px;bottom:24px;padding:12px 16px 12px 12px}.callcard b{font-size:21px}.callcard svg{width:38px;height:38px;padding:9px}.pricecard{right:-12px;top:40%;max-width:160px}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
+.callcard{left:-14px;bottom:24px;max-width:250px;padding:12px 16px 12px 12px}.callcard b{font-size:18px}.callcard .cc-i{width:40px;height:40px}.sg-in{grid-template-columns:1fr}.sign{min-height:0}.sign h3{margin-top:18px}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
+@media (max-width:560px){.sg-grid{grid-template-columns:1fr}.sg-n{font-size:64px}}
 """,
 "studio": r"""
 :root{--paper:#f3ede3;--ink:#121212;--line:rgba(18,18,18,.14);--head:"Instrument Serif",serif;--body:"Inter Tight",sans-serif;--gold:#d8a24a;--r:0px;--r-btn:999px}
