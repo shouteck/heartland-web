@@ -886,8 +886,8 @@ h1 mark{color:var(--cu);font-style:italic}
 .hx .hx-bg img{transform:scaleX(-1);object-position:50% 42%}
 .hx .hx-shade{background:linear-gradient(90deg,rgba(8,34,33,.94) 0%,rgba(8,34,33,.82) 34%,rgba(8,34,33,.25) 66%,rgba(8,34,33,.1) 100%),linear-gradient(0deg,rgba(8,34,33,.92) 0%,rgba(8,34,33,0) 42%)}
 .hx-pipe{position:absolute;left:0;right:0;bottom:112px;height:0;border-top:3px solid var(--cu);opacity:.9;z-index:0}
-.hx-pipe::before{content:"";position:absolute;left:clamp(18px,4vw,40px);top:-9px;width:16px;height:16px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px #c4602f40}
-.hx-in{position:relative;padding:clamp(90px,12vh,150px) clamp(18px,4vw,40px) clamp(36px,4vw,56px)}
+.hx-pipe::before{content:"";position:absolute;left:max(clamp(18px,4vw,40px),calc((100vw - 1180px)/2 + clamp(18px,4vw,40px) - 8px));top:-9px;width:16px;height:16px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px #c4602f40}
+.hx-in{position:relative;padding:clamp(56px,8vh,110px) clamp(18px,4vw,40px) clamp(30px,3.5vw,48px)}.hx:not(.hx-split) h1{font-size:clamp(56px,7.4vw,112px)}
 .hx h1{color:#f6f2eb}.hx h1 mark{color:var(--cu2);font-style:italic;background:none}
 .hx .lede{color:#e7efed}.hx .eyebrow{color:var(--cu2)}.hx .eyebrow i{background:var(--cu);box-shadow:0 0 0 5px #c4602f40}
 .hx .btn-1{background:var(--cu);color:#fff;box-shadow:0 14px 30px rgba(196,96,47,.45)}.hx-link{color:#fff}
