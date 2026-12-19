@@ -500,11 +500,11 @@ def render_v2(shop, preview, H):
         card = ph(1)
         card_html = (f'<figure class="gr-card">{img(card, "", True)}<figcaption>{esc(shop.get("card_caption", ""))}</figcaption></figure>') if card and len(photos) > 1 else ""
         sticker = f'<span class="gr-sticker">{esc(shop["sticker"])}</span>' if shop.get("sticker") else ""
+        gr_rate = f'<p class="gr-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
         hero = (f'<section class="hero gr"><div class="wrap gr-in"><div class="gr-copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
-                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
-                f'<div class="gr-art"><svg class="gr-swirl" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="22" stroke-linecap="round">'
-                f'<path d="M200 40c90 0 160 68 160 156s-66 164-160 164S36 290 36 206 104 64 196 70"/><path d="M200 104c56 0 98 42 98 94s-42 100-98 100-96-44-96-98 38-86 92-88"/>'
-                f'<path d="M200 166c22 0 36 16 36 34s-16 36-36 36-34-16-34-34"/></g></svg>'
+                f'<p class="lede">{tagline}</p>{buttons}{gr_rate}</div>'
+                f'<div class="gr-art"><span class="gr-shape" aria-hidden="true"></span><svg class="gr-swirl" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round">'
+                f'<path d="M60 120c40-70 150-96 230-52s104 160 54 236-176 92-244 30"/><path d="M30 230c-6-90 64-176 164-190M350 150c34 80 10 176-64 220"/><path d="M110 370c50 24 120 22 170-6"/></g></svg>'
                 f'<figure class="gr-blob">{img(ph(0), "", True)}</figure>{card_html}{sticker}</div></div></section>')
         pr = prices()
         menu = (f'<section class="sec gr-menu" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "The grooming menu"))}</h2>'
@@ -1037,9 +1037,9 @@ h1,h2,h3{text-transform:uppercase;font-weight:800;letter-spacing:-.01em}h2{font-
 .gx-slab{position:absolute;top:0;bottom:0;right:0;width:34%;background:var(--sig);clip-path:polygon(42% 0,100% 0,100% 100%,0 100%);mix-blend-mode:multiply;opacity:.92;z-index:-1}
 .gx-rail{position:absolute;left:0;top:0;bottom:0;width:10px;background:var(--sig);z-index:0}
 .gx-cap{position:absolute;z-index:1;font-family:var(--mono);font-size:11.5px;font-weight:500;letter-spacing:.06em;text-transform:uppercase;color:#d9d5cc;opacity:.85}
-.gx-cap.c1{left:max(clamp(18px,4vw,40px),calc((100vw - 1180px)/2 + clamp(18px,4vw,40px)));top:26px}.gx-cap.c2{right:clamp(18px,3vw,36px);top:26px;text-align:right;color:#141518;font-weight:700}
-.hx.gx .hx-in{position:relative;padding:clamp(120px,14vh,170px) clamp(18px,4vw,40px) clamp(26px,3vw,40px)}
-.hx.gx h1{font-size:clamp(64px,9.4vw,148px);line-height:.84;letter-spacing:-.01em;margin:18px 0 22px;color:#f2efe9}
+.gx-cap.c1{left:max(clamp(18px,4vw,40px),calc((100vw - 1180px)/2 + clamp(18px,4vw,40px)));top:26px}.gx-cap.c2{right:clamp(18px,3vw,36px);top:26px;text-align:right;color:#141518;font-weight:700;opacity:1}
+.hx.gx>.wrap{width:100%;box-sizing:border-box}.hx.gx .hx-in{position:relative;padding:clamp(96px,11vh,130px) clamp(18px,4vw,40px) clamp(22px,2.6vw,34px)}
+.hx.gx h1{font-size:clamp(60px,7.6vw,122px);line-height:.86;letter-spacing:-.01em;margin:18px 0 22px;color:#f2efe9}
 .hx.gx h1 mark{color:var(--sig);background:none}
 .hx.gx .eyebrow{font-family:var(--mono);font-size:12.5px;letter-spacing:.14em;color:var(--sig);font-weight:700}
 .hx.gx .lede{color:#d9d5cc;font-size:clamp(17px,1.4vw,20px)}
@@ -1095,8 +1095,8 @@ h1 mark,h2 mark{color:var(--co);font-style:italic;background:none}
 .gr .lede{font-size:clamp(17px,1.5vw,20px);max-width:500px;margin:0 0 30px;opacity:.85}
 .gr .chips{display:flex;gap:10px;flex-wrap:wrap;margin-top:26px}
 .gr-art{position:relative;aspect-ratio:1/1;width:min(560px,100%);justify-self:center}
-.gr-swirl{position:absolute;inset:-6%;width:112%;height:112%;color:var(--co)}
-.gr-blob{position:absolute;inset:12%;margin:0;overflow:hidden;border-radius:58% 42% 46% 54% / 50% 56% 44% 50%;border:10px solid var(--paper);box-shadow:0 30px 60px rgba(29,27,51,.22)}
+.gr-shape{position:absolute;inset:2%;background:var(--co);border-radius:46% 54% 58% 42% / 52% 44% 56% 48%}.gr-swirl{position:absolute;inset:2%;width:96%;height:96%;color:var(--paper);opacity:.9}.gr-rate{display:flex;align-items:center;gap:10px;margin:26px 0 0;font-size:15px}.gr-rate b{font-family:var(--head);font-size:30px;line-height:1}.gr-rate i{font-style:normal;color:#f0a500;letter-spacing:2px}.gr-rate span{opacity:.75}
+.gr-blob{position:absolute;inset:17%;margin:0;overflow:hidden;border-radius:58% 42% 46% 54% / 50% 56% 44% 50%;border:10px solid var(--paper);box-shadow:0 30px 60px rgba(29,27,51,.22)}
 .gr-blob img{width:100%;height:100%;object-fit:cover}
 .gr-card{position:absolute;left:-4%;bottom:2%;width:40%;margin:0;padding:10px 10px 12px;background:#fff;border-radius:10px;transform:rotate(-7deg);box-shadow:0 20px 40px rgba(29,27,51,.22)}
 .gr-card img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:6px}.gr-card figcaption{font-family:var(--head);font-style:italic;font-size:17px;padding:8px 4px 0;text-align:center}
