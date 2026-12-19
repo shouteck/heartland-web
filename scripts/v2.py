@@ -766,7 +766,7 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .narrow{max-width:860px}.faq details{background:#fff;border-radius:18px;padding:18px 22px;margin-bottom:10px;border:0;box-shadow:0 6px 16px rgba(10,31,68,.05)}.faq summary::after{color:var(--blue)}
 .contact-sec{background:linear-gradient(180deg,var(--paper),#e6f2ff)}.card-place{background:var(--navy);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
 .foot{background:var(--navy);color:#fff}
-@media (max-width:900px){.hero-in{grid-template-columns:1fr;padding-bottom:110px}.pic{width:min(400px,84%);margin:30px auto 0}.dial{right:-22px;top:-30px;width:140px;height:140px}.dial b{font-size:38px}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr;padding-bottom:110px}.pic{width:min(400px,84%);margin:30px auto 0}.dial{right:-22px;top:-30px;width:140px;height:140px}.dial b{font-size:38px}.dial em{font-size:9px;letter-spacing:.08em}.dial small{font-size:11px}
 .pricecard{left:-18px;bottom:-60px;width:240px}.steps-list{grid-template-columns:1fr}}
 """,
 "copper": r"""
