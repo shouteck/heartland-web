@@ -449,7 +449,7 @@ def render_v2(shop, preview, H):
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<div class="pic"><span class="pipe" aria-hidden="true"></span><figure class="ph-main">{img(ph(0), "", True)}</figure>{callcard}'
                 f'<div class="pricecard"><b>{esc(shop.get("price_card_title", "Price first"))}</b><small>{esc(shop.get("price_card_text", "You hear the price before we start."))}</small></div></div></div></section>')
-        order = [picker("ptiles"), checklist(), paybox(), photostrip(photos[1:4], img), reviews(), faq()]
+        order = [picker("ptiles"), checklist(), paybox(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
