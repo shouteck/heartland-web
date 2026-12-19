@@ -65,7 +65,8 @@ section{position:relative}
 .head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
 .tiles a{text-decoration:none}
-.ic svg{width:100%;height:100%}
+.ic svg,.ic .i3{width:100%;height:100%;object-fit:contain}
+.ic:has(.i3){padding:6px!important;overflow:visible}.ic .i3{filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transform:scale(1.15)}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
 .status.open::before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
@@ -111,6 +112,17 @@ section{position:relative}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 """
 
+# Object-style 3D icons (Microsoft Fluent Emoji, MIT licence), copied to docs/assets/icons3d/.
+# Used where they suit the trade (home services); hair and food keep their own look.
+ICON3D = {"drain": "droplet", "drop": "droplet", "leak": "droplet", "heater": "fire", "tap": "potable_water", "toilet": "toilet",
+          "pipe": "wrench", "pump": "wrench", "bolt": "high_voltage", "chip": "electric_plug", "snow": "snowflake", "unit": "snowflake",
+          "smell": "wind_face", "noise": "hammer_and_wrench", "gauge": "thermometer", "calendar": "calendar", "plan": "calendar",
+          "sparkle": "sparkles", "window": "sparkles", "spray": "sparkles", "building": "house", "home": "house",
+          "termite": "ant", "ant": "ant", "roach": "cockroach", "rat": "rat", "mosquito": "mosquito", "bedbug": "bug", "bee": "bug",
+          "tick": "spider", "broom": "broom", "sofa": "couch_and_lamp", "bed": "bed", "box": "package", "piano": "package",
+          "truck": "delivery_truck", "trash": "wastebasket", "key": "key", "shield": "shield"}
+ICON3D_DESIGNS = {"frost", "hazard", "bubble", "route", "hotline"}
+
 TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
         'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
 DASH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="none" stroke="currentColor" '
@@ -118,9 +130,16 @@ DASH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="no
 
 
 def render_v2(shop, preview, H):
-    esc, line_icon = H.esc, H.line_icon
+    esc = H.esc
     design = shop.get("design_style") or DESIGN_BY_TRADE.get(shop.get("trade", ""), "studio" if shop.get("category", "").lower() in ("barber", "hair salon", "salon") else "poster")
     name = shop["name"]
+    use3d = shop.get("icon_style", "3d" if design in ICON3D_DESIGNS else "line") == "3d"
+    base = shop.get("asset_base", "../assets/")
+
+    def line_icon(key, width="1.6"):
+        if use3d and key in ICON3D:
+            return f'<img class="i3" src="{base}icons3d/{ICON3D[key]}.png" alt="" width="80" height="80" loading="lazy">'
+        return H.line_icon(key, width)
     short = shop.get("short_name") or name
     wa_url, call_url, mail_url = H.contact_links(shop, "Hi {name}, I saw your website.")
     phone = shop.get("phone_display") or shop.get("phone", "")
@@ -356,26 +375,26 @@ def render_v2(shop, preview, H):
     float_chips = "".join(c.replace('class="chip', f'class="chip f{i}', 1) for i, c in enumerate(chips()))
     if design == "frost":
         hero = (f'<section class="hero"><div class="bg">{img(ph(0), "bgimg", True)}</div><div class="wrap hero-in"><div class="copy">'
-                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<div class="side"><div class="temp" aria-hidden="true"><b>18°</b><span>Cool again</span></div><div class="glass">{prices()}</div></div></div></section>'
                 + marquee([c["title"] for c in shop.get("service_cards", [])] + [p["name"] for p in shop.get("problems", [])[:4]], "❄"))
         order = [picker("tiles"), services(), checklist(), steps(), reviews(), faq()]
     elif design == "hazard":
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">⚠ {kicker}</span><h1>{headline}</h1>'
-                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<figure class="frame">{img(ph(0), "", True)}<span class="stamp">Pest<br>free<br>home</span></figure></div></section>'
                 '<div class="tape" aria-hidden="true"></div>')
         order = [picker("stickers"), steps(), checklist(), services(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design == "bubble":
         hero = (f'<section class="hero"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>'
-                f'<div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="tag">{tagline}</p>{buttons}</div>'
+                f'<div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}</div>'
                 f'<div class="orb"><div class="circle">{img(ph(0), "", True)}</div>{float_chips}'
                 f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
         order = [picker("round"), services(), checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
     elif design == "route":
         polas = "".join(f'<figure class="pola p{i}">{img(p, "", i == 0)}</figure>' for i, p in enumerate(photos[:3]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
-                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div><div class="polas">{polas}</div></div></section>'
+                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div><div class="polas">{polas}</div></div></section>'
                 + marquee([p["name"] for p in shop.get("problems", [])], "▶"))
         order = [picker("tiles"), f'<section class="sec quote-sec"><div class="wrap">{prices()}</div></section>' if prices() else "",
                  steps("road"), checklist(), reviews(), faq()]
@@ -383,17 +402,17 @@ def render_v2(shop, preview, H):
         big = esc(phone or wa_show)
         hero = (f'<section class="hero"><div class="slash">{img(ph(0), "", True)}</div><div class="wrap hero-in"><div class="copy">'
                 f'<span class="eyebrow">● {kicker}</span><h1>{headline}</h1><a class="bignum" href="{esc(call_url or first)}">{big}</a>'
-                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
+                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
         order = [picker("chunky"), checklist(), paybox(), services(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", i < 2)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
-                f'<p class="tag">{tagline}</p>{buttons}<p id="status-top" class="status-hero">{chips_html}</p></div><div class="mosaic">{mosaic}<span class="sticker-r">{esc(shop.get("sticker", "Walk-ins welcome"))}</span></div></div></section>'
+                f'<p class="lede">{tagline}</p>{buttons}<p id="status-top" class="status-hero">{chips_html}</p></div><div class="mosaic">{mosaic}<span class="sticker-r">{esc(shop.get("sticker", "Walk-ins welcome"))}</span></div></div></section>'
                 + marquee([i["name"] for i in shop.get("items", [])], "✂"))
         order = [menu_board(), team(), photostrip(photos[4:7] or photos[1:4], img, "film"), reviews(), faq()]
     else:  # poster
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
-                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<div class="plate">{img(ph(0), "", True)}<span class="sticker st1">{esc(shop.get("sticker", "Signature"))}</span>'
                 f'<span class="scribble">{esc(shop.get("scribble", "slurp-worthy!"))}</span></div></div></section>'
                 + marquee([i["name"] for i in shop.get("items", [])], "★"))
@@ -449,7 +468,7 @@ h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{fo
 .hero .bg{position:absolute;inset:0}.hero .bgimg{width:100%;height:100%;object-fit:cover;opacity:.55}
 .hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#03142cf2 15%,#0059b3b3 55%,#00b4ff55 100%)}
 .hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:clamp(70px,10vw,130px) clamp(18px,4vw,40px)}
-.hero .eyebrow{color:var(--a2)}.hero .tag{font-size:20px;max-width:540px;opacity:.9;margin:22px 0 30px}
+.hero .eyebrow{color:var(--a2)}.hero .lede{font-size:20px;max-width:540px;opacity:.9;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:linear-gradient(135deg,var(--a2),var(--a));color:#03142c;box-shadow:0 12px 30px #00b4ff66}
 .btn-2,.btn-3{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
 .contact-sec .btn-1{color:#03142c}
@@ -488,7 +507,7 @@ h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;line-height:.95;lette
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,#2e6b44 0,transparent 45%)}
 .hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px)}
 .hero .eyebrow{color:var(--y)}.hero h1 mark{background:var(--y);color:var(--g);padding:0 .12em}
-.hero .tag{font-size:20px;opacity:.85;max-width:520px;margin:22px 0 30px}
+.hero .lede{font-size:20px;opacity:.85;max-width:520px;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--y);color:var(--g);box-shadow:6px 6px 0 #000}.btn-1:hover{box-shadow:3px 3px 0 #000;transform:translate(3px,3px)}
 .btn-2,.btn-3{background:transparent;color:#fff;border:2px solid #fff}
 .contact-sec .btn-2{color:var(--g);border-color:var(--g)}
@@ -523,7 +542,7 @@ h1 mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inheri
 .blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.7}.b1{width:260px;height:260px;background:var(--mint);top:-60px;left:-80px}
 .b2{width:180px;height:180px;background:var(--lav);bottom:40px;left:40%}.b3{width:120px;height:120px;background:var(--sun);top:80px;right:44%}
 .hero-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px)}
-.hero .eyebrow{color:#e0527f}.hero .tag{font-size:21px;max-width:500px;margin:22px 0 30px}
+.hero .eyebrow{color:#e0527f}.hero .lede{font-size:21px;max-width:500px;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}.btn-2,.btn-3{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--pink)}
 .orb{position:relative;justify-self:center;width:min(480px,90vw);aspect-ratio:1}
 .circle{position:absolute;inset:6%;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px #ff8fb155}
@@ -556,7 +575,7 @@ h1 mark{background:none;color:transparent;-webkit-text-stroke:2.5px var(--ink)}
 .hero{background:var(--o);color:var(--ink);overflow:hidden}
 .hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 70px)}
 .hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:clamp(60px,8vw,110px) clamp(18px,4vw,40px) clamp(80px,10vw,130px)}
-.hero .eyebrow{background:var(--ink);color:#fff;padding:6px 12px;border-radius:6px}.hero h1{margin-top:18px}.hero .tag{font-size:20px;font-weight:600;max-width:520px;margin:22px 0 30px}
+.hero .eyebrow{background:var(--ink);color:#fff;padding:6px 12px;border-radius:6px}.hero h1{margin-top:18px}.hero .lede{font-size:20px;font-weight:600;max-width:520px;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--ink);color:#fff;box-shadow:5px 5px 0 #fff}.btn-2{background:#fff;color:var(--ink)}.btn-3{background:var(--o2);color:var(--ink)}
 .chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;background:#ffffff33;border-radius:10px;border:2px solid var(--ink)}.chip i{font-style:normal}.chip small{font-weight:600}
 .polas{position:relative;height:clamp(380px,42vw,520px)}
@@ -593,7 +612,7 @@ h1{font-weight:800;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em}h2{fon
 .hero-in{position:relative;padding:clamp(70px,9vw,120px) clamp(18px,4vw,40px)}.copy{max-width:640px}
 .hero .eyebrow{color:var(--c)}.hero h1{margin-top:14px}
 .bignum{display:block;font-weight:800;font-size:clamp(64px,10vw,140px);letter-spacing:-.04em;line-height:.95;color:var(--c);text-decoration:none;margin:14px 0 6px;text-shadow:6px 6px 0 var(--hot)}
-.hero .tag{font-size:19px;opacity:.85;margin:16px 0 28px}
+.hero .lede{font-size:19px;opacity:.85;margin:16px 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--c);color:var(--n);border:3px solid #fff;box-shadow:6px 6px 0 var(--hot)}.btn-2,.btn-3{background:transparent;color:#fff;border:3px solid #fff}
 .contact-sec .btn-1{border-color:var(--n)}
 .chips{display:flex;gap:12px;margin-top:32px}.chip{display:grid;padding:10px 16px;border-left:4px solid var(--c);background:#ffffff10}.chip i{font-style:normal;color:#ffd84d}.chip small{opacity:.8}
@@ -619,7 +638,7 @@ h1,h2{font-weight:400;letter-spacing:-.02em}h1{font-size:clamp(72px,11vw,168px);
 h1 mark,h2 mark{background:none;color:var(--gold);font-style:italic}
 .hero{background:#121212;color:#f3ede3;overflow:hidden}
 .hero-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(50px,7vw,100px) clamp(18px,4vw,40px)}
-.hero .eyebrow{color:var(--gold)}.hero h1{margin:16px 0}.hero .tag{font-size:19px;opacity:.8;max-width:440px;margin:0 0 28px}
+.hero .eyebrow{color:var(--gold)}.hero h1{margin:16px 0}.hero .lede{font-size:19px;opacity:.8;max-width:440px;margin:0 0 28px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--gold);color:#121212}.btn-2,.btn-3{background:transparent;color:#f3ede3;border:1.5px solid #f3ede355}
 .contact-sec .btn-1{color:#121212}
 .status-hero{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.chip{display:grid;padding:10px 16px;border:1px solid #f3ede333;border-radius:999px;font-size:14px}.chip i{font-style:normal;color:var(--gold)}.chip small{opacity:.7}
@@ -633,6 +652,7 @@ h1 mark,h2 mark{background:none;color:var(--gold);font-style:italic}
 .menu li{break-inside:avoid;display:flex;align-items:baseline;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
 .menu .nm{display:grid}.menu .nm b{font-family:var(--head);font-weight:400;font-size:32px;line-height:1.05}.menu small{opacity:.65;font-size:14px}
 .menu .lead{flex:1;border-bottom:1px dotted #0005;transform:translateY(-6px)}.menu .pr{font-weight:700;font-size:20px}
+.menu .nm .tag{justify-self:start;margin:6px 0 2px}
 .tag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#121212;color:var(--gold);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:var(--body)}
 .book{padding:8px 16px;border-radius:999px;background:#121212;color:#f3ede3;text-decoration:none;font-weight:700;font-size:13px}
 .team{background:#121212;color:#f3ede3}.person{text-align:center}.av{display:grid;place-items:center;width:150px;height:190px;margin:0 auto 16px;border-radius:999px 999px 0 0;background:linear-gradient(160deg,#2a2a2a,#3d3324);font-family:var(--head);font-size:54px;color:var(--gold);object-fit:cover}
@@ -654,7 +674,7 @@ h1 mark{background:var(--egg);color:var(--ink);padding:0 .1em;border-radius:10px
 .hero{background:var(--red);color:#fff;overflow:hidden}
 .hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff1f 2px,transparent 2.5px) 0 0/26px 26px}
 .hero-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(60px,8vw,110px) clamp(18px,4vw,40px)}
-.hero .eyebrow{background:var(--egg);color:var(--ink);padding:6px 14px;border-radius:999px;letter-spacing:.06em}.hero h1{margin-top:20px}.hero .tag{font-size:21px;max-width:480px;margin:22px 0 30px}
+.hero .eyebrow{background:var(--egg);color:var(--ink);padding:6px 14px;border-radius:999px;letter-spacing:.06em}.hero h1{margin-top:20px}.hero .lede{font-size:21px;max-width:480px;margin:22px 0 30px}
 .btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--egg);color:var(--ink);box-shadow:0 6px 0 var(--ink)}.btn-2,.btn-3{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink)}
 .chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;border-radius:16px;background:#00000026}.chip i{font-style:normal;color:var(--egg)}.chip small{opacity:.85}
 .plate{position:relative;justify-self:center;width:min(500px,88vw);aspect-ratio:1;border-radius:50%;background:#fff;padding:22px;box-shadow:0 30px 0 #0003,inset 0 0 0 12px #f4e4c6}
@@ -676,6 +696,7 @@ h1 mark{background:var(--egg);color:var(--ink);padding:0 .1em;border-radius:10px
 .menu::before{content:"MENU";position:absolute;top:-18px;left:30px;background:var(--red);color:#fff;font-weight:800;padding:4px 14px;border-radius:6px;letter-spacing:.1em}
 .menu li{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:2px dashed var(--line)}.menu li:last-child{border:0}
 .menu .nm{display:grid}.menu .nm b{font-size:24px}.menu small{opacity:.7}.menu .lead{flex:1}.menu .pr{font-weight:800;font-size:24px;color:var(--red)}
+.menu .nm .tag{justify-self:start;margin:6px 0 2px}
 .tag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;font-style:normal;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--egg);color:var(--ink);transform:rotate(-3deg);vertical-align:middle}
 .strip.tilt{padding:0 0 clamp(40px,6vw,80px)}.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px}
 .strip figure{margin:0;background:#fff;padding:10px;box-shadow:0 14px 30px #0002}.strip figure:nth-child(odd){transform:rotate(-3deg)}.strip figure:nth-child(even){transform:rotate(3deg)}
