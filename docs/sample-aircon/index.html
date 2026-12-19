@@ -157,7 +157,7 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .hx-cap{position:absolute;left:32px;right:32px;bottom:30px;z-index:2;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
 .hx-cap li{color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
 .hx-cap li::before{content:"";width:6px;height:6px;background:#4d8dff}
-@media (max-width:900px){.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 45%)}.hx-cap{left:18px;right:18px;bottom:18px}}
+@media (max-width:900px){.hero.hx-split{grid-template-columns:1fr}.hero.hx-split .hx-photo{height:440px}.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 45%)}.hx-cap{left:18px;right:18px;bottom:18px}}
 
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
 .hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}

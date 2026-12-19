@@ -843,7 +843,7 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .hx-cap{position:absolute;left:32px;right:32px;bottom:30px;z-index:2;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
 .hx-cap li{color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
 .hx-cap li::before{content:"";width:6px;height:6px;background:#4d8dff}
-@media (max-width:900px){.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 45%)}.hx-cap{left:18px;right:18px;bottom:18px}}
+@media (max-width:900px){.hero.hx-split{grid-template-columns:1fr}.hero.hx-split .hx-photo{height:440px}.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 45%)}.hx-cap{left:18px;right:18px;bottom:18px}}
 """,
 "copper": r"""
 :root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
