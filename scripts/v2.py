@@ -45,6 +45,11 @@ FONTS = {
     "upholster": "family=Young+Serif&family=Outfit:wght@400..700",
     "tuner": "family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,400..700",
 }
+HZ_SIGN = ('<svg class="pb-sign" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><ellipse cx="60" cy="66" rx="14" ry="20"/>'
+           '<circle cx="60" cy="40" r="8"/><path d="M46 56l-14-8M46 68h-16M46 80l-14 8M74 56l14-8M74 68h16M74 80l14 8M54 34l-6-10M66 34l6-10"/><path class="x" d="M23 23l74 74"/></svg>')
+CU_PIPE = ('<svg class="pb-pipe" viewBox="0 0 260 120" aria-hidden="true"><path class="pp" d="M-10 30H150Q200 30 200 80V140"/><path class="ph" d="M-10 24H150Q206 24 206 80V140"/>'
+           '<rect class="pj" x="40" y="16" width="20" height="28" rx="3"/><rect class="pj" x="186" y="96" width="28" height="20" rx="3"/></svg>')
+
 DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "movers": "route",
                    "moving": "route", "plumbing": "hotline", "electrical": "hotline", "repair": "hotline",
                    "car": "garage", "auto": "garage", "workshop": "garage", "grooming": "groom", "pet": "groom",
@@ -360,6 +365,12 @@ def render_v2(shop, preview, H):
                    + (f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc(qc.get("button", main_label))}</a>' if first else "") + "</div>")
         return out
 
+    def glass_list():
+        svc = [c.get("title") for c in shop.get("service_cards", []) if c.get("title")][:4]
+        if not svc:
+            return prices()
+        return '<div class="price-card"><h3>What we do</h3><ul class="checks">' + "".join(f"<li>{TICK}<span>{esc(t)}</span></li>" for t in svc) + "</ul></div>"
+
     def price_band(kind, deco_copy="", deco_card="", photo_i=1, title_default="Prices"):
         """Prices over a dimmed photo of the trade, in a card dressed for the trade (Dec 2026, after the piano round)."""
         qc = shop.get("quote_card")
@@ -505,6 +516,13 @@ def render_v2(shop, preview, H):
                 book = f'<a class="book" href="{esc(chat(f"I would like to book a {i["name"].lower()}."))}">Book</a>'
             rows.append(f'<li><div class="nm"><b>{esc(i["name"])}</b>{tags}' + (f'<small>{esc(note)}</small>' if note else "")
                         + f'</div><span class="lead"></span><span class="pr">{esc(i.get("price", ""))}</span>{book}</li>')
+        note = f'<p class="pb-i">{esc(shop["items_note"])}</p>' if shop.get("items_note") else ""
+        if design in ("studio", "poster") and photos:
+            bg = photos[shop.get("prices_photo", min(1, len(photos) - 1))]
+            deco = ('<span class="mb-sc" aria-hidden="true">✂</span>' if design == "studio" else '<span class="mb-steam" aria-hidden="true"><i></i><i></i><i></i></span>')
+            return (f'<section class="sec board pb mbb mbb-{design}" id="menu"><figure class="pb-bg">{img(bg)}</figure><div class="wrap pb-in">'
+                    f'<div class="pb-copy"><h2>{esc(shop.get("items_title", "Menu"))}</h2>{note}</div>'
+                    f'<div class="pb-card mb-card">{deco}<ul class="menu">{"".join(rows)}</ul></div></div></section>')
         return (f'<section class="sec board" id="menu"><div class="wrap"><div class="head2"><h2>{esc(shop.get("items_title", "Menu"))}</h2>'
                 + (f'<p>{esc(shop["items_note"])}</p>' if shop.get("items_note") else "") + f'</div><ul class="menu">{"".join(rows)}</ul></div></section>')
 
@@ -560,21 +578,25 @@ def render_v2(shop, preview, H):
     if design == "frost":
         hero = (f'<section class="hero"><div class="bg">{img(ph(0), "bgimg", True)}</div><div class="wrap hero-in"><div class="copy">'
                 f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
-                f'<div class="side"><div class="temp" aria-hidden="true"><b>18°</b><span>Cool again</span></div><div class="glass">{prices()}</div></div></div></section>'
+                f'<div class="side"><div class="temp" aria-hidden="true"><b>18°</b><span>Cool again</span></div><div class="glass">{glass_list()}</div></div></div></section>'
                 + marquee([c["title"] for c in shop.get("service_cards", [])] + [p["name"] for p in shop.get("problems", [])[:4]], "❄"))
-        order = [picker("tiles"), services(), checklist(), steps(), photostrip(photos[1:4], img), reviews(), faq()]
+        order = [picker("tiles"), services(), price_band("frost", '<div class="pb-flakes" aria-hidden="true"><span>❄</span><span>❄</span><span>❄</span></div>',
+                 '<span class="pb-temp" aria-hidden="true"><b>18°</b>cool</span>', 1), checklist(), steps(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design == "hazard":
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">⚠ {kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
                 f'<figure class="frame">{img(ph(0), "", True)}<span class="stamp">Pest<br>free<br>home</span></figure></div></section>'
                 '<div class="tape" aria-hidden="true"></div>')
-        order = [picker("stickers"), steps(), checklist(), services(), photostrip(photos[1:4], img), reviews(), faq()]
+        order = [picker("stickers"), steps(), checklist(), price_band("hazard", HZ_SIGN, '<span class="pb-tape" aria-hidden="true"><b>Caution · treatment area · caution · treatment area · caution</b></span><span class="pb-stamp" aria-hidden="true">Pest<br>free</span>', 1),
+                 services(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design == "bubble":
         hero = (f'<section class="hero"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>'
                 f'<div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}</div>'
                 f'<div class="orb"><div class="circle">{img(ph(0), "", True)}</div>{float_chips}'
                 f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
-        order = [picker("round"), services(), checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
+        order = [picker("round"), services(), price_band("bubble", '<div class="pb-spark" aria-hidden="true"><span>✦</span><span>✿</span><span>✦</span></div>',
+                 '<span class="pb-bub b1" aria-hidden="true"></span><span class="pb-bub b2" aria-hidden="true"></span><span class="pb-bub b3" aria-hidden="true"></span><span class="pb-bub b4" aria-hidden="true"></span>', 1),
+                 checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
     elif design == "route":
         polas = "".join(f'<figure class="pola p{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:3]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -589,7 +611,8 @@ def render_v2(shop, preview, H):
         hero = (f'<section class="hero"><div class="slash">{img(ph(0), "", True)}</div><div class="wrap hero-in"><div class="copy">'
                 f'<span class="eyebrow">● {kicker}</span><h1>{headline}</h1><a class="bignum" href="{esc(call_url or first)}">{big}</a>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
-        order = [picker("chunky"), checklist(), paybox(), services(), photostrip(photos[1:4], img), reviews(), faq()]
+        order = [picker("chunky"), checklist(), price_band("hotline", '<div class="pb-ring" aria-hidden="true"><span></span><span></span><i>☎</i></div>',
+                 '<span class="pb-247" aria-hidden="true">24/7</span>', 1), paybox(), services(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design in ("chill", "copper"):
         bar_items = list(shop.get("hero_bar", []))
         ralt = f'<li><span>{len(bar_items) + 1:02d}</span><b>{esc(rating)} <i>{stars}</i></b><small>{esc(rline)}</small></li>' if rating else ""
@@ -604,14 +627,16 @@ def render_v2(shop, preview, H):
             hero = (f'<section class="hero hx"><figure class="hx-bg">{img(ph(0), "", True)}</figure><span class="hx-shade" aria-hidden="true"></span>'
                     f'<span class="hx-pipe" aria-hidden="true"></span><div class="wrap hx-in">{copy}</div>'
                     f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
-            order = [picker("ptiles"), signs() or checklist(), paybox(), reviews(), faq()]
+            order = [picker("ptiles"), signs() or checklist(), price_band("copper", '<div class="pb-dial" aria-hidden="true"><span></span></div>',
+                     CU_PIPE + '<span class="pb-tag">Work order</span>', 1), paybox(), reviews(), faq()]
         else:
             svc = [c.get("title") for c in shop.get("service_cards", [])][:3]
             cap = ("<ul class=\"hx-cap\">" + "".join(f"<li>{esc(t)}</li>" for t in svc if t) + "</ul>") if svc else ""
             hero = (f'<section class="hero hx hx-split"><div class="hx-field"><div class="hx-in">{copy}</div>'
                     f'<div class="hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></div>'
                     f'<div class="hx-photo"><figure class="hx-bg">{img(ph(0), "", True)}</figure>{cap}</div></section>')
-            order = [picker("ptiles"), services("numbered"), checklist(), steps(), reviews(), faq()]
+            order = [picker("ptiles"), services("numbered"), price_band("chill", '<svg class="pb-air" viewBox="0 0 220 90" aria-hidden="true"><path d="M6 20q26-16 52 0t52 0 52 0 52 0"/><path d="M6 46q26-16 52 0t52 0 52 0 52 0"/><path d="M6 72q26-16 52 0t52 0 52 0 52 0"/></svg>',
+                     '<span class="pb-vent" aria-hidden="true"></span><span class="pb-lcd" aria-hidden="true">18°</span>', 1), checklist(), steps(), reviews(), faq()]
     elif design == "garage":
         # Refs: Monument (diagonal colour slab over a photo, huge condensed type), Lusion ([01] numbering),
         # Igloo (tiny monospace corner captions).
@@ -950,6 +975,11 @@ h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{fo
 .contact-sec{background:var(--deep);color:#fff}.contact-sec .lines li{border-color:#ffffff22}.card-place{background:#fff;color:var(--ink)}
 .foot{background:var(--deep);color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.temp{top:-70px;right:0;width:100px;height:100px}.temp b{font-size:38px}}
+.pb-frost .pb-bg::after{background:linear-gradient(90deg,#03142cf2,#03142cc4 45%,#03142c40)}.pb-frost .eyebrow{color:var(--a2)}
+.pb-flakes{margin-top:28px;display:flex;gap:18px;font-size:34px;color:var(--a2)}.pb-flakes span:nth-child(2){font-size:22px;opacity:.7;transform:translateY(12px)}.pb-flakes span:nth-child(3){opacity:.45}
+.pb-frost .pb-card{background:rgba(255,255,255,.16);backdrop-filter:blur(16px);-webkit-backdrop-filter:blur(16px);border:1px solid rgba(255,255,255,.4);color:#fff;padding:clamp(28px,3.6vw,46px);border-radius:var(--r)}
+.pb-frost .pb-t li b,.pb-frost .pb-h{color:#fff}.pb-temp{position:absolute;right:-14px;top:-24px;width:86px;height:86px;border-radius:50%;background:var(--a);color:#03142c;display:grid;place-content:center;text-align:center;font-size:12px;font-weight:700;text-transform:uppercase;box-shadow:0 12px 26px rgba(0,180,255,.45)}
+.pb-temp b{font-size:28px;line-height:1}
 """,
 # ---------------------------------------------------------------- pest: Hazard
 "hazard": r"""
@@ -984,6 +1014,12 @@ h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;line-height:.95;lette
 .contact-sec{background:var(--paper)}.card-place{background:var(--g);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
 .foot{background:#111;color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.stamp{left:8px}}
+.pb-hazard .pb-bg img{filter:grayscale(.3) contrast(1.05)}.pb-hazard .pb-bg::after{background:linear-gradient(90deg,#0f2418f5,#0f2418d0 48%,#0f241840)}.pb-hazard .eyebrow{color:var(--y)}
+.pb-sign{margin-top:30px;width:120px;height:120px;fill:none;stroke:var(--y);stroke-width:5;stroke-linecap:round}.pb-sign .x{stroke:#ff5a3c;stroke-width:9}
+.pb-hazard .pb-card{background:#fffdf2;padding:72px clamp(24px,3.4vw,44px) clamp(24px,3vw,40px);border-radius:var(--r);box-shadow:12px 12px 0 var(--y),0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.pb-tape{position:absolute;left:-30px;right:-30px;top:18px;height:34px;background:repeating-linear-gradient(135deg,var(--y) 0 22px,#111 22px 44px);transform:rotate(-2.5deg);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pb-tape b{background:var(--y);color:#111;font-family:var(--head);font-size:12px;letter-spacing:.14em;text-transform:uppercase;padding:3px 12px;white-space:nowrap}
+.pb-stamp{position:absolute;right:22px;bottom:26px;border:3px solid #2f8f4e;color:#2f8f4e;border-radius:50%;width:92px;height:92px;display:grid;place-content:center;text-align:center;font-family:var(--head);font-size:14px;text-transform:uppercase;transform:rotate(-14deg);opacity:.55}
 """,
 # ---------------------------------------------------------------- cleaning: Bubble
 "bubble": r"""
@@ -1018,6 +1054,11 @@ h1 mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inheri
 .contact-sec{background:linear-gradient(160deg,#e3fff5,#ffe3ec)}.card-place{background:#fff;box-shadow:0 20px 40px rgba(43,33,64,.1)}
 .foot{background:#2b2140;color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.f0{left:0}.f1{right:0}}
+.pb-bubble .pb-bg::after{background:linear-gradient(90deg,#2b2140f0,#2b2140c8 45%,#b9a7ff40)}.pb-bubble .eyebrow{color:var(--mint)}
+.pb-spark{margin-top:26px;display:flex;gap:16px;font-size:30px;color:var(--sun)}.pb-spark span:nth-child(2){color:var(--pink);transform:translateY(10px)}.pb-spark span:nth-child(3){color:var(--mint);font-size:20px}
+.pb-bubble .pb-card{background:#fff;padding:clamp(30px,3.8vw,50px);border-radius:var(--r);box-shadow:0 26px 50px rgba(0,0,0,.3)}
+.pb-bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 12%,rgba(255,255,255,.35) 13% 40%,rgba(185,167,255,.35) 70%,rgba(123,224,195,.5));border:1.5px solid rgba(255,255,255,.8);box-shadow:inset -4px -6px 12px rgba(185,167,255,.35)}
+.pb-bub.b1{width:74px;height:74px;right:-26px;top:-30px}.pb-bub.b2{width:40px;height:40px;right:46px;top:-44px}.pb-bub.b3{width:54px;height:54px;left:-24px;bottom:-22px}.pb-bub.b4{width:26px;height:26px;left:40px;bottom:-34px}
 """,
 # ---------------------------------------------------------------- movers: Route
 "route": r"""
@@ -1090,6 +1131,11 @@ h1{font-weight:800;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em}h2{fon
 .contact-sec{background:var(--paper)}.card-place{background:var(--n);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
 .foot{background:var(--n);color:#fff}
 @media (max-width:900px){.slash{position:relative;width:100%;height:280px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%)}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
+.pb-hotline .pb-bg::after{background:linear-gradient(90deg,#0b0b12f5,#0b0b12cc 45%,#0b0b1240)}.pb-hotline .eyebrow{color:var(--hot,#ff3d8b)}
+.pb-ring{position:relative;margin-top:30px;width:110px;height:110px;display:grid;place-content:center}.pb-ring i{font-style:normal;font-size:40px;color:#fff;position:relative}
+.pb-ring span{position:absolute;inset:0;border-radius:50%;border:3px solid var(--hot,#ff3d8b);opacity:.7}.pb-ring span+span{inset:-18px;opacity:.35}
+.pb-hotline .pb-card{background:#fff;padding:clamp(30px,3.8vw,50px);border-radius:var(--r,18px);box-shadow:0 0 0 6px var(--hot,#ff3d8b),0 30px 60px rgba(0,0,0,.5)}
+.pb-247{position:absolute;right:20px;top:-22px;background:var(--hot,#ff3d8b);color:#fff;font-family:var(--head);font-weight:800;font-size:20px;padding:8px 16px;border-radius:999px;transform:rotate(4deg)}
 """,
 # ---------------------------------------------------------------- hair: Studio
 "chill": r"""
@@ -1245,6 +1291,12 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .d-chill .reviews-grid::-webkit-scrollbar{display:none}
 .d-chill .reviews-grid .rev{flex:0 0 84%;margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line)}
 }
+.pb-chill .pb-bg::after{background:linear-gradient(90deg,#071a3df5,#071a3dcc 45%,#2563ff33)}.pb-chill .eyebrow{color:var(--sky)}
+.pb-air{margin-top:30px;width:220px;height:90px;fill:none;stroke:var(--sky);stroke-width:4;stroke-linecap:round;opacity:.85}.pb-air path:nth-child(2){opacity:.6}.pb-air path:nth-child(3){opacity:.35}
+.pb-chill .pb-card{background:#fff;padding:78px clamp(26px,3.6vw,46px) clamp(26px,3vw,40px);border-radius:var(--r) var(--r) 18px 18px;box-shadow:0 30px 60px rgba(0,0,0,.45)}
+.pb-vent{position:absolute;left:0;right:0;top:0;height:46px;border-radius:var(--r) var(--r) 0 0;background:linear-gradient(#eef4fb,#dfe8f3);border-bottom:2px solid #c9d6e6}
+.pb-vent::after{content:"";position:absolute;left:28px;right:120px;top:18px;height:12px;background:repeating-linear-gradient(90deg,#9fb3cc 0 6px,transparent 6px 12px);border-radius:3px;opacity:.7}
+.pb-lcd{position:absolute;right:26px;top:9px;background:#0a1f44;color:var(--sky);font-family:var(--head);font-weight:700;font-size:17px;padding:4px 10px;border-radius:6px;letter-spacing:.04em}
 """,
 "copper": r"""
 :root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
@@ -1310,6 +1362,13 @@ h1 mark{color:var(--cu);font-style:italic}
 .hx .btn-1{background:var(--cu);color:#fff;box-shadow:0 14px 30px rgba(196,96,47,.45)}.hx-link{color:#fff}
 .hx-bar{position:relative;padding:0 clamp(18px,4vw,40px) 34px}.hx-bar li>span{color:var(--cu2);opacity:1}.hx-bar b{color:#fff}.hx-bar small{color:#d8e4e1}
 @media (max-width:900px){.hx{min-height:0}.hx .hx-bg img{object-position:40% 40%}.hx .hx-shade{background:linear-gradient(0deg,rgba(8,34,33,.96) 0%,rgba(8,34,33,.86) 55%,rgba(8,34,33,.45) 100%)}.hx-pipe{display:none}.hx-in{padding-top:180px}.hx-bar ol{border-top:2px solid var(--cu)}}
+.pb-copper .pb-bg::after{background:linear-gradient(90deg,#0f3d3cf5,#0f3d3cd0 45%,#0f3d3c40)}.pb-copper .eyebrow{color:var(--cu2)}
+.pb-dial{margin-top:32px;width:110px;height:110px;border-radius:50%;border:8px solid var(--cu);background:#f6f2eb;position:relative;box-shadow:0 10px 24px rgba(0,0,0,.4)}
+.pb-dial::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed #10302f55}
+.pb-dial span{position:absolute;left:50%;top:50%;width:4px;height:40px;margin:-38px 0 0 -2px;background:var(--cu);border-radius:2px;transform-origin:50% 38px;transform:rotate(48deg)}
+.pb-copper .pb-card{background:#fbf8f2;padding:70px clamp(26px,3.6vw,46px) clamp(26px,3vw,40px);border-radius:var(--r);box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
+.pb-pipe{position:absolute;left:0;top:0;width:260px;height:120px;fill:none;stroke-linecap:butt}.pb-pipe .pp{stroke:var(--cu);stroke-width:16}.pb-pipe .ph{stroke:var(--cu2);stroke-width:3;opacity:.8}.pb-pipe .pj{fill:#9a4a22}
+.pb-copper .pb-tag{position:absolute;right:22px;top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;padding:4px 8px;opacity:.6}
 """,
 "garage": r"""
 :root{--paper:#f2efe9;--ink:#141518;--line:rgba(20,21,24,.14);--head:"Barlow Condensed",sans-serif;--body:"Barlow",sans-serif;--mono:"JetBrains Mono",monospace;
@@ -1849,6 +1908,11 @@ h1 mark,h2 mark{background:none;color:var(--gold);font-style:italic}
 .contact-sec{background:#121212;color:#f3ede3}.contact-sec .lines li{border-color:#ffffff22}.card-place{background:var(--paper);color:#121212}
 .foot{background:#0a0a0a;color:#f3ede3}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.mosaic{grid-template-rows:180px 180px}.menu{columns:1}}
+.mbb{background:#121212}.mbb .pb-copy h2{color:#fff}
+.mbb-studio .pb-bg img{filter:grayscale(.6)}.mbb-studio .pb-bg::after{background:linear-gradient(90deg,#121212f5,#121212d0 45%,#12121240)}
+.mbb-studio .mb-card{background:#121212;color:#f3ede3;border:1px solid var(--gold);outline:1px solid var(--gold);outline-offset:8px;padding:clamp(34px,4vw,54px) clamp(26px,3.6vw,46px)}
+.mbb-studio .menu{columns:1}.mbb-studio .menu li{border-color:#d8a24a44}.mbb-studio .menu .lead{border-color:#d8a24a88}.mbb-studio .menu .pr{color:var(--gold)}
+.mb-sc{position:absolute;left:50%;top:-24px;margin-left:-24px;width:48px;height:48px;border-radius:50%;background:var(--gold);color:#121212;display:grid;place-content:center;font-size:24px}
 """,
 # ---------------------------------------------------------------- food: Poster
 "poster": r"""
@@ -1891,5 +1955,9 @@ h1 mark{background:var(--egg);color:var(--ink);padding:0 .1em;border-radius:10px
 .contact-sec{background:var(--egg)}.card-place{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}.lines li{border-color:#0002}
 .foot{background:var(--ink);color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.scribble{left:0}.dish-grid{grid-template-columns:1fr}.dish:nth-child(3n+2){transform:none}}
+.mbb-poster .pb-bg::after{background:linear-gradient(90deg,#2a0d00f2,#2a0d00c8 45%,#e2321b40)}.mbb-poster .pb-copy h2{color:var(--egg)}
+.mbb-poster .menu{max-width:none}
+.mb-steam{position:absolute;right:40px;top:-58px;display:flex;gap:10px}.mb-steam i{width:10px;height:46px;border-radius:10px;border:3px solid #fff;border-left-color:transparent;border-bottom-color:transparent;opacity:.7;transform:rotate(-8deg)}
+.mb-steam i:nth-child(2){height:58px;transform:translateY(-10px) rotate(6deg)}
 """,
 }

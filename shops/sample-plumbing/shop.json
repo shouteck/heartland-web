@@ -200,5 +200,14 @@
    "title": "Toilets to heaters",
    "text": "Chokes, leaks, heaters and taps"
   }
- ]
+ ],
+ "quote_card": {
+  "title": "Ask for a price",
+  "items": [
+   "What the problem is",
+   "Where it is in your home",
+   "A photo, if you can"
+  ]
+ },
+ "prices_intro": "Tell us the problem and we will give you a price."
 }

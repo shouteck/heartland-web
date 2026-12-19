@@ -1,231 +1,240 @@
 {
-  "preview": true,
-  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
-  "phone": "+65 6000 0000",
-  "phone_display": "6000 0000",
-  "whatsapp": "+65 8000 0000",
-  "whatsapp_display": "8000 0000",
-  "email": "hello@example.com",
-  "rating": "4.9",
-  "review_count": "231",
-  "rating_source": "Google",
-  "address": "10 Sample Road, #01-01, Singapore 000000",
-  "map_query": "Singapore",
-  "hours": {
-    "mon": "9 AM–6 PM",
-    "tue": "9 AM–6 PM",
-    "wed": "9 AM–6 PM",
-    "thu": "9 AM–6 PM",
-    "fri": "9 AM–6 PM",
-    "sat": "9 AM–6 PM",
-    "sun": "Closed"
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.9",
+ "review_count": "231",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-cleaning",
+ "trade": "cleaning",
+ "name": "Sample Cleaning Co",
+ "short_name": "Sample Cleaning",
+ "brand": "Sample Cleaning Co",
+ "brand_sub": "Home cleaning · Sample",
+ "category": "Home cleaning",
+ "hero_kicker": "Home cleaning in Singapore",
+ "headline": "A sparkling home, minus the scrubbing.",
+ "tagline": "Regular, deep and move-in cleaning by the same friendly team each time. We bring every supply, you put your feet up.",
+ "trust": [
+  {
+   "title": "We bring supplies",
+   "text": "Tools and products",
+   "icon": "bucket"
   },
-  "slug": "sample-cleaning",
-  "trade": "cleaning",
-  "name": "Sample Cleaning Co",
-  "short_name": "Sample Cleaning",
-  "brand": "Sample Cleaning Co",
-  "brand_sub": "Home cleaning · Sample",
-  "category": "Home cleaning",
-  "hero_kicker": "Home cleaning in Singapore",
-  "headline": "A sparkling home, minus the scrubbing.",
-  "tagline": "Regular, deep and move-in cleaning by the same friendly team each time. We bring every supply, you put your feet up.",
-  "trust": [
-    {
-      "title": "We bring supplies",
-      "text": "Tools and products",
-      "icon": "bucket"
-    },
-    {
-      "title": "No contract",
-      "text": "Pause any time",
-      "icon": "check"
-    }
-  ],
-  "problems": [
-    {
-      "name": "Regular clean",
-      "icon": "broom",
-      "message": "I'd like a regular clean.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Cleaner vacuuming a living room"
-      }
-    },
-    {
-      "name": "Deep clean",
-      "icon": "sparkle",
-      "message": "I'd like a deep clean.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Team mopping and wiping a kitchen"
-      }
-    },
-    {
-      "name": "Move in or out",
-      "icon": "box",
-      "message": "I'd like a move-in clean.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/7203702/pexels-photo-7203702.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Empty boxes in a bare room",
-        "position": "center 60%"
-      }
-    },
-    {
-      "name": "After renovation",
-      "icon": "paint",
-      "message": "I'd like a post-renovation clean.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/3616746/pexels-photo-3616746.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Vacuum and broom in a newly renovated room",
-        "position": "center 70%"
-      }
-    },
-    {
-      "name": "Sofa or mattress",
-      "icon": "sofa",
-      "message": "I'd like my sofa cleaned.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Vacuuming a fabric armchair"
-      }
-    },
-    {
-      "name": "Office",
-      "icon": "office",
-      "message": "I'd like an office clean.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Wiping down a desk"
-      }
-    }
-  ],
-  "pick_title": "What kind of clean?",
-  "service_cards": [
-    {
-      "icon": "broom",
-      "title": "Regular clean",
-      "text": "Weekly or every two weeks.",
-      "duration": "3 to 4 hours",
-      "photo": {
-        "url": "https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Cleaners vacuuming and wiping a kitchen",
-        "position": "center 75%"
-      }
-    },
-    {
-      "icon": "sponge",
-      "title": "Deep clean",
-      "text": "Top to bottom, inside cabinets.",
-      "duration": "6 to 8 hours",
-      "photo": {
-        "url": "https://images.pexels.com/photos/9462105/pexels-photo-9462105.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Wiping a mirror with a cloth",
-        "position": "center 40%"
-      }
-    },
-    {
-      "icon": "box",
-      "title": "Move-in clean",
-      "text": "Empty home, ready to move in.",
-      "duration": "About 6 hours",
-      "photo": {
-        "url": "https://images.pexels.com/photos/4246119/pexels-photo-4246119.jpeg?auto=compress&cs=tinysrgb&w=1000",
-        "alt": "Packed boxes in an empty flat"
-      }
-    }
-  ],
-  "checklist": {
-    "title": "What a regular clean covers",
-    "groups": [
-      {
-        "title": "Kitchen",
-        "icon": "sponge",
-        "items": [
-          "Counters and stove",
-          "Sink and taps",
-          "Floor mopped"
-        ]
-      },
-      {
-        "title": "Bathrooms",
-        "icon": "bath",
-        "items": [
-          "Toilet and basin",
-          "Shower and glass",
-          "Mirror and floor"
-        ]
-      },
-      {
-        "title": "Living areas",
-        "icon": "sofa",
-        "items": [
-          "Dusting",
-          "Vacuum and mop",
-          "Bins emptied"
-        ]
-      },
-      {
-        "title": "Bedrooms",
-        "icon": "bed",
-        "items": [
-          "Beds made",
-          "Dusting",
-          "Vacuum and mop"
-        ]
-      }
+  {
+   "title": "No contract",
+   "text": "Pause any time",
+   "icon": "check"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Regular clean",
+   "icon": "broom",
+   "message": "I'd like a regular clean.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/6195275/pexels-photo-6195275.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Cleaner vacuuming a living room"
+   }
+  },
+  {
+   "name": "Deep clean",
+   "icon": "sparkle",
+   "message": "I'd like a deep clean.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/6197108/pexels-photo-6197108.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Team mopping and wiping a kitchen"
+   }
+  },
+  {
+   "name": "Move in or out",
+   "icon": "box",
+   "message": "I'd like a move-in clean.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/7203702/pexels-photo-7203702.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Empty boxes in a bare room",
+    "position": "center 60%"
+   }
+  },
+  {
+   "name": "After renovation",
+   "icon": "paint",
+   "message": "I'd like a post-renovation clean.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/3616746/pexels-photo-3616746.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Vacuum and broom in a newly renovated room",
+    "position": "center 70%"
+   }
+  },
+  {
+   "name": "Sofa or mattress",
+   "icon": "sofa",
+   "message": "I'd like my sofa cleaned.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/4401538/pexels-photo-4401538.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Vacuuming a fabric armchair"
+   }
+  },
+  {
+   "name": "Office",
+   "icon": "office",
+   "message": "I'd like an office clean.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/10567271/pexels-photo-10567271.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Wiping down a desk"
+   }
+  }
+ ],
+ "pick_title": "What kind of clean?",
+ "service_cards": [
+  {
+   "icon": "broom",
+   "title": "Regular clean",
+   "text": "Weekly or every two weeks.",
+   "duration": "3 to 4 hours",
+   "photo": {
+    "url": "https://images.pexels.com/photos/6196692/pexels-photo-6196692.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Cleaners vacuuming and wiping a kitchen",
+    "position": "center 75%"
+   }
+  },
+  {
+   "icon": "sponge",
+   "title": "Deep clean",
+   "text": "Top to bottom, inside cabinets.",
+   "duration": "6 to 8 hours",
+   "photo": {
+    "url": "https://images.pexels.com/photos/9462105/pexels-photo-9462105.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Wiping a mirror with a cloth",
+    "position": "center 40%"
+   }
+  },
+  {
+   "icon": "box",
+   "title": "Move-in clean",
+   "text": "Empty home, ready to move in.",
+   "duration": "About 6 hours",
+   "photo": {
+    "url": "https://images.pexels.com/photos/4246119/pexels-photo-4246119.jpeg?auto=compress&cs=tinysrgb&w=1000",
+    "alt": "Packed boxes in an empty flat"
+   }
+  }
+ ],
+ "checklist": {
+  "title": "What a regular clean covers",
+  "groups": [
+   {
+    "title": "Kitchen",
+    "icon": "sponge",
+    "items": [
+     "Counters and stove",
+     "Sink and taps",
+     "Floor mopped"
     ]
+   },
+   {
+    "title": "Bathrooms",
+    "icon": "bath",
+    "items": [
+     "Toilet and basin",
+     "Shower and glass",
+     "Mirror and floor"
+    ]
+   },
+   {
+    "title": "Living areas",
+    "icon": "sofa",
+    "items": [
+     "Dusting",
+     "Vacuum and mop",
+     "Bins emptied"
+    ]
+   },
+   {
+    "title": "Bedrooms",
+    "icon": "bed",
+    "items": [
+     "Beds made",
+     "Dusting",
+     "Vacuum and mop"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "Do I need to be home?",
+   "a": "No, as long as we can get in. Many customers leave a key with the guard."
   },
-  "faq": [
-    {
-      "q": "Do I need to be home?",
-      "a": "No, as long as we can get in. Many customers leave a key with the guard."
-    },
-    {
-      "q": "Do you bring your own supplies?",
-      "a": "Yes, every tool and product. Tell us if you'd like us to use yours."
-    },
-    {
-      "q": "Can I keep the same cleaners?",
-      "a": "Yes. We send the same team each visit whenever we can."
-    }
-  ],
-  "reviews": [
-    {
-      "author": "Grace W.",
-      "stars": 5,
-      "text": "Came home to a flat that smelled like a hotel. The bathroom grout is white again!"
-    },
-    {
-      "author": "Kumar P.",
-      "stars": 5,
-      "text": "Same two cleaners every fortnight, so we never have to explain anything twice."
-    },
-    {
-      "author": "Shirley T.",
-      "stars": 5,
-      "text": "Did our move-in clean in one day. Cabinets wiped inside and out."
-    }
-  ],
-  "design": "v2",
-  "headline_mark": "sparkling",
-  "photos": [
-    {
-      "url": "https://images.pexels.com/photos/5591908/pexels-photo-5591908.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Cleaner wiping a kitchen counter"
-    },
-    {
-      "url": "https://images.pexels.com/photos/9462309/pexels-photo-9462309.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Cleaner smiling while cleaning a sink"
-    },
-    {
-      "url": "https://images.pexels.com/photos/10573247/pexels-photo-10573247.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Cleaning a kitchen in gloves"
-    },
-    {
-      "url": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Fresh clean home"
-    }
-  ],
-  "icon_style": "line"
+  {
+   "q": "Do you bring your own supplies?",
+   "a": "Yes, every tool and product. Tell us if you'd like us to use yours."
+  },
+  {
+   "q": "Can I keep the same cleaners?",
+   "a": "Yes. We send the same team each visit whenever we can."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Grace W.",
+   "stars": 5,
+   "text": "Came home to a flat that smelled like a hotel. The bathroom grout is white again!"
+  },
+  {
+   "author": "Kumar P.",
+   "stars": 5,
+   "text": "Same two cleaners every fortnight, so we never have to explain anything twice."
+  },
+  {
+   "author": "Shirley T.",
+   "stars": 5,
+   "text": "Did our move-in clean in one day. Cabinets wiped inside and out."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "sparkling",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/5591908/pexels-photo-5591908.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaner wiping a kitchen counter"
+  },
+  {
+   "url": "https://images.pexels.com/photos/9462309/pexels-photo-9462309.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaner smiling while cleaning a sink"
+  },
+  {
+   "url": "https://images.pexels.com/photos/10573247/pexels-photo-10573247.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaning a kitchen in gloves"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Fresh clean home"
+  }
+ ],
+ "icon_style": "line",
+ "quote_card": {
+  "title": "Ask for a price",
+  "items": [
+   "Your home type and size",
+   "How often you want it cleaned",
+   "The day you prefer"
+  ]
+ },
+ "prices_intro": "Tell us about your home and we will give you a price."
 }
