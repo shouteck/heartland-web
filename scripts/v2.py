@@ -176,6 +176,9 @@ OBJ_ART = {
     "cushion": '<path d="M22 22q38-10 76 0q8 23 0 46q-38 10-76 0q-8-23 0-46z"/><path class="st" d="M32 32q28-7 56 0q5 13 0 26q-28 7-56 0q-5-13 0-26z"/>',
     "headboard": '<path d="M20 70V34q0-22 40-22t40 22v36"/><path d="M12 70h96v9H12z"/><circle cx="44" cy="34" r="2"/><circle cx="60" cy="30" r="2"/><circle cx="76" cy="34" r="2"/><circle cx="44" cy="52" r="2"/><circle cx="60" cy="50" r="2"/><circle cx="76" cy="52" r="2"/>',
     "curtain": '<path d="M12 12h96"/><path d="M22 12v66q9-4 18 0V12M80 12v66q9-4 18 0V12"/><path class="st" d="M40 30q-10 14-18 16M80 30q10 14 18 16"/>',
+    "blinds": '<path d="M16 10h88"/><path d="M20 10v4h80v-4"/><path d="M22 20h76M22 28h76M22 36h76M22 44h76M22 52h76M22 60h76"/><path class="st" d="M28 14v52M92 14v52"/><path d="M96 14v58"/><circle cx="96" cy="76" r="3"/>',
+    "carpet": '<path d="M14 30l26-14h66l-26 14z"/><path d="M14 30v34h66V30"/><path d="M80 30l26-14v34L80 64"/><path class="st" d="M22 38h50v18H22z"/><path class="st" d="M30 64v8M40 64v8M50 64v8M60 64v8M70 64v8"/>',
+    "wallpaper": '<path d="M22 14h60v66H22z"/><path d="M82 14q14 0 14 10v6q0-10-14-10"/><path class="st" d="M34 26l6 6-6 6-6-6zM58 26l6 6-6 6-6-6zM46 46l6 6-6 6-6-6zM34 62l6 6-6 6-6-6zM58 62l6 6-6 6-6-6z"/>',
     "bench": '<path d="M12 38h96v16H12z"/><path class="st" d="M20 46h80"/><path d="M18 54v20M102 54v20"/>',
     "photo": '<rect x="22" y="10" width="76" height="70" rx="2"/><rect x="32" y="20" width="56" height="50"/><path d="M32 62l16-16 12 12 8-8 20 20"/><circle cx="74" cy="32" r="5"/>',
     "certificate": '<rect x="18" y="12" width="84" height="66" rx="2"/><rect x="26" y="20" width="68" height="50"/><path d="M38 33h44M38 41h44M38 49h26"/><circle cx="78" cy="57" r="7"/><path d="M74 63l-3 10 7-4 7 4-3-10"/>',
@@ -209,11 +212,11 @@ ARC_SCRIPT = """<script>
   today.split(",").forEach(r=>{const p=r.split(/[–-]/);if(p.length!==2)return;const x=mins(p[0]),y=mins(p[1]);if(x===null||y===null)return;if(a===null||x<a){a=x;op=p[0].trim()}if(b===null||y>b){b=y;cl=p[1].trim()}});
   const open=a!==null&&now>=a&&now<b;
   const fs=document.getElementById("fs-today");
-  if(fs)fs.innerHTML=a===null?"Closed today":(open?"<b>Open now</b> until "+cl:(now<a?"Opens at "+op+" today":"Closed now · today "+op+" to "+cl));
+  if(fs)fs.innerHTML=a===null?(/closed/i.test(today)?"Closed today":today):(open?"<b>Open now</b> until "+cl:(now<a?"Opens at "+op+" today":"Closed now · today "+op+" to "+cl));
   const dot=document.getElementById("harc-dot");
   if(dot){
     const h=document.getElementById("harc-h"),pp=document.getElementById("harc-p");
-    if(a===null){h.textContent="Closed today";document.getElementById("harc").classList.add("shut")}
+    if(a===null){h.textContent=/closed/i.test(today)?"Closed today":today;if(/closed/i.test(today))document.getElementById("harc").classList.add("shut")}
     else{
       document.getElementById("harc-open").textContent=op;document.getElementById("harc-close").textContent=cl;
       const t=Math.max(0,Math.min(1,(now-a)/(b-a))),ang=Math.PI*(1-t);
