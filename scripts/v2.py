@@ -114,8 +114,17 @@ section{position:relative}
 .lines a{font-weight:700;text-decoration:none}
 .card-place{padding:28px;border-radius:var(--r,22px)}
 .card-place h3{font-size:26px;margin-bottom:10px}
-.foot{padding:36px 0 110px;font-size:14px}
-.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.8}
+.foot{padding:64px 0 0;font-size:15px;overflow:hidden}
+.foot .ft-in{display:grid;grid-template-columns:1fr 1.4fr 1fr;gap:32px;align-items:start}
+.ft-a b{display:block;font-size:16px;margin-bottom:6px}.ft-a span{opacity:.72;line-height:1.6}
+.ft-b{display:grid;gap:6px;justify-items:end}.ft-b a{text-decoration:none;opacity:.85}.ft-b a:hover{opacity:1}
+.ft-c{text-align:center}.ft-k{font-family:var(--head);font-size:clamp(30px,3.6vw,50px);line-height:1.04;letter-spacing:-.01em;margin:0 0 18px}
+.ft-go{display:inline-flex;gap:8px;align-items:center;font-weight:700;text-decoration:none;border-bottom:2px solid currentColor;padding-bottom:3px}
+.ft-go i{font-style:normal;transition:transform .2s}.ft-go:hover i{transform:translateX(4px)}
+.ft-meta{display:flex;justify-content:space-between;gap:16px;font-size:13px;opacity:.55;margin-top:48px}
+.ft-word{font-family:var(--head);font-weight:800;font-size:var(--fz);line-height:.8;white-space:nowrap;text-align:center;letter-spacing:-.03em;margin-top:22px;transform:translateY(16%);user-select:none;pointer-events:none}
+@media (max-width:820px){.foot{padding-top:48px}.foot .ft-in{grid-template-columns:1fr;gap:26px}.ft-c{text-align:left;order:-1}.ft-b{justify-items:start}
+.ft-meta{margin-top:30px}.ft-word{text-align:left;padding-left:12px;margin-bottom:96px;transform:none;font-size:calc(var(--fz) * 1.25)}}
 .bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
 .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 6px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
 .bar a svg{width:18px;height:18px}
@@ -345,6 +354,14 @@ def render_v2(shop, preview, H):
         cards = shop.get("service_cards", [])
         if not cards:
             return ""
+        if cls == "stack":
+            # LORD (details.so): each service is a big colour card that stacks over the last as you scroll.
+            lis = "".join(f'<li class="svc-card sk sk{k % 4}" style="--i:{k}"><span class="sk-n">{k + 1:02d}</span><div class="svc-tx"><h3>{esc(c["title"])}</h3>'
+                          + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "") + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "")
+                          + "</div></li>" for k, c in enumerate(cards))
+            intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else ""
+            return (f'<section class="sec svc stack" id="services"><div class="wrap"><div class="head2"><h2>{esc(shop.get("services_title", "What we do"))}</h2>{intro}</div>'
+                    f'<ul class="sk-list">{lis}</ul></div></section>')
         lis = "".join((f'<li class="svc-card has-ph"><span class="svc-ph">{img(c["photo"])}</span><div class="svc-tx"><h3>{esc(c["title"])}</h3>' if c.get("photo")
                        else f'<li class="svc-card">{ic(c["icon"]) if c.get("icon") else ""}<div class="svc-tx"><h3>{esc(c["title"])}</h3>')
                       + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
@@ -438,6 +455,16 @@ def render_v2(shop, preview, H):
         st = shop.get("steps", [])
         if not st:
             return ""
+        if cls == "tabs":
+            # Motive (details.so): steps as tabs on a frosted panel over a full-bleed photo; a bar fills under the open step, then the next opens.
+            p = photos[shop.get("steps_photo", min(2, len(photos) - 1))] if photos else None
+            tabs = "".join(f'<button class="st-t{" on" if i == 0 else ""}" type="button" aria-selected="{"true" if i == 0 else "false"}" data-i="{i}"><span>{i + 1:02d}</span> {esc(s_.get("tab") or s_["title"])}<i aria-hidden="true"></i></button>'
+                           for i, s_ in enumerate(st[:5]))
+            panes = "".join(f'<div class="st-p{" on" if i == 0 else ""}"><span class="st-n">Step {i + 1:02d}</span><h3>{esc(s_["title"])}</h3>'
+                            + (f'<p>{esc(s_["text"])}</p>' if s_.get("text") else "") + "</div>" for i, s_ in enumerate(st[:5]))
+            return (f'<section class="sec steps tabs" id="how"><div class="wrap"><div class="st-card"><figure class="st-bg">{img(p)}</figure>'
+                    f'<div class="st-glass"><span class="st-k">{esc(shop.get("steps_kicker", "How it works"))}</span><h2>{esc(shop.get("steps_title", "Three steps, start to finish") if len(st) == 3 else shop.get("steps_title", "How it works"))}</h2>'
+                    f'<div class="st-tabs" role="tablist">{tabs}</div><div class="st-panes">{panes}</div></div></div></div></section>')
         lis = "".join(f'<li><span class="num">{i + 1}</span>' + (f'<span class="when">{esc(s["when"])}</span>' if s.get("when") else "") + f'<h3>{esc(s["title"])}</h3>' + (f'<p>{esc(s["text"])}</p>' if s.get("text") else "") + "</li>"
                       for i, s in enumerate(st))
         return (f'<section class="sec steps {cls}" id="how"><div class="wrap"><div class="head2"><h2>{esc(shop.get("steps_title", "How it works"))}</h2></div>'
@@ -594,7 +621,7 @@ def render_v2(shop, preview, H):
                 f'<div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}</div>'
                 f'<div class="orb"><div class="circle">{img(ph(0), "", True)}</div>{float_chips}'
                 f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
-        order = [picker("round"), services(), price_band("bubble", '<div class="pb-spark" aria-hidden="true"><span>✦</span><span>✿</span><span>✦</span></div>',
+        order = [picker("round"), services("stack"), price_band("bubble", '<div class="pb-spark" aria-hidden="true"><span>✦</span><span>✿</span><span>✦</span></div>',
                  '<span class="pb-bub q1" aria-hidden="true"></span><span class="pb-bub q2" aria-hidden="true"></span><span class="pb-bub q3" aria-hidden="true"></span><span class="pb-bub q4" aria-hidden="true"></span>', 1),
                  checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
     elif design == "route":
@@ -628,7 +655,7 @@ def render_v2(shop, preview, H):
                     f'<span class="hx-pipe" aria-hidden="true"></span><div class="wrap hx-in">{copy}</div>'
                     f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
             order = [picker("ptiles"), signs() or checklist(), price_band("copper", '<div class="pb-dial" aria-hidden="true"><span></span></div>',
-                     CU_PIPE + '<span class="pb-tag">Work order</span>', 1), paybox(), reviews(), faq()]
+                     CU_PIPE + '<span class="pb-tag">Work order</span>', 1), paybox(), steps("tabs"), reviews(), faq()]
         else:
             svc = [c.get("title") for c in shop.get("service_cards", [])][:3]
             cap = ("<ul class=\"hx-cap\">" + "".join(f"<li>{esc(t)}</li>" for t in svc if t) + "</ul>") if svc else ""
@@ -653,7 +680,7 @@ def render_v2(shop, preview, H):
                 f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
         ledger = price_band("garage", '<div class="pb-gauge" aria-hidden="true"><span></span></div>',
                             '<span class="pb-clip" aria-hidden="true"></span><span class="pb-stripe" aria-hidden="true"></span><span class="pb-tag">Job card</span>', 1, "Prices, up front")
-        order = [picker("ptiles"), ledger, services("index"), steps(), reviews(), faq()]
+        order = [picker("ptiles"), ledger, services("index"), steps("tabs"), reviews(), faq()]
     elif design == "groom":
         # Refs: Yes Chef Studio (subject on a bold colour shape), Casa Momo (split name), Gladeye (photos overlapping type),
         # Premotio (tilted cards).
@@ -844,7 +871,20 @@ def render_v2(shop, preview, H):
     robots = '<meta name="robots" content="noindex, nofollow">' if preview else ""
     banner = (f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>' if preview else "")
     title = esc(f"{name} | {shop['category']}" + (f" in {shop['area']}" if shop.get("area") else ""))
+    # Footer (Dec 2026, after details.so inspo: Arboresens, LORD): a closing invitation, contacts, and the shop's name set huge across the bottom.
+    fw = shop.get("footer_word") or short
+    fsz = min(22.0, round(160 / max(5, len(fw)), 2))
+    f_lines = "".join(f'<a href="{esc(u)}">{esc(t)}</a>' for u, t in ((call_url, phone), (wa_url, ("WhatsApp " + wa_show) if wa_show else ""), (mail_url, shop.get("email", ""))) if u and t)
+    f_go = f'<a class="ft-go" href="{esc(first)}">{esc(main_label)} <i aria-hidden="true">→</i></a>' if first else ""
+    f_addr = "<br>".join(esc(p.strip()) for p in shop["address"].split(","))
+    foot_html = (f'<footer class="foot"><div class="wrap ft-in"><div class="ft-a"><b>{esc(name)}</b><span>{f_addr}</span></div>'
+                 f'<div class="ft-c"><p class="ft-k">{esc(shop.get("foot_title") or "Ready when you are.")}</p>{f_go}</div>'
+                 f'<div class="ft-b">{f_lines}</div></div>'
+                 f'<div class="wrap ft-meta"><span>Website by Heartland Web{esc(credit)}</span></div>'
+                 f'<div class="ft-word" aria-hidden="true" style="--fz:{fsz}vw">{esc(fw)}</div></footer>')
     hours_script = H.HOURS_SCRIPT.replace("__HOURS__", hours_json)
+    if 'class="sec steps tabs' in "".join(order):
+        hours_script += STEP_TABS_SCRIPT
     if design in ("framer", "upholster", "tuner"):
         hours_script += ARC_SCRIPT.replace("__HOURS__", hours_json)
     return f"""<!doctype html>
@@ -856,7 +896,7 @@ def render_v2(shop, preview, H):
 <body class="d-{design}">{banner}
 <header class="top"><div class="wrap"><a class="brand" href="#">{esc(shop.get("brand") or name)}</a><nav aria-label="Sections">{"".join(nav)}</nav>{pill}</div></header>
 <main>{hero}{"".join(order)}{contact}</main>
-<footer class="foot"><div class="wrap"><span><b>{esc(name)}</b> · {esc(shop["address"])}</span><span>Website by Heartland Web{esc(credit)}</span></div></footer>
+{foot_html}
 <nav class="bar" aria-label="Quick contact">{"".join(bar)}</nav>
 {hours_script}
 </body></html>"""
@@ -882,7 +922,49 @@ a:hover .ic.obj .i3{transform:translateY(-3px) rotate(-4deg);transition:transfor
 """
 
 # Photo-led cards (how Urban Company, Airbnb and Thumbtack show services) and a crisp line set for small UI icons.
+STEP_TABS_SCRIPT = """<script>
+document.querySelectorAll('.steps.tabs').forEach(function(sec){
+  var t=[].slice.call(sec.querySelectorAll('.st-t')), p=sec.querySelectorAll('.st-p');
+  function go(i){t.forEach(function(b,k){b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i?'true':'false');});
+    p.forEach(function(x,k){x.classList.toggle('on',k===i);});}
+  t.forEach(function(b,k){b.addEventListener('click',function(){go(k);});
+    b.querySelector('i').addEventListener('animationend',function(){go((k+1)%t.length);});});
+});
+</script>"""
+
 PHOTO_CSS = r"""
+/* steps as tabs over a photo (Motive, via details.so) */
+.sec.steps.tabs{background:var(--paper);color:var(--ink)}
+.st-card{position:relative;border-radius:var(--r,20px);overflow:hidden;min-height:540px;display:flex;background:#151515}
+.st-bg{position:absolute;inset:0;margin:0}.st-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.st-glass{position:relative;width:min(500px,100%);margin:14px;padding:clamp(26px,3vw,38px);border-radius:max(4px,calc(var(--r,20px) - 6px));background:rgba(16,16,18,.66);
+backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) saturate(1.1);color:#fff;display:flex;flex-direction:column;gap:20px}
+.st-k{font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.14em;text-transform:uppercase;opacity:.75}
+.st-glass h2{color:#fff;margin:0 0 auto;font-size:clamp(34px,3.8vw,52px);line-height:1}
+.st-tabs{display:flex;gap:6px;margin-top:28px}
+.st-t{flex:1;background:none;border:0;color:#fff;opacity:.55;font:inherit;font-size:13px;font-weight:600;text-align:left;padding:0 0 12px;position:relative;cursor:pointer;transition:opacity .2s}
+.st-t span{font-family:var(--mono,ui-monospace,monospace);font-size:11px;opacity:.8;margin-right:2px}
+.st-t::after{content:"";position:absolute;left:0;right:0;bottom:0;height:2px;background:rgba(255,255,255,.22)}
+.st-t i{position:absolute;left:0;bottom:0;height:2px;width:0;background:var(--st-acc,#fff);z-index:1}
+.st-t.on{opacity:1}.st-t.on i{animation:stfill 5s linear forwards}.st-card:hover .st-t.on i{animation-play-state:paused}
+@keyframes stfill{to{width:100%}}
+.st-p{display:none}.st-p.on{display:block;animation:stin .45s ease}
+@keyframes stin{from{opacity:0;transform:translateY(8px)}}
+.st-n{font-family:var(--mono,ui-monospace,monospace);font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--st-acc,#fff)}
+.st-p h3{color:#fff;font-size:clamp(24px,2.4vw,30px);margin:6px 0 8px}.st-p p{margin:0;opacity:.8;font-size:17px}
+@media (prefers-reduced-motion:reduce){.st-t.on i{animation:none;width:100%}}
+@media (max-width:820px){.st-card{flex-direction:column;min-height:0}.st-bg{position:relative;height:220px}.st-glass{margin:-40px 12px 12px;width:auto}
+.st-tabs{flex-direction:column;gap:0}.st-t{padding:12px 0;font-size:15px}}
+/* services as stacking colour cards (LORD, via details.so) */
+.sk-list{list-style:none;margin:0;padding:0}
+.svc-card.sk{position:sticky;top:calc(96px + var(--i) * 16px);display:grid;grid-template-columns:110px 1fr;gap:10px 28px;align-items:start;min-height:240px;margin:0 0 24px;
+padding:clamp(28px,4vw,52px);border-radius:var(--r,24px);color:var(--ink);box-shadow:0 -14px 40px rgba(0,0,0,.12);border:0}
+.svc-card.sk .sk-n{font-family:var(--head);font-weight:700;font-size:clamp(44px,5vw,72px);line-height:.9;opacity:.9}
+.svc-card.sk h3{font-size:clamp(30px,3.6vw,48px);line-height:1;margin:0 0 12px}.svc-card.sk p{font-size:19px;max-width:620px;opacity:.85;margin:0}
+.svc-card.sk .dur{margin-top:16px;background:rgba(255,255,255,.65)}
+.sk0{background:var(--mint,#e9e3d8)}.sk1{background:var(--pink,#f3d7c8)}.sk2{background:var(--lav,#dfe3ea)}.sk3{background:var(--sun,#efe2b8)}
+@media (max-width:820px){.svc-card.sk{grid-template-columns:1fr;top:calc(76px + var(--i) * 10px);min-height:200px}}
+
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
 .hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}
 .hx .hx-shade{position:absolute;inset:0;z-index:-1}
@@ -1299,7 +1381,7 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .pb-lcd{position:absolute;right:26px;top:9px;background:#0a1f44;color:var(--sky);font-family:var(--head);font-weight:700;font-size:17px;padding:4px 10px;border-radius:6px;letter-spacing:.04em}
 """,
 "copper": r"""
-:root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
+:root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd;--st-acc:#e8946a}
 .top{background:rgba(246,242,235,.88)}.top .pill,.bar .b1{background:var(--teal);color:#fff}.bar{background:#fff}
 h1{font-weight:850;font-size:clamp(48px,6.6vw,92px);letter-spacing:-.04em;line-height:.94}h2{font-weight:800;letter-spacing:-.03em}
 h1 mark{color:var(--cu);font-style:italic}
@@ -1372,7 +1454,7 @@ h1 mark{color:var(--cu);font-style:italic}
 """,
 "garage": r"""
 :root{--paper:#f2efe9;--ink:#141518;--line:rgba(20,21,24,.14);--head:"Barlow Condensed",sans-serif;--body:"Barlow",sans-serif;--mono:"JetBrains Mono",monospace;
---g:#141518;--g2:#1d1f23;--sig:#ff5a1f;--red:#a8231a;--r:4px;--r-btn:4px}
+--g:#141518;--g2:#1d1f23;--sig:#ff5a1f;--red:#a8231a;--r:4px;--r-btn:4px;--st-acc:#ff5a1f}
 .top{background:#141518;color:#f2efe9;border-bottom:1px solid #ffffff14}.top nav a{color:#c9c6bf;opacity:1}.top .pill,.bar .b1{background:var(--sig);color:#141518;border-radius:4px}
 .bar{background:#141518}.bar a{color:#f2efe9}.bar .b1{color:#141518}
 h1,h2,h3{text-transform:uppercase;font-weight:800;letter-spacing:-.01em}h2{font-size:clamp(40px,6vw,76px);line-height:.92}
