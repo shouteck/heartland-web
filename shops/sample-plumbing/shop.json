@@ -32,7 +32,7 @@
   "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
   "pay_box": {
     "title": "What you pay for",
-    "intro": "Sample: filled only from the shop's own price page.",
+    "intro": "No surprises. We tell you the price before we start.",
     "included": [
       "Checking the problem",
       "Labour for the repair",
@@ -98,12 +98,20 @@
   "headline_mark": "Call now.",
   "photos": [
     {
-      "url": "https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Plumber fixing pipes under a sink"
+      "url": "https://images.pexels.com/photos/7220892/pexels-photo-7220892.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Hands tightening a pipe under a kitchen sink"
     },
     {
-      "url": "https://images.pexels.com/photos/6471911/pexels-photo-6471911.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Plumber at work"
+      "url": "https://images.pexels.com/photos/34295402/pexels-photo-34295402.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Kitchen tap dripping"
+    },
+    {
+      "url": "https://images.pexels.com/photos/8486978/pexels-photo-8486978.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Plumber holding a pipe wrench"
+    },
+    {
+      "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Fitting a pipe with tools"
     }
   ],
   "problems": [

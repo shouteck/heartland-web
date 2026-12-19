@@ -420,7 +420,7 @@ def render_v2(shop, preview, H):
         hero = (f'<section class="hero"><div class="slash">{img(ph(0), "", True)}</div><div class="wrap hero-in"><div class="copy">'
                 f'<span class="eyebrow">● {kicker}</span><h1>{headline}</h1><a class="bignum" href="{esc(call_url or first)}">{big}</a>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
-        order = [picker("chunky"), checklist(), paybox(), services(), reviews(), faq()]
+        order = [picker("chunky"), checklist(), paybox(), services(), photostrip(photos[1:4], img), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
