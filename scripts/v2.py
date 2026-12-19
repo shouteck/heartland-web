@@ -653,7 +653,7 @@ def render_v2(shop, preview, H):
                 f'<section class="at-band"><div class="wrap at-band-in">{thumb_html}<div class="at-copy"><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p><div class="at-cta">{main_btn}{call_link}</div>{at_rate}</div></div></section>')
         ticket = price_band("atelier", '<div class="pb-tape" aria-hidden="true"></div>',
-                            '<span class="pb-hole" aria-hidden="true"></span><span class="pb-string" aria-hidden="true"></span>', 2)
+                            '<span class="pb-hole" aria-hidden="true"></span><span class="pb-string" aria-hidden="true"></span>', 1)
         order = [services("index"), photostrip(photos[2:5] or photos[1:4], img, "at-strip"), ticket, steps(), reviews(), faq()]
     elif design == "cobbler":
         # Refs: Garcy Studio (tilted photo cards scattered like a moodboard around one centred line),
@@ -665,7 +665,9 @@ def render_v2(shop, preview, H):
         cb_rate = f'<p class="cb-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
         hero = (f'<section class="hero cb"><div class="cb-cards" aria-hidden="true">{cards}</div><div class="wrap cb-in"><div class="cb-copy">'
                 f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p><div class="cb-cta">{main_btn}{call_link}</div>{cb_rate}</div></div></section>')
-        cbq = price_band("cobbler", '<div class="pb-laces" aria-hidden="true"></div>',
+        lace = "".join(f'<path d="M{20 + 40 * k} 14L{60 + 40 * k} 66M{20 + 40 * k} 66L{60 + 40 * k} 14"/>' for k in range(5))
+        eyes = "".join(f'<circle cx="{20 + 40 * k}" cy="14" r="6"/><circle cx="{20 + 40 * k}" cy="66" r="6"/>' for k in range(6))
+        cbq = price_band("cobbler", f'<svg class="pb-laces" viewBox="0 0 240 80" aria-hidden="true"><g class="l">{lace}</g><g class="e">{eyes}</g></svg>',
                          '<span class="pb-stub" aria-hidden="true"><b>Repair ticket</b><i></i></span>', 1)
         order = [picker("ptiles"), services(), cbq, steps(), reviews(), faq()]
     elif design == "framer":
@@ -1534,7 +1536,7 @@ h1 mark,h2 mark{font-style:italic;color:var(--car)}
 
 /* prices: a repair ticket with a torn-off stub, over the workbench */
 .pb-cobbler .eyebrow{color:var(--car)}
-.pb-laces{margin-top:34px;width:220px;height:70px;background:
+.pb-laces{display:block;margin-top:34px;width:240px;height:80px}.pb-laces .l{fill:none;stroke:var(--car);stroke-width:5;stroke-linecap:round}.pb-laces .e{fill:#1f1712;stroke:#e9dcc6;stroke-width:3}
  radial-gradient(circle at 10px 10px,#fff 5px,transparent 6px) 0 0/44px 70px repeat-x,
  radial-gradient(circle at 10px 60px,#fff 5px,transparent 6px) 0 0/44px 70px repeat-x,
  repeating-linear-gradient(60deg,transparent 0 18px,#d08a3e 18px 22px,transparent 22px 44px);opacity:.9}
