@@ -451,20 +451,27 @@ def render_v2(shop, preview, H):
                 f'<span class="eyebrow">● {kicker}</span><h1>{headline}</h1><a class="bignum" href="{esc(call_url or first)}">{big}</a>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
         order = [picker("chunky"), checklist(), paybox(), services(), photostrip(photos[1:4], img), reviews(), faq()]
-    elif design == "chill":
-        hero = (f'<section class="hero"><span class="glow g1"></span><span class="glow g2"></span><div class="wrap hero-in"><div class="copy">'
-                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
-                f'<div class="pic"><figure class="ph-main">{img(ph(0), "", True)}<span class="vent" aria-hidden="true"></span></figure>'
-                f'<div class="dial" aria-hidden="true"><span class="ring"></span><span class="read"><small>{esc(shop.get("dial_from", "31°"))} →</small><b>{esc(shop.get("dial_to", "18°"))}</b><em>{esc(shop.get("dial_label", "Cool again"))}</em></span></div>'
-                f'<div class="pricecard">{prices()}</div></div></div></section>')
-        order = [picker("ptiles"), services("numbered"), checklist(), steps(), reviews(), faq()]
-    elif design == "copper":
-        pricebadge = (f'<div class="callcard"><span class="cc-i"><svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">{PHOSPHOR["money"]}</svg></span>'
-                      f'<span><b>{esc(shop.get("price_card_title", "Price first"))}</b><small>{esc(shop.get("price_card_text", "You hear the price before we start."))}</small></span></div>')
-        hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow"><i></i>{kicker}</span><h1>{headline}</h1>'
-                f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
-                f'<div class="pic"><span class="pipe" aria-hidden="true"></span><figure class="ph-main">{img(ph(0), "", True)}</figure>{pricebadge}</div></div></section>')
-        order = [picker("ptiles"), signs() or checklist(), paybox(), reviews(), faq()]
+    elif design in ("chill", "copper"):
+        bar_items = list(shop.get("hero_bar", []))
+        ralt = f'<li><span>{len(bar_items) + 1:02d}</span><b>{esc(rating)} <i>{stars}</i></b><small>{esc(rline)}</small></li>' if rating else ""
+        bar_lis = "".join(f'<li><span>{k + 1:02d}</span><b>{esc(b["title"])}</b><small>{esc(b.get("text", ""))}</small></li>' for k, b in enumerate(bar_items)) + ralt
+        call_link = f'<a class="hx-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
+        cta = f'<div class="hx-cta">{main_btn}{call_link}</div>'
+        copy = f'<div class="hx-copy"><span class="eyebrow"><i></i>{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p>{cta}</div>'
+        if design == "copper":
+            hero = (f'<section class="hero hx"><figure class="hx-bg">{img(ph(0), "", True)}</figure><span class="hx-shade" aria-hidden="true"></span>'
+                    f'<span class="hx-pipe" aria-hidden="true"></span><div class="wrap hx-in">{copy}</div>'
+                    f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
+            order = [picker("ptiles"), signs() or checklist(), paybox(), reviews(), faq()]
+        else:
+            thumbs = [p for p in shop.get("problems", []) if p.get("photo")][:3]
+            th = "".join(f'<li class="th"><a href="{esc(chat(p.get("message", "")))}">{img(p["photo"])}<b>{esc(p["name"])}</b><small>Tap to WhatsApp</small></a></li>' for p in thumbs)
+            dial = (f'<div class="dial" aria-hidden="true"><span class="ring"></span><span class="read"><small>{esc(shop.get("dial_from", "31°"))} →</small>'
+                    f'<b>{esc(shop.get("dial_to", "18°"))}</b><em>{esc(shop.get("dial_label", "Cool again"))}</em></span></div>')
+            hero = (f'<section class="hero hx hx-split"><div class="hx-field"><span class="glow g1"></span><div class="hx-in">{copy}</div>'
+                    f'<div class="hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></div>'
+                    f'<div class="hx-photo"><figure class="hx-bg">{img(ph(0), "", True)}</figure>{dial}<ul class="hx-thumbs">{th}</ul></div></section>')
+            order = [picker("ptiles"), services("numbered"), checklist(), steps(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -532,6 +539,23 @@ a:hover .ic.obj .i3{transform:translateY(-3px) rotate(-4deg);transition:transfor
 
 # Photo-led cards (how Urban Company, Airbnb and Thumbtack show services) and a crisp line set for small UI icons.
 PHOTO_CSS = r"""
+.hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
+.hx .hx-bg{position:absolute;inset:0;margin:0;z-index:-2}.hx .hx-bg img{width:100%;height:100%;object-fit:cover}
+.hx .hx-shade{position:absolute;inset:0;z-index:-1}
+.hx .hx-copy{max-width:760px}
+.hx h1{font-size:clamp(58px,8.6vw,132px);line-height:.88;letter-spacing:-.05em;margin:20px 0 24px}
+.hx .lede{font-size:clamp(17px,1.45vw,21px);max-width:520px;margin:0 0 32px;opacity:1}
+.hx .eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:13px;font-weight:700;letter-spacing:.16em;text-transform:uppercase;background:none;box-shadow:none;padding:0}
+.hx .eyebrow i{width:9px;height:9px;border-radius:50%}
+.hx-cta{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.hx-cta .btn-1{padding:19px 32px;font-size:18px}
+.hx-link{text-decoration:none;font-size:16.5px;padding-bottom:3px;border-bottom:1.5px solid currentColor}.hx-link b{font-weight:800}
+.hx-bar ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr))}
+.hx-bar li{display:grid;grid-template-columns:auto 1fr;column-gap:14px;row-gap:2px;padding:20px 24px 0 0}
+.hx-bar li>span{grid-row:1/span 2;font-size:12px;font-weight:800;letter-spacing:.12em;padding-top:5px;opacity:.65}
+.hx-bar b{font-size:18px;line-height:1.2}.hx-bar b i{font-style:normal;color:#ffc53d;letter-spacing:1px;font-size:15px}.hx-bar small{font-size:14px;opacity:.75}
+@media (max-width:560px){.hx h1{font-size:clamp(46px,13.5vw,66px)}.hx-cta{gap:18px}.hx-bar ol{grid-template-columns:1fr}.hx-bar li{padding-top:14px}}
+
 /* Hero badges: one component on every look. Each sizes to its content, same height, even padding, icon and text centred. */
 .chips{align-items:center}
 .chip{grid-template-columns:auto;grid-auto-rows:auto;align-content:center;row-gap:2px;min-height:62px;line-height:1.25;flex:0 0 auto;padding:10px 20px}
@@ -783,6 +807,27 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .foot{background:var(--navy);color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr;padding-bottom:110px}.pic{width:min(400px,84%);margin:30px auto 0}.dial{right:-22px;top:-30px;width:140px;height:140px}.dial b{font-size:38px}.dial em{font-size:9px;letter-spacing:.08em}.dial small{font-size:11px}
 .pricecard{left:-18px;bottom:-60px;width:240px}.steps-list{grid-template-columns:1fr}}
+
+.hx-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:min(880px,calc(100vh - 70px));background:linear-gradient(160deg,#eaf4ff 0%,#d6e9ff 55%,#bfdcff 100%)}
+.hx-field{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(70px,9vh,120px) clamp(28px,4vw,56px) 34px max(clamp(18px,4vw,40px),calc((100vw - 1200px)/2));overflow:hidden}
+.hx-field .glow.g1{position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff6a3d33,transparent 65%);pointer-events:none}
+.hx-in{position:relative;padding:0}
+.hx h1{color:var(--navy)}.hx .lede{color:#33415c}
+.hx .eyebrow{color:var(--blue)}.hx .eyebrow i{background:var(--hot);box-shadow:0 0 0 5px #ff6a3d33}
+.hx .btn-1{background:var(--blue);color:#fff;box-shadow:0 14px 30px rgba(37,99,255,.4)}.hx-link{color:var(--navy)}
+.hx-bar{position:relative;margin-top:48px}.hx-bar ol{border-top:1.5px solid rgba(7,26,61,.18)}.hx-bar li>span{color:var(--blue);opacity:1}.hx-bar b{color:var(--navy)}.hx-bar small{color:#4a5876}
+.hx-photo{position:relative;min-height:100%}
+.hx-photo .hx-bg img{object-position:50% 28%}
+.hx-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(7,26,61,.75) 0%,rgba(7,26,61,0) 45%);pointer-events:none}
+.hx .dial{position:absolute;left:-95px;top:clamp(80px,14vh,140px);width:190px;height:190px;right:auto;z-index:3;filter:drop-shadow(0 24px 40px rgba(7,26,61,.28))}
+.hx-thumbs{position:absolute;left:24px;right:24px;bottom:24px;z-index:2;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,1fr);gap:12px}
+.hx-thumbs a{display:grid;grid-template-columns:52px 1fr;column-gap:10px;align-items:center;padding:8px;border-radius:16px;background:rgba(255,255,255,.16);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border:1px solid rgba(255,255,255,.28);color:#fff;text-decoration:none}
+.hx-thumbs img{grid-row:1/span 2;width:52px;height:52px;border-radius:11px;object-fit:cover}.hx-thumbs b{font-size:14.5px;line-height:1.2}.hx-thumbs small{font-size:12px;opacity:.8}
+.hx-thumbs a:hover{background:rgba(255,255,255,.28)}
+@media (max-width:1100px){.hx-thumbs{grid-template-columns:1fr}.hx-thumbs li:nth-child(n+3){display:none}}
+@media (max-width:900px){.hx-split{grid-template-columns:1fr;min-height:0}.hx-field{padding:56px clamp(18px,4vw,40px) 30px}.hx-photo{height:460px}
+.hx .dial{left:auto;right:18px;top:-70px;width:140px;height:140px}.hx .dial b{font-size:38px}.hx .dial em{font-size:9px;letter-spacing:.08em}.hx .dial small{font-size:11px}
+.hx-thumbs{grid-template-columns:1fr 1fr;left:14px;right:14px;bottom:14px}.hx-thumbs li:nth-child(n+3){display:none}}
 """,
 "copper": r"""
 :root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
@@ -835,6 +880,18 @@ h1 mark{color:var(--cu);font-style:italic}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.pic{width:min(420px,88%);margin:10px auto 30px}.pipe{right:-14px;top:-14px;border-width:12px}
 .callcard{left:-14px;bottom:24px;max-width:250px;padding:12px 16px 12px 12px}.callcard b{font-size:18px}.callcard .cc-i{width:40px;height:40px}.sg-in{grid-template-columns:1fr}.sign{min-height:0}.sign h3{margin-top:18px}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
 @media (max-width:560px){.sg-grid{grid-template-columns:1fr}.sg-n{font-size:64px}}
+
+.hx{min-height:min(880px,calc(100vh - 70px));display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hx .hx-bg img{transform:scaleX(-1);object-position:50% 42%}
+.hx .hx-shade{background:linear-gradient(90deg,rgba(8,34,33,.94) 0%,rgba(8,34,33,.82) 34%,rgba(8,34,33,.25) 66%,rgba(8,34,33,.1) 100%),linear-gradient(0deg,rgba(8,34,33,.92) 0%,rgba(8,34,33,0) 42%)}
+.hx-pipe{position:absolute;left:0;right:0;bottom:118px;height:0;border-top:3px solid var(--cu);opacity:.9;z-index:0}
+.hx-pipe::before{content:"";position:absolute;left:clamp(18px,4vw,40px);top:-9px;width:16px;height:16px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px #c4602f40}
+.hx-in{position:relative;padding:clamp(120px,15vh,180px) clamp(18px,4vw,40px) clamp(40px,5vw,64px)}
+.hx h1{color:#f6f2eb}.hx h1 mark{color:var(--cu2);font-style:italic;background:none}
+.hx .lede{color:#e7efed}.hx .eyebrow{color:var(--cu2)}.hx .eyebrow i{background:var(--cu);box-shadow:0 0 0 5px #c4602f40}
+.hx .btn-1{background:var(--cu);color:#fff;box-shadow:0 14px 30px rgba(196,96,47,.45)}.hx-link{color:#fff}
+.hx-bar{position:relative;padding:0 clamp(18px,4vw,40px) 34px}.hx-bar li>span{color:var(--cu2);opacity:1}.hx-bar b{color:#fff}.hx-bar small{color:#d8e4e1}
+@media (max-width:900px){.hx{min-height:0}.hx .hx-bg img{object-position:40% 40%}.hx .hx-shade{background:linear-gradient(0deg,rgba(8,34,33,.96) 0%,rgba(8,34,33,.86) 55%,rgba(8,34,33,.45) 100%)}.hx-pipe{display:none}.hx-in{padding-top:180px}.hx-bar ol{border-top:2px solid var(--cu)}}
 """,
 "studio": r"""
 :root{--paper:#f3ede3;--ink:#121212;--line:rgba(18,18,18,.14);--head:"Instrument Serif",serif;--body:"Inter Tight",sans-serif;--gold:#d8a24a;--r:0px;--r-btn:999px}

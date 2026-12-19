@@ -1,234 +1,244 @@
 {
-  "preview": true,
-  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
-  "phone": "+65 6000 0000",
-  "phone_display": "6000 0000",
-  "whatsapp": "+65 8000 0000",
-  "whatsapp_display": "8000 0000",
-  "email": "hello@example.com",
-  "rating": "4.9",
-  "review_count": "286",
-  "rating_source": "Google",
-  "address": "10 Sample Road, #01-01, Singapore 000000",
-  "map_query": "Singapore",
-  "hours": {
-    "mon": "9 AM–6 PM",
-    "tue": "9 AM–6 PM",
-    "wed": "9 AM–6 PM",
-    "thu": "9 AM–6 PM",
-    "fri": "9 AM–6 PM",
-    "sat": "9 AM–6 PM",
-    "sun": "Closed"
+ "preview": true,
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 8000 0000",
+ "whatsapp_display": "8000 0000",
+ "email": "hello@example.com",
+ "rating": "4.9",
+ "review_count": "286",
+ "rating_source": "Google",
+ "address": "10 Sample Road, #01-01, Singapore 000000",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "9 AM–6 PM",
+  "tue": "9 AM–6 PM",
+  "wed": "9 AM–6 PM",
+  "thu": "9 AM–6 PM",
+  "fri": "9 AM–6 PM",
+  "sat": "9 AM–6 PM",
+  "sun": "Closed"
+ },
+ "slug": "sample-aircon",
+ "trade": "aircon",
+ "name": "Sample Aircon Co",
+ "short_name": "Sample Aircon",
+ "brand": "Sample Aircon Co",
+ "brand_sub": "Aircon servicing · Sample",
+ "category": "Aircon servicing",
+ "hero_kicker": "Aircon servicing in Singapore",
+ "headline": "Cold air again, from one visit.",
+ "tagline": "Servicing, chemical wash and repairs for HDB, condo and landed homes. Tell us what's wrong on WhatsApp and get a price before we come.",
+ "trust": [
+  {
+   "title": "Mon to Sat",
+   "text": "9 AM to 6 PM",
+   "icon": "calendar"
   },
-  "slug": "sample-aircon",
-  "trade": "aircon",
-  "name": "Sample Aircon Co",
-  "short_name": "Sample Aircon",
-  "brand": "Sample Aircon Co",
-  "brand_sub": "Aircon servicing · Sample",
-  "category": "Aircon servicing",
-  "hero_kicker": "Aircon servicing in Singapore",
-  "headline": "Cold air again, from one visit.",
-  "tagline": "Servicing, chemical wash and repairs for HDB, condo and landed homes. Tell us what's wrong on WhatsApp and get a price before we come.",
-  "trust": [
-    {
-      "title": "Mon to Sat",
-      "text": "9 AM to 6 PM",
-      "icon": "calendar"
-    },
-    {
-      "title": "All major brands",
-      "text": "Wall and ceiling units",
-      "icon": "tools"
-    }
-  ],
-  "problems": [
-    {
-      "name": "Not cold",
-      "icon": "snow",
-      "message": "my aircon isn't cold.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/4355932/pexels-photo-4355932.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Holding a fan up to keep cool",
-        "position": "40% 50%"
-      }
-    },
-    {
-      "name": "Leaking water",
-      "icon": "leak",
-      "message": "my aircon is leaking water.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/38788452/pexels-photo-38788452.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Wall-mounted aircon unit"
-      }
-    },
-    {
-      "name": "Noisy",
-      "icon": "noise",
-      "message": "my aircon is making noise.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/6003315/pexels-photo-6003315.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Covering ears against noise"
-      }
-    },
-    {
-      "name": "Bad smell",
-      "icon": "smell",
-      "message": "my aircon smells bad.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/395088/pexels-photo-395088.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Holding nose at a bad smell"
-      }
-    },
-    {
-      "name": "Servicing",
-      "icon": "spray",
-      "message": "I'd like to book a servicing.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/5463582/pexels-photo-5463582.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Technician testing an outdoor unit",
-        "position": "50% 45%"
-      }
-    },
-    {
-      "name": "New install",
-      "icon": "tools",
-      "message": "I'd like a quote for a new aircon.",
-      "photo": {
-        "url": "https://images.pexels.com/photos/39318564/pexels-photo-39318564.jpeg?auto=compress&cs=tinysrgb&w=1400",
-        "alt": "Outdoor unit on a white wall"
-      }
-    }
-  ],
-  "pick_title": "What's wrong with your aircon?",
-  "price_tables": [
-    {
-      "title": "General servicing",
-      "columns": [
-        "Units",
-        "Price"
-      ],
-      "rows": [
-        [
-          "1 unit",
-          "S$25"
-        ],
-        [
-          "2 units",
-          "S$45"
-        ],
-        [
-          "3 units",
-          "S$60"
-        ]
-      ],
-      "note": "Sample prices, per visit."
-    }
-  ],
-  "service_cards": [
-    {
-      "title": "General servicing",
-      "text": "Filters, coil and tray cleaned.",
-      "duration": "About 45 min per unit"
-    },
-    {
-      "title": "Chemical wash",
-      "text": "Unit taken apart and washed.",
-      "duration": "About 1.5 hr per unit"
-    },
-    {
-      "title": "Gas top-up",
-      "text": "Pressure checked and topped up.",
-      "duration": "About 30 min"
-    }
-  ],
-  "checklist": {
-    "title": "What a servicing includes",
-    "intro": "Every general servicing covers these, unit by unit.",
-    "groups": [
-      {
-        "title": "Indoor unit",
-        "icon": "snow",
-        "items": [
-          "Filters washed",
-          "Coil and blower cleaned",
-          "Drain tray and pipe flushed"
-        ]
-      },
-      {
-        "title": "Outdoor unit",
-        "icon": "wrench",
-        "items": [
-          "Condenser coil brushed",
-          "Fan checked",
-          "Gas pressure read"
-        ]
-      },
-      {
-        "title": "Before we leave",
-        "icon": "check",
-        "items": [
-          "Cooling tested",
-          "Area wiped down",
-          "Advice on the next service"
-        ]
-      }
+  {
+   "title": "All major brands",
+   "text": "Wall and ceiling units",
+   "icon": "tools"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Not cold",
+   "icon": "snow",
+   "message": "my aircon isn't cold.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/4355932/pexels-photo-4355932.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Holding a fan up to keep cool",
+    "position": "40% 50%"
+   }
+  },
+  {
+   "name": "Leaking water",
+   "icon": "leak",
+   "message": "my aircon is leaking water.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/38788452/pexels-photo-38788452.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Wall-mounted aircon unit"
+   }
+  },
+  {
+   "name": "Noisy",
+   "icon": "noise",
+   "message": "my aircon is making noise.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/6003315/pexels-photo-6003315.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Covering ears against noise"
+   }
+  },
+  {
+   "name": "Bad smell",
+   "icon": "smell",
+   "message": "my aircon smells bad.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/395088/pexels-photo-395088.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Holding nose at a bad smell"
+   }
+  },
+  {
+   "name": "Servicing",
+   "icon": "spray",
+   "message": "I'd like to book a servicing.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/5463582/pexels-photo-5463582.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Technician testing an outdoor unit",
+    "position": "50% 45%"
+   }
+  },
+  {
+   "name": "New install",
+   "icon": "tools",
+   "message": "I'd like a quote for a new aircon.",
+   "photo": {
+    "url": "https://images.pexels.com/photos/39318564/pexels-photo-39318564.jpeg?auto=compress&cs=tinysrgb&w=1400",
+    "alt": "Outdoor unit on a white wall"
+   }
+  }
+ ],
+ "pick_title": "What's wrong with your aircon?",
+ "price_tables": [
+  {
+   "title": "General servicing",
+   "columns": [
+    "Units",
+    "Price"
+   ],
+   "rows": [
+    [
+     "1 unit",
+     "S$25"
+    ],
+    [
+     "2 units",
+     "S$45"
+    ],
+    [
+     "3 units",
+     "S$60"
     ]
+   ],
+   "note": "Sample prices, per visit."
+  }
+ ],
+ "service_cards": [
+  {
+   "title": "General servicing",
+   "text": "Filters, coil and tray cleaned.",
+   "duration": "About 45 min per unit"
   },
-  "faq": [
-    {
-      "q": "How often should I service my aircon?",
-      "a": "Most homes book every three to four months, and a chemical wash about once a year."
-    },
-    {
-      "q": "Chemical wash or general servicing?",
-      "a": "General servicing for regular upkeep. Chemical wash when the unit smells, leaks or cools weakly."
-    },
-    {
-      "q": "Do you top up gas?",
-      "a": "We check the pressure first and only top up if it's low."
-    }
-  ],
-  "reviews": [
-    {
-      "author": "Jason T.",
-      "stars": 5,
-      "text": "Came on the same afternoon. The bedroom unit is quiet again and the water drip has stopped."
-    },
-    {
-      "author": "Priya R.",
-      "stars": 5,
-      "text": "Clear price on WhatsApp before they came, no surprise add-ons. Booked them again for the chemical wash."
-    },
-    {
-      "author": "Hafiz M.",
-      "stars": 5,
-      "text": "Laid a cloth down, cleaned up after and showed me the dirty filter. Very tidy job."
-    }
-  ],
-  "design": "v2",
-  "headline_mark": "Cold air",
-  "photos": [
-    {
-      "url": "https://images.pexels.com/photos/32588555/pexels-photo-32588555.jpeg?auto=compress&cs=tinysrgb&w=1400",
-      "alt": "Technician checking pressure gauges",
-      "position": "50% 30%"
-    }
-  ],
-  "steps": [
-    {
-      "title": "WhatsApp us",
-      "text": "Tell us the problem and how many units."
-    },
-    {
-      "title": "Get a price",
-      "text": "We reply with the price before we come."
-    },
-    {
-      "title": "We fix it",
-      "text": "Most visits take about an hour per unit."
-    }
-  ],
-  "design_style": "chill",
-  "icon_style": "line"
+  {
+   "title": "Chemical wash",
+   "text": "Unit taken apart and washed.",
+   "duration": "About 1.5 hr per unit"
+  },
+  {
+   "title": "Gas top-up",
+   "text": "Pressure checked and topped up.",
+   "duration": "About 30 min"
+  }
+ ],
+ "checklist": {
+  "title": "What a servicing includes",
+  "intro": "Every general servicing covers these, unit by unit.",
+  "groups": [
+   {
+    "title": "Indoor unit",
+    "icon": "snow",
+    "items": [
+     "Filters washed",
+     "Coil and blower cleaned",
+     "Drain tray and pipe flushed"
+    ]
+   },
+   {
+    "title": "Outdoor unit",
+    "icon": "wrench",
+    "items": [
+     "Condenser coil brushed",
+     "Fan checked",
+     "Gas pressure read"
+    ]
+   },
+   {
+    "title": "Before we leave",
+    "icon": "check",
+    "items": [
+     "Cooling tested",
+     "Area wiped down",
+     "Advice on the next service"
+    ]
+   }
+  ]
+ },
+ "faq": [
+  {
+   "q": "How often should I service my aircon?",
+   "a": "Most homes book every three to four months, and a chemical wash about once a year."
+  },
+  {
+   "q": "Chemical wash or general servicing?",
+   "a": "General servicing for regular upkeep. Chemical wash when the unit smells, leaks or cools weakly."
+  },
+  {
+   "q": "Do you top up gas?",
+   "a": "We check the pressure first and only top up if it's low."
+  }
+ ],
+ "reviews": [
+  {
+   "author": "Jason T.",
+   "stars": 5,
+   "text": "Came on the same afternoon. The bedroom unit is quiet again and the water drip has stopped."
+  },
+  {
+   "author": "Priya R.",
+   "stars": 5,
+   "text": "Clear price on WhatsApp before they came, no surprise add-ons. Booked them again for the chemical wash."
+  },
+  {
+   "author": "Hafiz M.",
+   "stars": 5,
+   "text": "Laid a cloth down, cleaned up after and showed me the dirty filter. Very tidy job."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "Cold air",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/32588555/pexels-photo-32588555.jpeg?auto=compress&cs=tinysrgb&w=1400",
+   "alt": "Technician checking pressure gauges",
+   "position": "50% 30%"
+  }
+ ],
+ "steps": [
+  {
+   "title": "WhatsApp us",
+   "text": "Tell us the problem and how many units."
+  },
+  {
+   "title": "Get a price",
+   "text": "We reply with the price before we come."
+  },
+  {
+   "title": "We fix it",
+   "text": "Most visits take about an hour per unit."
+  }
+ ],
+ "design_style": "chill",
+ "icon_style": "line",
+ "hero_bar": [
+  {
+   "title": "From S$25",
+   "text": "General servicing, per unit"
+  },
+  {
+   "title": "Mon to Sat",
+   "text": "9 AM to 6 PM"
+  }
+ ]
 }
