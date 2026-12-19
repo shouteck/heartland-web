@@ -1,144 +1,144 @@
 {
- "preview": true,
- "design": "v2",
- "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
- "slug": "sample-upholstery",
- "trade": "upholstery",
- "design_style": "upholster",
- "name": "Stitch & Spring Upholstery",
- "short_name": "Stitch & Spring",
- "brand": "Stitch & Spring",
- "category": "Upholstery",
- "phone": "+65 6000 0000",
- "phone_display": "6000 0000",
- "whatsapp": "+65 9000 0000",
- "whatsapp_display": "9000 0000",
- "email": "hello@example.com",
- "rating": "4.8",
- "review_count": 150,
- "rating_source": "Google",
- "address": "1 Sample Industrial Park, #01-01, Singapore 000001",
- "short_address": "1 Sample Industrial Park, #01-01",
- "map_query": "Singapore",
- "hours": {
-  "mon": "9 AM–6 PM",
-  "tue": "9 AM–6 PM",
-  "wed": "9 AM–6 PM",
-  "thu": "9 AM–6 PM",
-  "fri": "9 AM–6 PM",
-  "sat": "9 AM–1 PM",
-  "sun": "Closed"
- },
- "hero_label": [
-  "Sample Town—",
-  "re-upholstery since 1990"
- ],
- "headline": "Give your old sofa a second life.",
- "headline_mark": "second life.",
- "tagline": "New fabric, leather or foam for sofas, chairs, cushions and headboards.",
- "swatch_caption": "Fabric, leather and PVC to choose from",
- "photos": [
-  {
-   "url": "https://images.pexels.com/photos/8135269/pexels-photo-8135269.jpeg?auto=compress&cs=tinysrgb&w=1200",
-   "alt": "Blue sofa with cushions"
+  "preview": true,
+  "design": "v2",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "slug": "sample-upholstery",
+  "trade": "upholstery",
+  "design_style": "upholster",
+  "name": "Stitch & Spring Upholstery",
+  "short_name": "Stitch & Spring",
+  "brand": "Stitch & Spring",
+  "category": "Upholstery",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 9000 0000",
+  "whatsapp_display": "9000 0000",
+  "email": "hello@example.com",
+  "rating": "4.8",
+  "review_count": 150,
+  "rating_source": "Google",
+  "address": "1 Sample Industrial Park, #01-01, Singapore 000001",
+  "short_address": "1 Sample Industrial Park, #01-01",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "9 AM–6 PM",
+    "tue": "9 AM–6 PM",
+    "wed": "9 AM–6 PM",
+    "thu": "9 AM–6 PM",
+    "fri": "9 AM–6 PM",
+    "sat": "9 AM–1 PM",
+    "sun": "Closed"
   },
-  {
-   "url": "https://images.pexels.com/photos/36585042/pexels-photo-36585042.jpeg?auto=compress&cs=tinysrgb&w=1200",
-   "alt": "Leather and fabric sofa corner with stitching"
-  }
- ],
- "pick_title": "What needs redoing?",
- "objects": [
-  {
-   "name": "Sofas",
-   "art": "sofa",
-   "message": "I would like to re-upholster my sofa."
-  },
-  {
-   "name": "Dining chairs",
-   "art": "chair",
-   "message": "I would like to redo my dining chairs."
-  },
-  {
-   "name": "Cushions",
-   "art": "cushion",
-   "message": "I need new cushions or covers."
-  },
-  {
-   "name": "Headboards",
-   "art": "headboard",
-   "message": "I would like a headboard made or redone."
-  },
-  {
-   "name": "Bay window seats",
-   "art": "bench",
-   "message": "I need a bay window cushion."
-  },
-  {
-   "name": "Curtains",
-   "art": "curtain",
-   "message": "I would like new curtains."
-  }
- ],
- "services_title": "What we do",
- "service_cards": [
-  {
-   "title": "Re-upholstery",
-   "text": "New fabric, leather or PVC on the frame you already love."
-  },
-  {
-   "title": "Foam and springs",
-   "text": "Seats that sag get new foam and support."
-  },
-  {
-   "title": "Made to measure",
-   "text": "Cushions, headboards and bay window seats cut to fit."
-  }
- ],
- "quote_card": {
-  "title": "Send a photo for a price",
-  "items": [
-   "A photo of the piece",
-   "Its size",
-   "The material you like"
+  "hero_label": [
+    "Sample Town—",
+    "re-upholstery since 1990"
   ],
-  "button": "WhatsApp a photo"
- },
- "prices_title": "Prices",
- "prices_intro": "Every piece is different, so we quote from a photo.",
- "steps_title": "How a job goes",
- "steps": [
-  {
-   "when": "Today",
-   "title": "Send a photo",
-   "text": "WhatsApp us the piece and its size."
+  "headline": "Give your old sofa a second life.",
+  "headline_mark": "second life.",
+  "tagline": "New fabric, leather or foam for sofas, chairs, cushions and headboards.",
+  "swatch_caption": "Fabric, leather and PVC to choose from",
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/8135269/pexels-photo-8135269.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Blue sofa with cushions"
+    },
+    {
+      "url": "https://images.pexels.com/photos/7166930/pexels-photo-7166930.jpeg?auto=compress&cs=tinysrgb&w=1200",
+      "alt": "Brown tufted couch"
+    }
+  ],
+  "pick_title": "What needs redoing?",
+  "objects": [
+    {
+      "name": "Sofas",
+      "art": "sofa",
+      "message": "I would like to re-upholster my sofa."
+    },
+    {
+      "name": "Dining chairs",
+      "art": "chair",
+      "message": "I would like to redo my dining chairs."
+    },
+    {
+      "name": "Cushions",
+      "art": "cushion",
+      "message": "I need new cushions or covers."
+    },
+    {
+      "name": "Headboards",
+      "art": "headboard",
+      "message": "I would like a headboard made or redone."
+    },
+    {
+      "name": "Bay window seats",
+      "art": "bench",
+      "message": "I need a bay window cushion."
+    },
+    {
+      "name": "Curtains",
+      "art": "curtain",
+      "message": "I would like new curtains."
+    }
+  ],
+  "services_title": "What we do",
+  "service_cards": [
+    {
+      "title": "Re-upholstery",
+      "text": "New fabric, leather or PVC on the frame you already love."
+    },
+    {
+      "title": "Foam and springs",
+      "text": "Seats that sag get new foam and support."
+    },
+    {
+      "title": "Made to measure",
+      "text": "Cushions, headboards and bay window seats cut to fit."
+    }
+  ],
+  "quote_card": {
+    "title": "Send a photo for a price",
+    "items": [
+      "A photo of the piece",
+      "Its size",
+      "The material you like"
+    ],
+    "button": "WhatsApp a photo"
   },
-  {
-   "when": "Next",
-   "title": "Pick a material",
-   "text": "We bring samples or you visit the workshop."
-  },
-  {
-   "when": "Then",
-   "title": "We collect and redo it",
-   "text": "We tell you the day it comes back."
-  }
- ],
- "reviews": [
-  {
-   "author": "Grace K.",
-   "stars": 5,
-   "text": "Our ten-year-old sofa looks new again."
-  },
-  {
-   "author": "Hafiz M.",
-   "stars": 5,
-   "text": "Six dining chairs redone in a week."
-  },
-  {
-   "author": "Wen J.",
-   "stars": 5,
-   "text": "Good advice on fabric and a fair price."
-  }
- ]
+  "prices_title": "Prices",
+  "prices_intro": "Every piece is different, so we quote from a photo.",
+  "steps_title": "How a job goes",
+  "steps": [
+    {
+      "when": "Today",
+      "title": "Send a photo",
+      "text": "WhatsApp us the piece and its size."
+    },
+    {
+      "when": "Next",
+      "title": "Pick a material",
+      "text": "We bring samples or you visit the workshop."
+    },
+    {
+      "when": "Then",
+      "title": "We collect and redo it",
+      "text": "We tell you the day it comes back."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Grace K.",
+      "stars": 5,
+      "text": "Our ten-year-old sofa looks new again."
+    },
+    {
+      "author": "Hafiz M.",
+      "stars": 5,
+      "text": "Six dining chairs redone in a week."
+    },
+    {
+      "author": "Wen J.",
+      "stars": 5,
+      "text": "Good advice on fabric and a fair price."
+    }
+  ]
 }
