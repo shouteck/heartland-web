@@ -1,172 +1,172 @@
 {
- "preview": true,
- "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
- "phone": "+65 6000 0000",
- "phone_display": "6000 0000",
- "whatsapp": "+65 8000 0000",
- "whatsapp_display": "8000 0000",
- "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "174",
- "rating_source": "Google",
- "address": "10 Sample Road, #01-01, Singapore 000000",
- "map_query": "Singapore",
- "hours": {
-  "mon": "9 AM–6 PM",
-  "tue": "9 AM–6 PM",
-  "wed": "9 AM–6 PM",
-  "thu": "9 AM–6 PM",
-  "fri": "9 AM–6 PM",
-  "sat": "9 AM–6 PM",
-  "sun": "Closed"
- },
- "slug": "sample-pest",
- "trade": "pest",
- "name": "Sample Pest Co",
- "short_name": "Sample Pest",
- "brand": "Sample Pest Co",
- "brand_sub": "Pest control · Sample",
- "main": "call",
- "category": "Pest control",
- "hero_kicker": "Pest control in Singapore",
- "headline": "Pests out. Peace back in.",
- "tagline": "Cockroaches, termites, bed bugs, ants and rats in homes, condos and offices. Tell us what you're seeing and we'll suggest the treatment.",
- "problems": [
-  {
-   "name": "Cockroaches",
-   "icon": "roach",
-   "message": "I have cockroaches."
+  "preview": true,
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 8000 0000",
+  "whatsapp_display": "8000 0000",
+  "email": "hello@example.com",
+  "rating": "4.8",
+  "review_count": "174",
+  "rating_source": "Google",
+  "address": "10 Sample Road, #01-01, Singapore 000000",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "9 AM–6 PM",
+    "tue": "9 AM–6 PM",
+    "wed": "9 AM–6 PM",
+    "thu": "9 AM–6 PM",
+    "fri": "9 AM–6 PM",
+    "sat": "9 AM–6 PM",
+    "sun": "Closed"
   },
-  {
-   "name": "Termites",
-   "icon": "termite",
-   "message": "I think I have termites."
-  },
-  {
-   "name": "Rats",
-   "icon": "rat",
-   "message": "I have rats."
-  },
-  {
-   "name": "Bed bugs",
-   "icon": "bedbug",
-   "message": "I think I have bed bugs."
-  },
-  {
-   "name": "Ants",
-   "icon": "ant",
-   "message": "I have ants."
-  },
-  {
-   "name": "Mosquitoes",
-   "icon": "mosquito",
-   "message": "I have mosquitoes."
-  }
- ],
- "pick_title": "What's your pest problem?",
- "steps": [
-  {
-   "icon": "search",
-   "title": "Inspect",
-   "text": "We find where they come from."
-  },
-  {
-   "icon": "spray",
-   "title": "Treat",
-   "text": "We treat the areas that need it."
-  },
-  {
-   "icon": "calendar",
-   "title": "Follow up",
-   "text": "We come back to check it worked."
-  }
- ],
- "checklist": {
-  "title": "What we check",
-  "intro": "An inspection covers inside and outside your home.",
-  "groups": [
-   {
-    "title": "Inside your home",
-    "icon": "home",
-    "items": [
-     "Kitchen and cabinets",
-     "Bathrooms and drains",
-     "Behind appliances"
+  "slug": "sample-pest",
+  "trade": "pest",
+  "name": "Sample Pest Co",
+  "short_name": "Sample Pest",
+  "brand": "Sample Pest Co",
+  "brand_sub": "Pest control · Sample",
+  "main": "call",
+  "category": "Pest control",
+  "hero_kicker": "Pest control in Singapore",
+  "headline": "Pests out. Peace back in.",
+  "tagline": "Cockroaches, termites, bed bugs, ants and rats in homes, condos and offices. Tell us what you're seeing and we'll suggest the treatment.",
+  "problems": [
+    {
+      "name": "Cockroaches",
+      "icon": "roach",
+      "message": "I have cockroaches."
+    },
+    {
+      "name": "Termites",
+      "icon": "termite",
+      "message": "I think I have termites."
+    },
+    {
+      "name": "Rats",
+      "icon": "rat",
+      "message": "I have rats."
+    },
+    {
+      "name": "Bed bugs",
+      "icon": "bedbug",
+      "message": "I think I have bed bugs."
+    },
+    {
+      "name": "Ants",
+      "icon": "ant",
+      "message": "I have ants."
+    },
+    {
+      "name": "Mosquitoes",
+      "icon": "mosquito",
+      "message": "I have mosquitoes."
+    }
+  ],
+  "pick_title": "What's your pest problem?",
+  "steps": [
+    {
+      "icon": "search",
+      "title": "Inspect",
+      "text": "We find where they come from."
+    },
+    {
+      "icon": "spray",
+      "title": "Treat",
+      "text": "We treat the areas that need it."
+    },
+    {
+      "icon": "calendar",
+      "title": "Follow up",
+      "text": "We come back to check it worked."
+    }
+  ],
+  "checklist": {
+    "title": "What we check",
+    "intro": "An inspection covers inside and outside your home.",
+    "groups": [
+      {
+        "title": "Inside your home",
+        "icon": "home",
+        "items": [
+          "Kitchen and cabinets",
+          "Bathrooms and drains",
+          "Behind appliances"
+        ]
+      },
+      {
+        "title": "Outside your home",
+        "icon": "germ",
+        "items": [
+          "Corridor and doorways",
+          "Bin chutes and gaps",
+          "Planters and drains"
+        ]
+      }
     ]
-   },
-   {
-    "title": "Outside your home",
-    "icon": "building",
-    "items": [
-     "Corridor and doorways",
-     "Bin chutes and gaps",
-     "Planters and drains"
-    ]
-   }
+  },
+  "service_cards": [
+    {
+      "icon": "home",
+      "title": "Homes",
+      "text": "HDB, condo and landed."
+    },
+    {
+      "icon": "estate",
+      "title": "Condos and estates",
+      "text": "Common areas for management committees."
+    },
+    {
+      "icon": "office",
+      "title": "Offices",
+      "text": "After-hours treatment."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Is the treatment safe for kids and pets?",
+      "a": "We tell you what we use and how long to keep everyone out of the room before we start."
+    },
+    {
+      "q": "How many visits will I need?",
+      "a": "It depends on the pest. We tell you after the first inspection."
+    },
+    {
+      "q": "Do you treat offices and shops?",
+      "a": "Yes, after hours if that suits you better."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Melissa K.",
+      "stars": 5,
+      "text": "Cockroaches in the kitchen were gone within the week. They explained what they sprayed and where."
+    },
+    {
+      "author": "Ahmad S.",
+      "stars": 5,
+      "text": "Came for termites on the door frame. Showed me the trail and came back to check two weeks later."
+    },
+    {
+      "author": "Daniel L.",
+      "stars": 5,
+      "text": "Quick reply on WhatsApp, on time, and safe around our cat."
+    }
+  ],
+  "design": "v2",
+  "headline_mark": "Pests out.",
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Pest control technician spraying"
+    },
+    {
+      "url": "https://images.pexels.com/photos/32055757/pexels-photo-32055757.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Technician treating a home for pests"
+    },
+    {
+      "url": "https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Pest control treatment in progress"
+    }
   ]
- },
- "service_cards": [
-  {
-   "icon": "home",
-   "title": "Homes",
-   "text": "HDB, condo and landed."
-  },
-  {
-   "icon": "building",
-   "title": "Condos and estates",
-   "text": "Common areas for management committees."
-  },
-  {
-   "icon": "shield",
-   "title": "Offices",
-   "text": "After-hours treatment."
-  }
- ],
- "faq": [
-  {
-   "q": "Is the treatment safe for kids and pets?",
-   "a": "We tell you what we use and how long to keep everyone out of the room before we start."
-  },
-  {
-   "q": "How many visits will I need?",
-   "a": "It depends on the pest. We tell you after the first inspection."
-  },
-  {
-   "q": "Do you treat offices and shops?",
-   "a": "Yes, after hours if that suits you better."
-  }
- ],
- "reviews": [
-  {
-   "author": "Melissa K.",
-   "stars": 5,
-   "text": "Cockroaches in the kitchen were gone within the week. They explained what they sprayed and where."
-  },
-  {
-   "author": "Ahmad S.",
-   "stars": 5,
-   "text": "Came for termites on the door frame. Showed me the trail and came back to check two weeks later."
-  },
-  {
-   "author": "Daniel L.",
-   "stars": 5,
-   "text": "Quick reply on WhatsApp, on time, and safe around our cat."
-  }
- ],
- "design": "v2",
- "headline_mark": "Pests out.",
- "photos": [
-  {
-   "url": "https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "Pest control technician spraying"
-  },
-  {
-   "url": "https://images.pexels.com/photos/32055757/pexels-photo-32055757.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "Technician treating a home for pests"
-  },
-  {
-   "url": "https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "Pest control treatment in progress"
-  }
- ]
 }

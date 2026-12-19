@@ -66,8 +66,7 @@ section{position:relative}
 .head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
 .grid a{text-decoration:none}.contact .btns{margin:22px 0 6px}.lead-p{font-size:18px;opacity:.85}
-.ic svg,.ic .i3{width:100%;height:100%;object-fit:contain}
-.ic:has(.i3){padding:6px!important;overflow:visible}.ic .i3{filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transform:scale(1.15)}
+.ic svg{width:100%;height:100%}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
 .status::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
 .status.open::before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
@@ -115,13 +114,19 @@ section{position:relative}
 
 # Object-style 3D icons (Microsoft Fluent Emoji, MIT licence), copied to docs/assets/icons3d/.
 # Used where they suit the trade (home services); hair and food keep their own look.
-ICON3D = {"drain": "droplet", "drop": "droplet", "leak": "droplet", "heater": "fire", "tap": "potable_water", "toilet": "toilet",
-          "pipe": "wrench", "pump": "wrench", "bolt": "high_voltage", "chip": "electric_plug", "snow": "snowflake", "unit": "snowflake",
-          "smell": "wind_face", "noise": "hammer_and_wrench", "gauge": "thermometer", "calendar": "calendar", "plan": "calendar",
-          "sparkle": "sparkles", "window": "sparkles", "spray": "sparkles", "building": "house", "home": "house",
-          "termite": "ant", "ant": "ant", "roach": "cockroach", "rat": "rat", "mosquito": "mosquito", "bedbug": "bug", "bee": "bug",
-          "tick": "spider", "broom": "broom", "sofa": "couch_and_lamp", "bed": "bed", "box": "package", "piano": "package",
-          "truck": "delivery_truck", "trash": "wastebasket", "key": "key", "shield": "shield"}
+ICON3D = {"drain": "plunger", "plunger": "plunger", "drop": "droplet", "leak": "droplet", "heater": "shower", "shower": "shower",
+          "tap": "droplet", "toilet": "toilet", "bath": "bathtub", "pipe": "wrench", "wrench": "wrench", "pump": "gear",
+          "bolt": "high_voltage", "chip": "electric_plug", "light": "light_bulb", "fire": "fire",
+          "snow": "snowflake", "unit": "snowflake", "smell": "dashing_away", "noise": "speaker_high_volume", "gauge": "thermometer",
+          "install": "toolbox", "tools": "toolbox", "calendar": "calendar", "plan": "clipboard", "clipboard": "clipboard",
+          "sparkle": "sparkles", "spray": "bubbles", "soap": "soap", "sponge": "sponge", "bucket": "bucket", "window": "window",
+          "building": "office_building", "office": "office_building", "estate": "houses", "home": "house", "door": "door", "paint": "paintbrush",
+          "termite": "wood", "ant": "ant", "roach": "cockroach", "rat": "rat", "mosquito": "mosquito", "fly": "fly", "germ": "microbe",
+          "bedbug": "beetle", "bee": "bug", "trap": "mouse_trap", "broom": "broom", "sofa": "couch_and_lamp", "bed": "bed",
+          "box": "package", "piano": "musical_keyboard", "truck": "delivery_truck", "lorry": "articulated_lorry",
+          "trash": "wastebasket", "key": "key", "lock": "locked", "shield": "shield", "check": "check_mark_button",
+          "clock": "stopwatch", "money": "money_bag", "search": "magnifying_glass_tilted_left", "ladder": "ladder",
+          "chat": "speech_balloon", "phone": "mobile_phone", "star": "star"}
 ICON3D_DESIGNS = {"frost", "hazard", "bubble", "route", "hotline"}
 
 TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
@@ -137,10 +142,19 @@ def render_v2(shop, preview, H):
     use3d = shop.get("icon_style", "3d" if design in ICON3D_DESIGNS else "line") == "3d"
     base = shop.get("asset_base", "../assets/")
 
+    from phosphor_icons import PHOSPHOR
+
     def line_icon(key, width="1.6"):
-        if use3d and key in ICON3D:
-            return f'<img class="i3" src="{base}icons3d/{ICON3D[key]}.png" alt="" width="80" height="80" loading="lazy">'
+        # One icon family per page: 3D objects on home-service looks, Phosphor duotone elsewhere.
+        if use3d:
+            f = ICON3D.get(key, "check_mark_button")
+            return f'<img class="i3" src="{base}icons3d/{f}.png" alt="" width="96" height="96" decoding="async">'
+        if key in PHOSPHOR:
+            return f'<svg viewBox="0 0 256 256" fill="currentColor" aria-hidden="true">{PHOSPHOR[key]}</svg>'
         return H.line_icon(key, width)
+
+    def ic(key, width="1.7"):
+        return f'<span class="ic{" obj" if use3d else ""}">{line_icon(key, width)}</span>'
     short = shop.get("short_name") or name
     wa_url, call_url, mail_url = H.contact_links(shop, "Hi {name}, I saw your website.")
     phone = shop.get("phone_display") or shop.get("phone", "")
@@ -204,14 +218,16 @@ def render_v2(shop, preview, H):
         if rating:
             out.append(f'<span class="chip chip-rate"><b>{esc(rating)}</b><i>{stars}</i><small>{esc(rline)}</small></span>')
         for t in shop.get("trust", [])[:2]:
-            out.append(f'<span class="chip"><b>{esc(t["title"])}</b><small>{esc(t.get("text", ""))}</small></span>')
+            ico = (f'<img class="chip-i" src="{base}icons3d/{ICON3D.get(t["icon"], "check_mark_button")}.png" alt="" width="64" height="64">'
+                   if use3d and t.get("icon") else "")
+            out.append(f'<span class="chip{" has-i" if ico else ""}">{ico}<b>{esc(t["title"])}</b><small>{esc(t.get("text", ""))}</small></span>')
         return out
 
     def picker(cls="tiles"):
         items = shop.get("problems", [])
         if not items or not first:
             return ""
-        lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}"><span class="ic">{line_icon(p.get("icon", "drop"), "1.7")}</span>'
+        lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}">{ic(p.get("icon", "drop"))}'
                       f'<span class="t">{esc(p["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for p in items[:8])
         note = shop.get("pick_note") or ("Tap one and WhatsApp opens with your message ready." if wa_url else "Tap one to get in touch.")
         return (f'<section class="sec pick" id="pick"><div class="wrap"><div class="head2"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2><p>{esc(note)}</p></div>'
@@ -221,7 +237,7 @@ def render_v2(shop, preview, H):
         cards = shop.get("service_cards", [])
         if not cards:
             return ""
-        lis = "".join(f'<li class="svc-card"><span class="ic">{line_icon(c.get("icon", "drop"), "1.7")}</span><h3>{esc(c["title"])}</h3>'
+        lis = "".join(f'<li class="svc-card">{ic(c.get("icon", "drop"))}<h3>{esc(c["title"])}</h3>'
                       + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
                       + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "") + "</li>" for c in cards)
         intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else ""
@@ -244,7 +260,7 @@ def render_v2(shop, preview, H):
         c = shop.get("checklist")
         if not c or not c.get("groups"):
             return ""
-        cards = "".join('<li class="chk">' + (f'<span class="ic">{line_icon(g["icon"], "1.7")}</span>' if g.get("icon") else "")
+        cards = "".join('<li class="chk">' + (ic(g["icon"]) if g.get("icon") else "")
                         + f'<h3>{esc(g["title"])}</h3><ul class="checks">' + "".join(f"<li>{TICK}<span>{esc(i)}</span></li>" for i in g.get("items", []))
                         + "</ul></li>" for g in c["groups"])
         intro = f'<p>{esc(c["intro"])}</p>' if c.get("intro") else ""
@@ -441,7 +457,7 @@ def render_v2(shop, preview, H):
 <title>{title}</title><meta name="description" content="{esc(shop.get("description") or shop.get("tagline") or name)}">{robots}
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?{FONTS[design]}&display=swap" rel="stylesheet">
-<style>{BASE_CSS}{THEMES[design]}</style></head>
+<style>{BASE_CSS}{THEMES[design]}{OBJ_CSS if use3d else ''}</style></head>
 <body class="d-{design}">{banner}
 <header class="top"><div class="wrap"><a class="brand" href="#">{esc(shop.get("brand") or name)}</a><nav aria-label="Sections">{"".join(nav)}</nav>{pill}</div></header>
 <main>{hero}{"".join(order)}{contact}</main>
@@ -458,6 +474,19 @@ def photostrip(ps, img, cls=""):
     figs = "".join(f'<figure>{img(p, "", True)}</figure>' for p in ps)
     return f'<section class="strip {cls}" aria-label="Photos"><div class="wrap"><div class="strip-in" style="--n:{len(ps)}">{figs}</div></div></section>'
 
+
+
+# 3D object icons, presented the Airbnb way: free-standing, same size, soft ground shadow. Overrides theme circles.
+OBJ_CSS = r"""
+.ic.obj{background:none!important;padding:0!important;border:0!important;border-radius:0!important;box-shadow:none!important;width:var(--obj,64px)!important;height:var(--obj,64px)!important;position:relative;flex:none;display:block}
+.ic.obj .i3{position:relative;z-index:1;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 8px 10px rgba(0,0,0,.16))}
+.ic.obj::after{content:"";position:absolute;left:16%;right:16%;bottom:-5px;height:9px;border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.2),rgba(0,0,0,0))}
+.tiles .ic.obj,.stickers .ic.obj,.chunky .ic.obj{--obj:56px}.round .ic.obj{--obj:76px;margin:0 auto 6px}
+.svc-card .ic.obj{--obj:76px;margin-bottom:22px}.chk .ic.obj{--obj:60px;margin-bottom:16px}
+a:hover .ic.obj .i3{transform:translateY(-3px) rotate(-4deg);transition:transform .25s}
+.chip.has-i{grid-template-columns:auto 1fr;column-gap:12px;align-items:center}.chip.has-i b,.chip.has-i small{grid-column:2}
+.chip .chip-i{grid-row:1/span 2;width:36px;height:36px;object-fit:contain;filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}
+"""
 
 THEMES = {
 # ---------------------------------------------------------------- aircon: Frost

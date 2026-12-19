@@ -1,132 +1,132 @@
 {
- "preview": true,
- "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
- "phone": "+65 6000 0000",
- "phone_display": "6000 0000",
- "whatsapp": "+65 8000 0000",
- "whatsapp_display": "8000 0000",
- "email": "hello@example.com",
- "rating": "4.9",
- "review_count": "152",
- "rating_source": "Google",
- "address": "10 Sample Road, #01-01, Singapore 000000",
- "map_query": "Singapore",
- "hours": {
-  "mon": "9 AM–6 PM",
-  "tue": "9 AM–6 PM",
-  "wed": "9 AM–6 PM",
-  "thu": "9 AM–6 PM",
-  "fri": "9 AM–6 PM",
-  "sat": "9 AM–6 PM",
-  "sun": "Closed"
- },
- "slug": "sample-plumbing",
- "trade": "plumbing",
- "name": "Sample Plumbing Co",
- "short_name": "Sample Plumbing",
- "brand": "Sample Plumbing Co",
- "brand_sub": "Plumber · Sample",
- "category": "Plumbing",
- "hero_kicker": "Plumber in Singapore",
- "headline": "Leak? Choke? Call now.",
- "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
- "pay_box": {
-  "title": "What you pay for",
-  "intro": "Sample: filled only from the shop's own price page.",
-  "included": [
-   "Checking the problem",
-   "Labour for the repair",
-   "Clean-up after"
-  ],
-  "extra": [
-   "Parts and materials",
-   "Work outside normal hours"
-  ],
-  "never": [
-   "Travel time",
-   "Parking"
-  ],
-  "note": "Sample text."
- },
- "checklist": {
-  "title": "Signs of a blocked drain",
-  "groups": [
-   {
-    "title": "Watch for",
-    "icon": "drain",
-    "items": [
-     "Water draining slowly",
-     "Gurgling sounds",
-     "Bad smell from the drain",
-     "Water coming back up"
+  "preview": true,
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 8000 0000",
+  "whatsapp_display": "8000 0000",
+  "email": "hello@example.com",
+  "rating": "4.9",
+  "review_count": "152",
+  "rating_source": "Google",
+  "address": "10 Sample Road, #01-01, Singapore 000000",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "9 AM–6 PM",
+    "tue": "9 AM–6 PM",
+    "wed": "9 AM–6 PM",
+    "thu": "9 AM–6 PM",
+    "fri": "9 AM–6 PM",
+    "sat": "9 AM–6 PM",
+    "sun": "Closed"
+  },
+  "slug": "sample-plumbing",
+  "trade": "plumbing",
+  "name": "Sample Plumbing Co",
+  "short_name": "Sample Plumbing",
+  "brand": "Sample Plumbing Co",
+  "brand_sub": "Plumber · Sample",
+  "category": "Plumbing",
+  "hero_kicker": "Plumber in Singapore",
+  "headline": "Leak? Choke? Call now.",
+  "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
+  "pay_box": {
+    "title": "What you pay for",
+    "intro": "Sample: filled only from the shop's own price page.",
+    "included": [
+      "Checking the problem",
+      "Labour for the repair",
+      "Clean-up after"
+    ],
+    "extra": [
+      "Parts and materials",
+      "Work outside normal hours"
+    ],
+    "never": [
+      "Travel time",
+      "Parking"
+    ],
+    "note": "Sample text."
+  },
+  "checklist": {
+    "title": "Signs of a blocked drain",
+    "groups": [
+      {
+        "title": "Watch for",
+        "icon": "search",
+        "items": [
+          "Water draining slowly",
+          "Gurgling sounds",
+          "Bad smell from the drain",
+          "Water coming back up"
+        ]
+      }
     ]
-   }
-  ]
- },
- "faq": [
-  {
-   "q": "Do you charge to come and look?",
-   "a": "We tell you any call-out fee on the phone before we come."
   },
-  {
-   "q": "Can you come today?",
-   "a": "Call us. Same-day visits depend on where you are and how busy we are."
-  },
-  {
-   "q": "Do you replace water heaters?",
-   "a": "Yes, storage and instant heaters, with the old one taken away."
-  }
- ],
- "reviews": [
-  {
-   "author": "Benjamin H.",
-   "stars": 5,
-   "text": "Toilet choked at 9pm. They picked up, came within the hour and cleared it."
-  },
-  {
-   "author": "Siti N.",
-   "stars": 5,
-   "text": "Told me the price before touching anything. Water heater swapped the same day."
-  },
-  {
-   "author": "Marcus Y.",
-   "stars": 5,
-   "text": "Found the hidden leak behind the kitchen cabinet that two others missed."
-  }
- ],
- "design": "v2",
- "headline_mark": "Call now.",
- "photos": [
-  {
-   "url": "https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "Plumber fixing pipes under a sink"
-  },
-  {
-   "url": "https://images.pexels.com/photos/6471911/pexels-photo-6471911.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "Plumber at work"
-  }
- ],
- "problems": [
-  {
-   "name": "Choked toilet",
-   "icon": "toilet",
-   "message": "my toilet is choked."
-  },
-  {
-   "name": "Leaking pipe",
-   "icon": "pipe",
-   "message": "I have a leaking pipe."
-  },
-  {
-   "name": "Water heater",
-   "icon": "heater",
-   "message": "my water heater is not working."
-  },
-  {
-   "name": "Dripping tap",
-   "icon": "tap",
-   "message": "my tap keeps dripping."
-  }
- ],
- "pick_title": "What's wrong?"
+  "faq": [
+    {
+      "q": "Do you charge to come and look?",
+      "a": "We tell you any call-out fee on the phone before we come."
+    },
+    {
+      "q": "Can you come today?",
+      "a": "Call us. Same-day visits depend on where you are and how busy we are."
+    },
+    {
+      "q": "Do you replace water heaters?",
+      "a": "Yes, storage and instant heaters, with the old one taken away."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Benjamin H.",
+      "stars": 5,
+      "text": "Toilet choked at 9pm. They picked up, came within the hour and cleared it."
+    },
+    {
+      "author": "Siti N.",
+      "stars": 5,
+      "text": "Told me the price before touching anything. Water heater swapped the same day."
+    },
+    {
+      "author": "Marcus Y.",
+      "stars": 5,
+      "text": "Found the hidden leak behind the kitchen cabinet that two others missed."
+    }
+  ],
+  "design": "v2",
+  "headline_mark": "Call now.",
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Plumber fixing pipes under a sink"
+    },
+    {
+      "url": "https://images.pexels.com/photos/6471911/pexels-photo-6471911.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Plumber at work"
+    }
+  ],
+  "problems": [
+    {
+      "name": "Choked toilet",
+      "icon": "toilet",
+      "message": "my toilet is choked."
+    },
+    {
+      "name": "Leaking pipe",
+      "icon": "pipe",
+      "message": "I have a leaking pipe."
+    },
+    {
+      "name": "Water heater",
+      "icon": "heater",
+      "message": "my water heater is not working."
+    },
+    {
+      "name": "Dripping tap",
+      "icon": "tap",
+      "message": "my tap keeps dripping."
+    }
+  ],
+  "pick_title": "What's wrong?"
 }
