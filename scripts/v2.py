@@ -637,7 +637,7 @@ def render_v2(shop, preview, H):
                 f'<path d="M60 120c40-70 150-96 230-52s104 160 54 236-176 92-244 30"/><path d="M30 230c-6-90 64-176 164-190M350 150c34 80 10 176-64 220"/><path d="M110 370c50 24 120 22 170-6"/></g></svg>'
                 f'<figure class="gr-blob">{img(ph(0), "", True)}</figure>{card_html}{sticker}</div></div></section>')
         paws = '<div class="pb-paws" aria-hidden="true">' + "".join('<svg viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><circle cx="9" cy="15" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="24" cy="9" r="4"/><circle cx="31" cy="15" r="4"/></svg>' for _ in range(5)) + "</div>"
-        menu = price_band("groom", paws, '<span class="pb-bow" aria-hidden="true"></span><span class="pb-tag">Menu</span>', 0, "The grooming menu")
+        menu = price_band("groom", paws, '<span class="pb-bow" aria-hidden="true"><svg viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><circle cx="9" cy="15" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="24" cy="9" r="4"/><circle cx="31" cy="15" r="4"/></svg></span><span class="pb-tag">Menu</span>', 1, "The grooming menu")
         order = [menu, picker("ptiles"), checklist(), steps(), reviews(), faq()]
     elif design == "atelier":
         # Refs: PDA Architecture (name split across a full-bleed photo, a statement band under it, two colours),
@@ -1419,7 +1419,7 @@ h1 mark,h2 mark{color:var(--co);font-style:italic;background:none}
 .pb-paws svg:nth-child(odd){transform:rotate(-18deg) translateY(10px)}.pb-paws svg:nth-child(even){transform:rotate(14deg)}
 .pb-groom .pb-card{background:#fff;padding:clamp(28px,3.6vw,46px);border-radius:34px;box-shadow:0 26px 50px rgba(0,0,0,.25)}
 .pb-bow{position:absolute;right:-18px;top:-18px;width:86px;height:86px;border-radius:50%;background:var(--pink);box-shadow:0 10px 20px rgba(0,0,0,.18)}
-.pb-bow::after{content:"";position:absolute;inset:22px;border-radius:50%;border:4px dashed #fff}
+.pb-bow{display:grid;place-items:center;transform:rotate(12deg)}.pb-bow svg{width:46px;height:46px;fill:#fff}
 .pb-groom .pb-tag{position:absolute;left:clamp(28px,3.6vw,46px);top:-14px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
 .pb-groom .pb-tables{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.pb-groom .pb-t{background:var(--paper);border-radius:20px;padding:18px}
 """,
