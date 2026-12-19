@@ -620,7 +620,9 @@ HX_CSS = """
 .hx-card .ic svg{width:22px;height:22px}
 .hx-ticks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
 .hx-ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink,#1b1b1b)}
-.hx-ticks svg{width:18px;height:18px;margin-top:2px;color:var(--accent,var(--yolk,#f4b400))}
+.hx-ticks svg{width:18px;height:18px;margin-top:2px;color:var(--deep,var(--jade,#0d3a30))}
+.hx-grid.one{max-width:760px}
+.hx-grid.one .hx-ticks{grid-template-columns:1fr 1fr;column-gap:28px}
 .hx-pay .in svg{color:#1f8a4c}.hx-pay .maybe svg{color:#b7791f}.hx-pay .never svg{color:#9aa0a6}
 .hx-note{margin:18px 0 0;font-size:14px;color:var(--muted,#5f6368)}
 .hx-team .av{width:56px;height:56px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;
@@ -653,7 +655,7 @@ HX_CSS = """
 @media (max-width:860px){.hx-steps ol{grid-template-columns:1fr}.hx-steps li::after{display:none}}
 .hx-book{margin-left:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;
  background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30));white-space:nowrap}
-@media (max-width:860px){.hx-grid{grid-template-columns:1fr}}
+@media (max-width:860px){.hx-grid{grid-template-columns:1fr}.hx-grid.one .hx-ticks{grid-template-columns:1fr}}
 """
 
 HX_TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
@@ -681,7 +683,7 @@ def extras(shop):
             + f'<h3>{esc(g["title"])}</h3>{_hx_ticks(g.get("items", []))}</li>' for g in groups)
         note = f'<p class="hx-note">{esc(c["note"])}</p>' if c.get("note") else ""
         mid.append(f'<section class="hx hx-check" id="included"><div class="wrap">{_hx_head(c.get("title", "What it includes"), c.get("intro"))}'
-                   f'<ul class="hx-grid" style="--n:{min(len(groups), 4)}">{cards}</ul>{note}</div></section>')
+                   f'<ul class="hx-grid{" one" if len(groups) == 1 else ""}" style="--n:{min(len(groups), 4)}">{cards}</ul>{note}</div></section>')
     pb = shop.get("pay_box")
     if pb:
         cols = [("in", pb.get("included_title", "What the price covers"), pb.get("included", []), HX_TICK),
