@@ -464,13 +464,11 @@ def render_v2(shop, preview, H):
                     f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
             order = [picker("ptiles"), signs() or checklist(), paybox(), reviews(), faq()]
         else:
-            thumbs = [p for p in shop.get("problems", []) if p.get("photo")][:3]
-            th = "".join(f'<li class="th"><a href="{esc(chat(p.get("message", "")))}">{img(p["photo"])}<b>{esc(p["name"])}</b><small>Tap to WhatsApp</small></a></li>' for p in thumbs)
-            dial = (f'<div class="dial" aria-hidden="true"><span class="ring"></span><span class="read"><small>{esc(shop.get("dial_from", "31°"))} →</small>'
-                    f'<b>{esc(shop.get("dial_to", "18°"))}</b><em>{esc(shop.get("dial_label", "Cool again"))}</em></span></div>')
-            hero = (f'<section class="hero hx hx-split"><div class="hx-field"><span class="glow g1"></span><div class="hx-in">{copy}</div>'
+            svc = [c.get("title") for c in shop.get("service_cards", [])][:3]
+            cap = ("<ul class=\"hx-cap\">" + "".join(f"<li>{esc(t)}</li>" for t in svc if t) + "</ul>") if svc else ""
+            hero = (f'<section class="hero hx hx-split"><div class="hx-field"><div class="hx-in">{copy}</div>'
                     f'<div class="hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></div>'
-                    f'<div class="hx-photo"><figure class="hx-bg">{img(ph(0), "", True)}</figure>{dial}<ul class="hx-thumbs">{th}</ul></div></section>')
+                    f'<div class="hx-photo"><figure class="hx-bg">{img(ph(0), "", True)}</figure>{cap}</div></section>')
             order = [picker("ptiles"), services("numbered"), checklist(), steps(), reviews(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
@@ -829,6 +827,23 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 @media (max-width:900px){.hero.hx-split{grid-template-columns:1fr;min-height:0}.hx-field{padding:56px clamp(18px,4vw,40px) 30px}.hx-photo{height:460px}
 .hx .dial{left:auto;right:18px;top:-70px;width:140px;height:140px}.hx .dial b{font-size:38px}.hx .dial em{font-size:9px;letter-spacing:.08em}.hx .dial small{font-size:11px}
 .hx-thumbs{grid-template-columns:1fr 1fr;left:14px;right:14px;bottom:14px}.hx-thumbs li:nth-child(n+3){display:none}}
+
+.hero.hx-split{background:#0a1628;color:#fff;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr)}
+.hero.hx-split .hx-field{background:linear-gradient(180deg,#0a1628 0%,#0d1d35 100%)}
+.hero.hx-split h1{color:#fff;font-weight:800;font-size:clamp(48px,5.4vw,84px);letter-spacing:-.04em;line-height:.95}
+.hero.hx-split h1 mark{background:none;-webkit-text-fill-color:#4d8dff;color:#4d8dff}
+.hero.hx-split .lede{color:#b8c4d6}
+.hero.hx-split .eyebrow{color:#8fb3ff}.hero.hx-split .eyebrow i{width:24px;height:2px;border-radius:0;background:#4d8dff;box-shadow:none}
+.hero.hx-split .btn-1{background:#2563ff;border-radius:8px;box-shadow:none}.hero.hx-split .btn-1:hover{background:#1d4fd6}
+.hero.hx-split .hx-link{color:#fff;border-bottom-color:#ffffff55}
+.hero.hx-split .hx-bar ol{border-top:1px solid #ffffff22}
+.hero.hx-split .hx-bar li>span{color:#4d8dff}.hero.hx-split .hx-bar b{color:#fff}.hero.hx-split .hx-bar small{color:#8e9bb0}.hero.hx-split .hx-bar b i{color:#f5b301}
+.hero.hx-split .hx-photo::after{background:linear-gradient(90deg,#0d1d35 0%,rgba(13,29,53,0) 22%),linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 40%)}
+.hero.hx-split .hx-photo .hx-bg img{filter:saturate(.85) contrast(1.05)}
+.hx-cap{position:absolute;left:32px;right:32px;bottom:30px;z-index:2;list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px 22px}
+.hx-cap li{color:#fff;font-size:14px;font-weight:600;letter-spacing:.02em;display:flex;align-items:center;gap:10px}
+.hx-cap li::before{content:"";width:6px;height:6px;background:#4d8dff}
+@media (max-width:900px){.hero.hx-split .hx-photo::after{background:linear-gradient(0deg,rgba(10,22,40,.85) 0%,rgba(10,22,40,0) 45%)}.hx-cap{left:18px;right:18px;bottom:18px}}
 """,
 "copper": r"""
 :root{--paper:#f6f2eb;--ink:#10302f;--line:rgba(16,48,47,.14);--head:"Schibsted Grotesk",sans-serif;--body:"Schibsted Grotesk",sans-serif;--teal:#0f3d3c;--teal2:#16524f;--cu:#c4602f;--cu2:#e8946a;--mint:#d7ebe5;--r:22px;--r-btn:999px;--a:#f3dccd}
