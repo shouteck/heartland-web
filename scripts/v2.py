@@ -52,6 +52,24 @@ DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "m
                    "framing": "framer", "upholstery": "upholster", "piano": "tuner"}
 
 BASE_CSS = r"""
+
+/* shared price band: prices over a dimmed photo of the trade, in a dressed card */
+.pb{position:relative;overflow:hidden;background:#151515;color:#fff}
+.pb-bg{position:absolute;inset:0;margin:0}.pb-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.pb-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(0,0,0,.86),rgba(0,0,0,.72) 45%,rgba(0,0,0,.35))}
+.pb-in{position:relative;display:grid;grid-template-columns:.85fr 1.15fr;gap:clamp(32px,6vw,90px);align-items:center}
+.pb-copy h2{margin:12px 0 16px;color:#fff}.pb-i{font-size:18px;opacity:.82;max-width:420px;margin:0}
+.pb-card{position:relative;color:var(--ink)}.pb-c{position:relative}
+.pb-h{font-family:var(--head);font-size:clamp(26px,2.6vw,34px);margin:0 0 10px;line-height:1.1}
+.pb-l{font-size:13px;letter-spacing:.12em;text-transform:uppercase;margin:0 0 6px;opacity:.75}
+.pb-ol{list-style:none;margin:0;padding:0}.pb-ol li{display:flex;align-items:baseline;gap:12px;padding:12px 0}
+.pb-ol .n{font-family:var(--head);font-weight:700;min-width:20px}.pb-ol b{font-weight:600;font-size:17px;white-space:nowrap}
+.pb-ol i{flex:1;border-bottom:1.5px solid currentColor;opacity:.25;transform:translateY(-3px)}
+.pb-tables{display:grid;gap:22px}.pb-t h3{font-family:var(--head);font-size:22px;margin:0 0 6px}
+.pb-t ul{list-style:none;margin:0;padding:0}.pb-t li{display:flex;align-items:baseline;gap:10px;padding:9px 0}
+.pb-t li i{flex:1;border-bottom:2px dotted currentColor;opacity:.3;transform:translateY(-4px)}.pb-t li b{font-family:var(--head);font-size:20px;white-space:nowrap}
+.pb-t .pn{font-size:13px;opacity:.6;margin:4px 0 0}.pb-c .btn{margin-top:24px}
+@media (max-width:900px){.pb-in{grid-template-columns:1fr}.pb-bg::after{background:rgba(0,0,0,.72)}.pb-ol b{white-space:normal}}
 *{box-sizing:border-box}html{scroll-behavior:smooth}
 body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
 img{display:block;max-width:100%}a{color:inherit}
@@ -339,6 +357,27 @@ def render_v2(shop, preview, H):
                    + (f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc(qc.get("button", main_label))}</a>' if first else "") + "</div>")
         return out
 
+    def price_band(kind, deco_copy="", deco_card="", photo_i=1, title_default="Prices"):
+        """Prices over a dimmed photo of the trade, in a card dressed for the trade (Dec 2026, after the piano round)."""
+        qc = shop.get("quote_card")
+        tables = shop.get("price_tables", [])
+        if not qc and not tables:
+            return ""
+        bg = photos[shop.get("prices_photo", min(photo_i, len(photos) - 1))] if photos else None
+        if tables:
+            inner = "".join(f'<div class="pb-t"><h3>{esc(t["title"])}</h3><ul>' + "".join(f'<li><span>{esc(r[0])}</span><i aria-hidden="true"></i><b>{esc(r[-1])}</b></li>' for r in t["rows"]) + "</ul>"
+                            + (f'<p class="pn">{esc(t["note"])}</p>' if t.get("note") else "") + "</div>" for t in tables[:3])
+            head = ""
+        else:
+            inner = ('<p class="pb-l">Tell us these and we will give you a price:</p><ol class="pb-ol">'
+                     + "".join(f'<li><span class="n">{n + 1}</span><b>{esc(t)}</b><i aria-hidden="true"></i></li>' for n, t in enumerate(qc.get("items", [])[:4])) + "</ol>")
+            head = f'<h3 class="pb-h">{esc(qc.get("title", "Ask for a price"))}</h3>'
+        btn = f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc((qc or {}).get("button", main_label))}</a>' if first else ""
+        intro = f'<p class="pb-i">{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else ""
+        return (f'<section class="sec pb pb-{kind}" id="prices"><figure class="pb-bg">{img(bg)}</figure><div class="wrap pb-in">'
+                f'<div class="pb-copy"><span class="eyebrow">Prices</span><h2>{esc(shop.get("prices_title") or title_default)}</h2>{intro}{deco_copy}</div>'
+                f'<div class="pb-card">{deco_card}<div class="pb-c">{head}<div class="pb-tables">{inner}</div>{btn}</div></div></div></section>')
+
     def checklist():
         c = shop.get("checklist")
         if not c or not c.get("groups"):
@@ -580,9 +619,8 @@ def render_v2(shop, preview, H):
                 f'<div class="wrap hx-in"><div class="hx-copy"><span class="eyebrow">[ {kicker} ]</span><h1>{headline}</h1><p class="lede">{tagline}</p>'
                 f'<div class="hx-cta">{main_btn}{call_link}</div></div></div>'
                 f'<div class="wrap hx-bar"><ol style="--n:{len(bar_items) + (1 if rating else 0)}">{bar_lis}</ol></div></section>')
-        pr = prices()
-        ledger = (f'<section class="sec ledger" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices, up front"))}</h2>'
-                  + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="ledger-grid">{pr}</div></div></section>') if pr else ""
+        ledger = price_band("garage", '<div class="pb-gauge" aria-hidden="true"><span></span></div>',
+                            '<span class="pb-clip" aria-hidden="true"></span><span class="pb-stripe" aria-hidden="true"></span><span class="pb-tag">Job card</span>', 1, "Prices, up front")
         order = [picker("ptiles"), ledger, services("index"), steps(), reviews(), faq()]
     elif design == "groom":
         # Refs: Yes Chef Studio (subject on a bold colour shape), Casa Momo (split name), Gladeye (photos overlapping type),
@@ -596,9 +634,8 @@ def render_v2(shop, preview, H):
                 f'<div class="gr-art"><span class="gr-shape" aria-hidden="true"></span><svg class="gr-swirl" viewBox="0 0 400 400" aria-hidden="true"><g fill="none" stroke="currentColor" stroke-width="12" stroke-linecap="round">'
                 f'<path d="M60 120c40-70 150-96 230-52s104 160 54 236-176 92-244 30"/><path d="M30 230c-6-90 64-176 164-190M350 150c34 80 10 176-64 220"/><path d="M110 370c50 24 120 22 170-6"/></g></svg>'
                 f'<figure class="gr-blob">{img(ph(0), "", True)}</figure>{card_html}{sticker}</div></div></section>')
-        pr = prices()
-        menu = (f'<section class="sec gr-menu" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "The grooming menu"))}</h2>'
-                + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="gr-cards">{pr}</div></div></section>') if pr else ""
+        paws = '<div class="pb-paws" aria-hidden="true">' + "".join('<svg viewBox="0 0 40 40"><ellipse cx="20" cy="27" rx="9" ry="7.5"/><circle cx="9" cy="15" r="4"/><circle cx="16" cy="9" r="4"/><circle cx="24" cy="9" r="4"/><circle cx="31" cy="15" r="4"/></svg>' for _ in range(5)) + "</div>"
+        menu = price_band("groom", paws, '<span class="pb-bow" aria-hidden="true"></span><span class="pb-tag">Menu</span>', 0, "The grooming menu")
         order = [menu, picker("ptiles"), checklist(), steps(), reviews(), faq()]
     elif design == "atelier":
         # Refs: PDA Architecture (name split across a full-bleed photo, a statement band under it, two colours),
@@ -613,9 +650,8 @@ def render_v2(shop, preview, H):
                 f'<span class="at-k">{kicker}</span><div class="at-name" aria-hidden="true">{name_html}</div></section>'
                 f'<section class="at-band"><div class="wrap at-band-in">{thumb_html}<div class="at-copy"><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p><div class="at-cta">{main_btn}{call_link}</div>{at_rate}</div></div></section>')
-        pr = prices()
-        ticket = (f'<section class="sec at-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
-                  + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="at-ticket">{pr}</div></div></section>') if pr else ""
+        ticket = price_band("atelier", '<div class="pb-tape" aria-hidden="true"></div>',
+                            '<span class="pb-hole" aria-hidden="true"></span><span class="pb-string" aria-hidden="true"></span>', 2)
         order = [services("index"), photostrip(photos[2:5] or photos[1:4], img, "at-strip"), ticket, steps(), reviews(), faq()]
     elif design == "cobbler":
         # Refs: Garcy Studio (tilted photo cards scattered like a moodboard around one centred line),
@@ -627,9 +663,8 @@ def render_v2(shop, preview, H):
         cb_rate = f'<p class="cb-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
         hero = (f'<section class="hero cb"><div class="cb-cards" aria-hidden="true">{cards}</div><div class="wrap cb-in"><div class="cb-copy">'
                 f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p><div class="cb-cta">{main_btn}{call_link}</div>{cb_rate}</div></div></section>')
-        pr = prices()
-        cbq = (f'<section class="sec cb-quote" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
-                 + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="cb-q">{pr}</div></div></section>') if pr else ""
+        cbq = price_band("cobbler", '<div class="pb-laces" aria-hidden="true"></div>',
+                         '<span class="pb-stub" aria-hidden="true"><b>Repair ticket</b><i></i></span>', 1)
         order = [picker("ptiles"), services(), cbq, steps(), reviews(), faq()]
     elif design == "framer":
         # Refs (Squarespace showcase): Little Ripper (facts in the header strip), Frankly Good Coffee (round stickers with
@@ -683,9 +718,9 @@ def render_v2(shop, preview, H):
                 f'<div class="up-cta">{main_btn}{call_link}</div>{up_rate}</div>'
                 f'<figure class="up-ph">{img(ph(0), "", True)}<div class="up-sw" aria-hidden="true"><div class="sw">{swatches}</div>{cap}</div></figure></section>'
                 + marquee([c["title"] for c in shop.get("service_cards", [])], "✳"))
-        pr = prices()
-        upp = (f'<section class="sec up-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
-               + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="up-q">{pr}</div></div></section>') if pr else ""
+        sws = "".join(f'<i class="s{i}"></i>' for i in range(5))
+        upp = price_band("upholster", f'<div class="pb-sw" aria-hidden="true">{sws}</div>',
+                         '<span class="pb-measure" aria-hidden="true"></span>', 1)
         order = [objects("What needs redoing?"), services(), upp, steps("tl"), reviews(), faq()]
     elif design == "tuner":
         # Refs (piano round, docs/references.md in the leads repo): Steinway (a full-bleed photo of a piano in a room),
@@ -1317,6 +1352,18 @@ h1,h2,h3{text-transform:uppercase;font-weight:800;letter-spacing:-.01em}h2{font-
 @media (max-width:900px){.gx{min-height:0}.gx-slab{width:44%;opacity:.85}.hx.gx .hx-shade{background:linear-gradient(0deg,rgba(20,21,24,.97) 0%,rgba(20,21,24,.86) 55%,rgba(20,21,24,.4) 100%)}
 .hx.gx .hx-in{padding-top:200px}.gx-cap.c2{display:none}.steps-list{grid-template-columns:1fr}.svc.index .svc-card{grid-template-columns:1fr}.svc.index .svc-card::before{padding-top:0}}
 @media (max-width:560px){.hx.gx h1{font-size:clamp(54px,15vw,76px)}}
+
+/* prices: a clipboard job card in the workshop */
+.pb-garage .pb-bg img{filter:grayscale(.4)}.pb-garage .eyebrow{color:var(--sig)}
+.pb-gauge{margin-top:34px;width:180px;height:90px;border-radius:180px 180px 0 0;border:10px solid #ffffff2a;border-bottom:0;position:relative}
+.pb-gauge::before{content:"";position:absolute;inset:-10px;border-radius:180px 180px 0 0;border:10px solid transparent;border-top-color:var(--sig);border-left-color:var(--sig);border-bottom:0;transform:rotate(18deg);transform-origin:50% 100%}
+.pb-gauge span{position:absolute;left:50%;bottom:0;width:4px;height:70px;margin-left:-2px;background:#fff;transform-origin:50% 100%;transform:rotate(38deg);border-radius:2px}
+.pb-garage .pb-card{background:#f4f1ea;padding:58px clamp(24px,3.4vw,44px) clamp(24px,3vw,40px);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.55);font-family:var(--mono,ui-monospace,monospace)}
+.pb-clip{position:absolute;left:50%;top:-16px;width:150px;height:44px;margin-left:-75px;background:linear-gradient(#cfd2d6,#8d9196);border-radius:10px 10px 6px 6px;box-shadow:0 6px 10px rgba(0,0,0,.35)}
+.pb-clip::after{content:"";position:absolute;left:50%;top:9px;width:44px;height:14px;margin-left:-22px;border-radius:7px;background:#5c6066}
+.pb-stripe{position:absolute;left:0;right:0;bottom:0;height:12px;border-radius:0 0 6px 6px;background:repeating-linear-gradient(135deg,var(--sig) 0 14px,#161616 14px 28px)}
+.pb-garage .pb-tag{position:absolute;right:22px;top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;padding:4px 8px;opacity:.6}
+.pb-garage .pb-t h3{font-family:inherit;text-transform:uppercase;letter-spacing:.08em;font-size:15px}.pb-garage .pb-t li b{font-family:inherit;font-size:17px}
 """,
 "groom": r"""
 :root{--paper:#fbf6ec;--ink:#1d1b33;--line:rgba(29,27,51,.12);--head:"Fraunces",serif;--body:"DM Sans",sans-serif;--co:#2440c9;--sun:#ffd34d;--pink:#ff9cbc;--r:26px;--r-btn:999px}
@@ -1359,6 +1406,18 @@ h1 mark,h2 mark{color:var(--co);font-style:italic;background:none}
 .contact-sec{background:var(--paper)}.card-place{background:var(--co);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff2a}
 .foot{background:var(--ink);color:#fff}
 @media (max-width:900px){.gr-in{grid-template-columns:1fr;padding-bottom:70px}.gr-art{width:min(440px,92%);margin-top:10px}.gr-sticker{width:104px;height:104px;font-size:16px}.steps-list{grid-template-columns:1fr}}
+
+/* prices: a bright grooming menu with paw prints */
+.pb-groom{background:var(--co)}.pb-groom .pb-bg img{filter:saturate(1.1)}
+.pb-groom .pb-bg::after{background:linear-gradient(90deg,#2440c9 0%,#2440c9e0 48%,#2440c933)}
+.pb-groom .eyebrow{color:#fff;opacity:.9}.pb-groom .pb-i{opacity:.95}
+.pb-paws{display:flex;gap:10px;margin-top:30px}.pb-paws svg{width:40px;height:40px;fill:var(--sun);opacity:.95}
+.pb-paws svg:nth-child(odd){transform:rotate(-18deg) translateY(10px)}.pb-paws svg:nth-child(even){transform:rotate(14deg)}
+.pb-groom .pb-card{background:#fff;padding:clamp(28px,3.6vw,46px);border-radius:34px;box-shadow:0 26px 50px rgba(0,0,0,.25)}
+.pb-bow{position:absolute;right:-18px;top:-18px;width:86px;height:86px;border-radius:50%;background:var(--pink);box-shadow:0 10px 20px rgba(0,0,0,.18)}
+.pb-bow::after{content:"";position:absolute;inset:22px;border-radius:50%;border:4px dashed #fff}
+.pb-groom .pb-tag{position:absolute;left:clamp(28px,3.6vw,46px);top:-14px;background:var(--ink);color:#fff;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase;padding:6px 14px;border-radius:99px}
+.pb-groom .pb-tables{grid-template-columns:repeat(auto-fit,minmax(180px,1fr))}.pb-groom .pb-t{background:var(--paper);border-radius:20px;padding:18px}
 """,
 "atelier": r"""
 :root{--paper:#eceae5;--ink:#161616;--line:rgba(22,22,22,.14);--head:"Inter Tight",sans-serif;--body:"Inter Tight",sans-serif;--serif:"Instrument Serif",serif;--thread:#b8412c;--r:0px;--r-btn:999px}
@@ -1414,6 +1473,17 @@ h1 mark,h2 mark{font-family:var(--serif);font-weight:400;font-style:italic;lette
 @media (max-width:900px){.at{height:62vh;min-height:420px}.at-name{flex-wrap:wrap;justify-content:flex-start;gap:4px 16px;font-size:clamp(30px,9vw,44px)}
  .at-band-in{grid-template-columns:1fr}.at-thumb{display:none}.svc.index .svc-card{grid-template-columns:56px 1fr}.svc.index .svc-card::before{font-size:24px}
  .at-strip .strip-in{grid-template-columns:1fr 1fr}.at-strip figure:first-child{grid-column:1/-1}.steps-list{grid-template-columns:1fr}}
+
+/* prices: a garment tag on its string, over the cutting table */
+.pb-atelier .eyebrow{color:#e9d27a}.pb-atelier .pb-h,.pb-atelier .pb-t h3{font-family:var(--serif);font-weight:400;font-size:30px}.pb-atelier .pb-t li b{font-family:var(--serif);font-weight:400;font-size:22px}
+.pb-tape{margin-top:34px;height:30px;max-width:420px;border-radius:3px;background:#e9d27a;
+ background-image:repeating-linear-gradient(90deg,#3b2f1a 0 1px,transparent 1px 8px),repeating-linear-gradient(90deg,#3b2f1a 0 1.5px,transparent 1.5px 40px);
+ background-size:100% 9px,100% 16px;background-repeat:no-repeat;background-position:top left,top left;box-shadow:0 8px 16px rgba(0,0,0,.35);transform:rotate(-3deg)}
+.pb-atelier .pb-card{background:#f6f0e4;padding:clamp(40px,4.4vw,58px) clamp(26px,3.6vw,46px) clamp(26px,3vw,40px);
+ clip-path:polygon(14% 0,86% 0,100% 9%,100% 100%,0 100%,0 9%);box-shadow:0 30px 60px rgba(0,0,0,.5);filter:drop-shadow(0 24px 40px rgba(0,0,0,.45))}
+.pb-hole{position:absolute;left:50%;top:18px;width:18px;height:18px;margin-left:-9px;border-radius:50%;background:#1b1b1b;box-shadow:inset 0 0 0 4px var(--thread)}
+.pb-string{position:absolute;left:50%;top:-60px;width:2px;height:80px;background:var(--thread);transform:rotate(14deg);transform-origin:bottom}
+.pb-atelier .pb-c{border-top:1.5px dashed #00000033;padding-top:22px}
 """,
 "cobbler": r"""
 :root{--paper:#f3e9dc;--ink:#1f1712;--line:rgba(31,23,18,.14);--head:"DM Serif Display",serif;--body:"Manrope",sans-serif;--car:#d08a3e;--ox:#7a2e1f;--r:18px;--r-btn:999px}
@@ -1459,6 +1529,19 @@ h1 mark,h2 mark{font-style:italic;color:var(--car)}
  .cb-card{position:relative;left:auto!important;right:auto!important;top:auto!important;bottom:auto!important;width:42%!important;margin:0 -10px}
  .cb-card.c2,.cb-card.c3{display:none}.steps-list{grid-template-columns:1fr}}
 @media (max-width:900px){.cb{display:flex;flex-direction:column}.cb-in{order:1}.cb-cards{order:2}}
+
+/* prices: a repair ticket with a torn-off stub, over the workbench */
+.pb-cobbler .eyebrow{color:var(--car)}
+.pb-laces{margin-top:34px;width:220px;height:70px;background:
+ radial-gradient(circle at 10px 10px,#fff 5px,transparent 6px) 0 0/44px 70px repeat-x,
+ radial-gradient(circle at 10px 60px,#fff 5px,transparent 6px) 0 0/44px 70px repeat-x,
+ repeating-linear-gradient(60deg,transparent 0 18px,#d08a3e 18px 22px,transparent 22px 44px);opacity:.9}
+.pb-cobbler .pb-card{display:grid;grid-template-columns:auto 1fr;background:#f3ead8;border-radius:8px;box-shadow:0 30px 60px rgba(0,0,0,.5);overflow:hidden;
+ -webkit-mask:radial-gradient(circle 12px at 0 50%,#0000 98%,#000) left/51% 100% no-repeat,radial-gradient(circle 12px at 100% 50%,#0000 98%,#000) right/51% 100% no-repeat}
+.pb-stub{display:flex;flex-direction:column;align-items:center;justify-content:space-between;width:64px;padding:24px 0;background:var(--car);border-right:2px dashed #00000055}
+.pb-stub b{writing-mode:vertical-rl;transform:rotate(180deg);font-size:13px;letter-spacing:.2em;text-transform:uppercase}
+.pb-stub i{width:26px;height:26px;border-radius:50%;border:2px solid #0006}
+.pb-cobbler .pb-c{padding:clamp(26px,3.4vw,44px)}.pb-cobbler .pb-ol i{border-bottom-style:dashed}
 """,
 "framer": r"""
 :root{--paper:#f2ede4;--ink:#1d1a16;--line:rgba(29,26,22,.14);--head:"Fraunces",serif;--body:"Figtree",sans-serif;--oak:#9a6a3a;--sage:#56664c;--r:4px;--r-btn:999px}
@@ -1607,6 +1690,19 @@ h2 mark{background:none;color:var(--clay)}h1 mark{background:none;color:var(--mu
  .up-sw i{width:34px;height:34px}.obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}
  .steps-list{grid-template-columns:1fr}.steps.tl .steps-list::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--clay)}
  .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.facts-strip .wrap{font-size:13px;gap:6px 18px}}
+
+/* prices: a fabric swatch book with a tape measure, over the sofa */
+.pb-upholster .eyebrow{color:#d9a441}
+.pb-sw{display:flex;margin-top:34px}.pb-sw i{width:64px;height:86px;margin-right:-14px;border-radius:6px 6px 0 0;box-shadow:0 10px 18px rgba(0,0,0,.4);border-bottom:6px solid #00000033}
+.pb-sw .s0{background:repeating-linear-gradient(45deg,#c8643b 0 6px,#b4552f 6px 12px);transform:rotate(-8deg)}
+.pb-sw .s1{background:repeating-linear-gradient(-45deg,#d9a441 0 5px,#c8922f 5px 10px);transform:rotate(-3deg)}
+.pb-sw .s2{background:repeating-linear-gradient(90deg,#6f8a7a 0 3px,#627c6d 3px 6px);transform:rotate(2deg)}
+.pb-sw .s3{background:repeating-linear-gradient(0deg,#3d5a80 0 4px,#344f72 4px 8px);transform:rotate(6deg)}
+.pb-sw .s4{background:repeating-linear-gradient(45deg,#e8dcc8 0 4px,#dccdb4 4px 8px);transform:rotate(10deg)}
+.pb-upholster .pb-card{background:#fbf7ef;padding:clamp(28px,3.6vw,46px) clamp(28px,3.6vw,46px) clamp(28px,3.6vw,46px) clamp(58px,5vw,74px);border-radius:var(--r,14px);box-shadow:0 30px 60px rgba(0,0,0,.5);outline:2px dashed #c8643b99;outline-offset:-12px}
+.pb-measure{position:absolute;left:0;top:0;bottom:0;width:34px;border-radius:var(--r,14px) 0 0 var(--r,14px);background:#e9c46a;
+ background-image:repeating-linear-gradient(0deg,#3a2a14 0 1px,transparent 1px 8px),repeating-linear-gradient(0deg,#3a2a14 0 1.5px,transparent 1.5px 40px);background-size:10px 100%,18px 100%;background-repeat:no-repeat}
+.pb-upholster .pb-ol .n{display:grid;place-items:center;width:26px;height:26px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#f0d08a,#a07a2a);color:#2a1c08;font-size:13px}
 """,
 "tuner": r"""
 :root{--paper:#f4efe4;--ink:#16130f;--line:rgba(22,19,15,.14);--head:"DM Serif Display",serif;--body:"DM Sans",sans-serif;--brass:#b8914a;--felt:#9e2b25;--r:6px;--r-btn:999px}
