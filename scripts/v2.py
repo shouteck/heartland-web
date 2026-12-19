@@ -356,7 +356,8 @@ def render_v2(shop, preview, H):
             return ""
         if cls == "stack":
             # After LORD (details.so): each service is a big colour card with its number.
-            lis = "".join(f'<li class="svc-card sk sk{k % 4}" style="--i:{k}"><span class="sk-n">{k + 1:02d}</span><div class="svc-tx"><h3>{esc(c["title"])}</h3>'
+            lis = "".join(f'<li class="svc-card sk sk{k % 4}" style="--i:{k}">' + (f'<span class="sk-ph">{img(c["photo"])}<b class="sk-n">{k + 1:02d}</b></span>' if c.get("photo") else f'<span class="sk-n">{k + 1:02d}</span>')
+                          + f'<div class="svc-tx"><h3>{esc(c["title"])}</h3>'
                           + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "") + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "")
                           + "</div></li>" for k, c in enumerate(cards))
             intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else ""
@@ -962,6 +963,10 @@ backdrop-filter:blur(18px) saturate(1.1);-webkit-backdrop-filter:blur(18px) satu
 .svc-card.sk .sk-n{font-family:var(--head);font-weight:700;font-size:clamp(48px,4.4vw,64px);line-height:.9;opacity:.9}
 .svc-card.sk h3{font-size:clamp(28px,2.6vw,36px);line-height:1.05;margin:0 0 8px}.svc-card.sk p{font-size:18px;opacity:.85;margin:0}
 .svc-card.sk .dur{margin-top:16px;background:rgba(255,255,255,.65)}
+.sk-ph{position:relative;display:block;aspect-ratio:3/2;margin:calc(-1 * clamp(14px,1.4vw,22px)) calc(-1 * clamp(14px,1.4vw,22px)) 4px;border-radius:max(8px,calc(var(--r,24px) - 12px));overflow:hidden}
+.sk-ph img{width:100%;height:100%;object-fit:cover;display:block}
+.sk-ph .sk-n{position:absolute;left:14px;bottom:12px;padding:6px 14px 4px;border-radius:999px;font-size:30px;line-height:1;background:inherit;color:var(--ink);opacity:1}
+.sk0 .sk-ph .sk-n{background:var(--mint,#e9e3d8)}.sk1 .sk-ph .sk-n{background:var(--pink,#f3d7c8)}.sk2 .sk-ph .sk-n{background:var(--lav,#dfe3ea)}.sk3 .sk-ph .sk-n{background:var(--sun,#efe2b8)}
 .sk0{background:var(--mint,#e9e3d8)}.sk1{background:var(--pink,#f3d7c8)}.sk2{background:var(--lav,#dfe3ea)}.sk3{background:var(--sun,#efe2b8)}
 
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
