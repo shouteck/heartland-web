@@ -1,0 +1,163 @@
+{
+ "preview": true,
+ "design": "v2",
+ "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+ "slug": "sample-piano",
+ "trade": "piano",
+ "design_style": "tuner",
+ "name": "Ivory & Felt Piano Works",
+ "short_name": "Ivory & Felt",
+ "brand": "Ivory & Felt",
+ "category": "Piano tuning and repair",
+ "phone": "+65 6000 0000",
+ "phone_display": "6000 0000",
+ "whatsapp": "+65 9000 0000",
+ "whatsapp_display": "9000 0000",
+ "email": "hello@example.com",
+ "rating": "4.9",
+ "review_count": 180,
+ "rating_source": "Google",
+ "address": "1 Sample Street, #01-01, Singapore 000001",
+ "short_address": "1 Sample Street, #01-01",
+ "map_query": "Singapore",
+ "hours": {
+  "mon": "10 AM–6 PM",
+  "tue": "10 AM–6 PM",
+  "wed": "10 AM–6 PM",
+  "thu": "10 AM–6 PM",
+  "fri": "10 AM–6 PM",
+  "sat": "10 AM–4 PM",
+  "sun": "Closed"
+ },
+ "hero_kicker": "Tuning · repairs · restoration",
+ "headline": "Your piano, back in tune.",
+ "headline_mark": "in tune.",
+ "tagline": "Tuning, repairs and full restorations for upright and grand pianos, done at your home or in our workshop.",
+ "stickers": [
+  "Uprights and grands",
+  "Home visits"
+ ],
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/6193847/pexels-photo-6193847.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Inside a grand piano, hammers and strings"
+  },
+  {
+   "url": "https://images.pexels.com/photos/320335/pexels-photo-320335.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Strings inside a grand piano"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6647849/pexels-photo-6647849.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "alt": "Piano keys up close"
+  }
+ ],
+ "pick_title": "What does your piano need?",
+ "objects": [
+  {
+   "name": "Tuning",
+   "art": "tuningfork",
+   "message": "I would like my piano tuned."
+  },
+  {
+   "name": "Sticky or silent keys",
+   "art": "keys",
+   "message": "Some keys on my piano need fixing."
+  },
+  {
+   "name": "Repairs",
+   "art": "hammer",
+   "message": "My piano needs a repair."
+  },
+  {
+   "name": "Restoration",
+   "art": "grand",
+   "message": "I would like to restore an old piano."
+  },
+  {
+   "name": "Moving a piano",
+   "art": "dolly",
+   "message": "I need to move a piano."
+  },
+  {
+   "name": "Checking a piano to buy",
+   "art": "appraise",
+   "message": "I would like a piano checked before I buy it."
+  }
+ ],
+ "services_title": "What we do",
+ "service_cards": [
+  {
+   "title": "Tuning",
+   "text": "Uprights and grands, at your home."
+  },
+  {
+   "title": "Repairs",
+   "text": "Keys, hammers, strings and pedals."
+  },
+  {
+   "title": "Restoration",
+   "text": "Old pianos rebuilt and refinished in our workshop."
+  }
+ ],
+ "quote_card": {
+  "title": "Ask for a price",
+  "items": [
+   "Upright or grand",
+   "What needs doing",
+   "Where the piano is"
+  ],
+  "button": "WhatsApp us"
+ },
+ "prices_title": "Prices",
+ "prices_intro": "Tell us about your piano and we will give you a price.",
+ "steps_title": "How a visit goes",
+ "steps": [
+  {
+   "when": "First",
+   "title": "Message us",
+   "text": "Tell us about your piano."
+  },
+  {
+   "when": "Next",
+   "title": "We come by",
+   "text": "We tune or check it at your home."
+  },
+  {
+   "when": "Then",
+   "title": "Play again",
+   "text": "We tell you when it needs the next tuning."
+  }
+ ],
+ "hours_kicker": "Today at the workshop",
+ "reviews": [
+  {
+   "author": "Sample customer",
+   "stars": 5,
+   "text": "Made-up review: the piano sounds better than when we bought it."
+  },
+  {
+   "author": "Sample customer",
+   "stars": 5,
+   "text": "Made-up review: quick, careful and explained everything."
+  },
+  {
+   "author": "Sample customer",
+   "stars": 5,
+   "text": "Made-up review: they rescued my grandmother's old upright."
+  }
+ ],
+ "faq": [
+  {
+   "q": "Do you come to my home?",
+   "a": "Yes, tuning is done at your home."
+  },
+  {
+   "q": "How often should I tune?",
+   "a": "Most homes tune once or twice a year."
+  },
+  {
+   "q": "Do you fix grand pianos?",
+   "a": "Yes, uprights and grands."
+  }
+ ]
+}
