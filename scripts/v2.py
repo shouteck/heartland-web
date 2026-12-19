@@ -175,6 +175,10 @@ OBJ_ART = {
     "appraise": '<circle cx="52" cy="40" r="22"/><path d="M68 56l22 22"/><path class="st" d="M42 34q6-8 14-8"/>',
 }
 
+# tuner: a grand piano seen from above, drawn in SVG, with places for numbered parts
+TN_PIANO = '<path class="case" d="M48 346V52Q48 30 70 30H150Q192 30 222 74Q300 186 420 226Q464 240 464 278V346Z"/><path class="sb" d="M62 258V52H148Q184 52 210 88Q290 198 410 238Q446 250 446 278V258Z"/><path class="str" d="M70 262V48"/><path class="str" d="M85 262V48"/><path class="str" d="M100 262V48"/><path class="str" d="M115 262V48"/><path class="str" d="M130 262V48"/><path class="str" d="M145 262V48"/><path class="str" d="M160 262V52"/><path class="str" d="M175 262V59"/><path class="str" d="M190 262V66"/><path class="str" d="M205 262V73"/><path class="str" d="M220 262V80"/><path class="str" d="M235 262V90"/><path class="str" d="M250 262V101"/><path class="str" d="M265 262V112"/><path class="str" d="M280 262V122"/><path class="str" d="M295 262V132"/><path class="str" d="M310 262V143"/><path class="str" d="M325 262V154"/><path class="str" d="M340 262V164"/><path class="str" d="M355 262V174"/><path class="str" d="M370 262V185"/><path class="str" d="M385 262V196"/><path class="str" d="M400 262V206"/><path class="str" d="M415 262V216"/><circle class="pin" cx="74" cy="270" r="2.6"/><circle class="pin" cx="89" cy="270" r="2.6"/><circle class="pin" cx="104" cy="270" r="2.6"/><circle class="pin" cx="119" cy="270" r="2.6"/><circle class="pin" cx="134" cy="270" r="2.6"/><circle class="pin" cx="149" cy="270" r="2.6"/><circle class="pin" cx="164" cy="270" r="2.6"/><circle class="pin" cx="179" cy="270" r="2.6"/><circle class="pin" cx="194" cy="270" r="2.6"/><circle class="pin" cx="209" cy="270" r="2.6"/><circle class="pin" cx="224" cy="270" r="2.6"/><circle class="pin" cx="239" cy="270" r="2.6"/><circle class="pin" cx="254" cy="270" r="2.6"/><circle class="pin" cx="269" cy="270" r="2.6"/><circle class="pin" cx="284" cy="270" r="2.6"/><circle class="pin" cx="299" cy="270" r="2.6"/><circle class="pin" cx="314" cy="270" r="2.6"/><circle class="pin" cx="329" cy="270" r="2.6"/><circle class="pin" cx="344" cy="270" r="2.6"/><circle class="pin" cx="359" cy="270" r="2.6"/><circle class="pin" cx="374" cy="270" r="2.6"/><circle class="pin" cx="389" cy="270" r="2.6"/><circle class="pin" cx="404" cy="270" r="2.6"/><circle class="pin" cx="419" cy="270" r="2.6"/><path class="ham" d="M64 286H448"/><rect class="kbd" x="64" y="300" width="384" height="40" rx="3"/><path class="kl" d="M85 300v40"/><path class="kl" d="M100 300v40"/><path class="kl" d="M115 300v40"/><path class="kl" d="M130 300v40"/><path class="kl" d="M145 300v40"/><path class="kl" d="M160 300v40"/><path class="kl" d="M175 300v40"/><path class="kl" d="M190 300v40"/><path class="kl" d="M205 300v40"/><path class="kl" d="M220 300v40"/><path class="kl" d="M235 300v40"/><path class="kl" d="M250 300v40"/><path class="kl" d="M265 300v40"/><path class="kl" d="M280 300v40"/><path class="kl" d="M295 300v40"/><path class="kl" d="M310 300v40"/><path class="kl" d="M325 300v40"/><path class="kl" d="M340 300v40"/><path class="kl" d="M355 300v40"/><path class="kl" d="M370 300v40"/><path class="kl" d="M385 300v40"/><path class="kl" d="M400 300v40"/><path class="kl" d="M415 300v40"/><rect class="kb" x="81" y="300" width="8" height="24"/><rect class="kb" x="96" y="300" width="8" height="24"/><rect class="kb" x="126" y="300" width="8" height="24"/><rect class="kb" x="141" y="300" width="8" height="24"/><rect class="kb" x="156" y="300" width="8" height="24"/><rect class="kb" x="186" y="300" width="8" height="24"/><rect class="kb" x="201" y="300" width="8" height="24"/><rect class="kb" x="231" y="300" width="8" height="24"/><rect class="kb" x="246" y="300" width="8" height="24"/><rect class="kb" x="261" y="300" width="8" height="24"/><rect class="kb" x="291" y="300" width="8" height="24"/><rect class="kb" x="306" y="300" width="8" height="24"/><rect class="kb" x="336" y="300" width="8" height="24"/><rect class="kb" x="351" y="300" width="8" height="24"/><rect class="kb" x="366" y="300" width="8" height="24"/><rect class="kb" x="396" y="300" width="8" height="24"/><rect class="kb" x="411" y="300" width="8" height="24"/><path class="lid" d="M48 30L20 14"/>'
+TN_SPOTS = {"keys": (300, 322), "action": (128, 286), "pins": (380, 268), "strings": (180, 160), "case": (318, 170)}
+
 ARC_SCRIPT = """<script>
 {
   const hours=__HOURS__;
@@ -662,18 +666,63 @@ def render_v2(shop, preview, H):
                + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="up-q">{pr}</div></div></section>') if pr else ""
         order = [objects("What needs redoing?"), services(), upp, steps("tl"), reviews(), faq()]
     elif design == "tuner":
-        # Refs (Squarespace showcase): Hotel Weekend (an arched photo), Little Ripper (facts strip), Bathhouse (hours arc),
-        # Breathpod (timeline of what happens next), Frankly Good Coffee (one bold band: here a row of piano keys).
+        # Refs (piano round, docs/references.md in the leads repo): Steinway (a full-bleed photo of a piano in a room),
+        # Bösendorfer (services as alternating photo rows), Lindeblad (the piano explained part by part),
+        # Marcus Hübner (a dark photo band), Period Piano (one big customer quote). Kept from the Squarespace round:
+        # facts strip, hours arc, timeline, one band of keys.
         call_link = f'<a class="tn-link" href="{esc(call_url)}">or call <b>{esc(phone)}</b></a>' if call_url and first != call_url else ""
         tn_rate = f'<p class="tn-rate"><b>{esc(rating)}</b><i>{stars}</i><span>{esc(rline)}</span></p>' if rating else ""
         stickers = "".join(f'<span class="tn-st s{i}">{esc(t)}</span>' for i, t in enumerate(shop.get("stickers", [])[:2]))
-        hero = (facts_strip() + f'<section class="hero tn"><div class="wrap tn-in"><div class="tn-copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
-                f'<p class="lede">{tagline}</p><div class="tn-cta">{main_btn}{call_link}</div>{tn_rate}</div>'
-                f'<figure class="tn-ph">{img(ph(0), "", True)}{stickers}</figure></div><div class="tn-keys" aria-hidden="true"></div></section>')
-        pr = prices()
-        tnp = (f'<section class="sec tn-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
-               + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="tn-q">{pr}</div></div></section>') if pr else ""
-        order = [objects("What does your piano need?"), services("labels"), tnp, steps("tl"), hours_arc(), reviews(), faq()]
+        hero = (facts_strip() + f'<section class="hero tn"><figure class="tn-bg">{img(ph(0), "", True)}</figure><div class="wrap tn-in"><div class="tn-copy">'
+                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="lede">{tagline}</p><div class="tn-cta">{main_btn}{call_link}</div>{tn_rate}</div>'
+                f'<div class="tn-sts" aria-hidden="true">{stickers}</div></div><div class="tn-keys" aria-hidden="true"></div></section>')
+
+        def anatomy():
+            parts = [pt for pt in shop.get("parts", []) if pt.get("at") in TN_SPOTS][:5]
+            if not parts:
+                return ""
+            spots = "".join(f'<g class="spot"><circle cx="{TN_SPOTS[pt["at"]][0]}" cy="{TN_SPOTS[pt["at"]][1]}" r="15"/><text x="{TN_SPOTS[pt["at"]][0]}" y="{TN_SPOTS[pt["at"]][1] + 5}">{n + 1}</text></g>'
+                            for n, pt in enumerate(parts))
+            lis = "".join(f'<li><span class="n">{n + 1}</span><div><h3>{esc(pt["name"])}</h3><p>{esc(pt.get("text", ""))}</p></div></li>' for n, pt in enumerate(parts))
+            note = f'<p>{esc(shop["parts_intro"])}</p>' if shop.get("parts_intro") else ""
+            return (f'<section class="sec tn-anat" id="inside"><div class="wrap"><div class="head2"><h2>{esc(shop.get("parts_title", "Inside your piano"))}</h2>{note}</div>'
+                    f'<div class="tn-anat-in"><svg class="tn-svg" viewBox="0 0 520 380" role="img" aria-label="Drawing of a grand piano seen from above, with the parts numbered">{TN_PIANO}{spots}</svg>'
+                    f'<ol class="tn-parts">{lis}</ol></div></div></section>')
+
+        def svc_rows():
+            cards = shop.get("service_cards", [])
+            if not cards:
+                return ""
+            rows = "".join(f'<div class="tn-row{" r" if n % 2 else ""}"><figure>{img(photos[(n + 1) % len(photos)] if photos else None)}</figure>'
+                           f'<div class="tn-rt"><span class="tn-n">{n + 1:02d}</span><h3>{esc(c["title"])}</h3><p>{esc(c.get("text", ""))}</p></div></div>' for n, c in enumerate(cards[:4]))
+            return (f'<section class="sec tn-svc" id="services"><div class="wrap"><div class="head2"><h2>{esc(shop.get("services_title", "What we do"))}</h2></div>{rows}</div></section>')
+
+        def price_band():
+            qc = shop.get("quote_card")
+            if not qc:
+                return ""
+            roman = ["I", "II", "III", "IV", "V"]
+            items = "".join(f'<li><span class="rn">{roman[n]}</span><b>{esc(t)}</b><i aria-hidden="true"></i><span class="nt" aria-hidden="true">♪</span></li>' for n, t in enumerate(qc.get("items", [])[:5]))
+            bg = photos[shop.get("prices_photo", len(photos) - 1)] if photos else None
+            btn = f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc(qc.get("button", main_label))}</a>' if first else ""
+            intro = f'<p class="tn-pi">{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else ""
+            return (f'<section class="sec tn-pr" id="prices"><figure class="tn-pr-bg">{img(bg)}</figure><div class="wrap tn-pr-in"><div class="tn-prog">'
+                    f'<span class="eyebrow">{esc(shop.get("prices_title", "Prices"))}</span><h2>{esc(qc.get("title", "Ask for a price"))}</h2>{intro}'
+                    f'<p class="tn-pl">Tell us these and we will give you a price:</p><ol>{items}</ol>{btn}</div></div></section>')
+
+        def big_quote():
+            rv = shop.get("reviews", [])
+            if not rv:
+                return ""
+            cite = lambda r: esc(r.get("cite") or (r["author"] + ", on " + r.get("source", source)))
+            st_ = lambda r: (f'<div class="stars" aria-label="{esc(r["stars"])} out of 5">{H.stars(r["stars"])}</div>' if r.get("stars") else "")
+            rest = "".join(f'<figure class="tn-q2">{st_(r)}<blockquote>“{esc(r["text"])}”</blockquote><cite>{cite(r)}</cite></figure>' for r in rv[1:3])
+            big = (f'<div class="tn-score"><b>{esc(rating)}</b><span>{stars}</span><small>{esc(rline)}</small></div>' if rating else "")
+            return (f'<section class="sec tn-rev" id="reviews"><div class="wrap"><span class="eyebrow">{esc(shop.get("reviews_title", "What customers say"))}</span>'
+                    f'<figure class="tn-q1">{st_(rv[0])}<blockquote>“{esc(rv[0]["text"])}”</blockquote><cite>{cite(rv[0])}</cite></figure>'
+                    f'<div class="tn-qs">{rest}{big}</div></div></section>')
+
+        order = [objects("What does your piano need?"), anatomy(), svc_rows(), price_band(), steps("tl"), hours_arc(), big_quote(), faq()]
     elif design == "studio":
         mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
@@ -1522,21 +1571,21 @@ h1 mark,h2 mark{background:none;color:var(--brass);font-style:italic}
 .facts-strip .wrap{display:flex;justify-content:space-between;gap:10px 28px;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
 .facts-strip a,.facts-strip .fs-t{display:inline-flex;align-items:center;gap:8px;color:inherit;text-decoration:none}.facts-strip svg{width:16px;height:16px}
 .facts-strip b{color:#d8b46a;font-weight:600}.dotp{width:8px;height:8px;border-radius:50%;background:#d8b46a}
-/* hero: ebony, an arched photo with a brass line, and a row of keys */
-.tn{background:#16130f;color:var(--paper);overflow:hidden}
-.tn-in{display:grid;grid-template-columns:1.05fr .95fr;gap:clamp(28px,5vw,80px);align-items:center;padding-top:clamp(48px,6vw,84px);padding-bottom:clamp(56px,6vw,90px)}
-.tn .eyebrow{color:var(--brass)}.tn h1{font-size:clamp(50px,6.2vw,94px);line-height:.98;margin:16px 0 22px}
-.tn .lede{font-size:clamp(17px,1.5vw,20px);max-width:500px;margin:0 0 30px;opacity:.8}
+/* hero: a full-bleed photo of a piano in a room, words on a dark wash, and a row of keys */
+.tn{position:relative;display:flex;flex-direction:column;justify-content:flex-end;min-height:clamp(600px,86vh,820px);background:#16130f;color:var(--paper);overflow:hidden}
+.tn-bg{position:absolute;inset:0;margin:0}.tn-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.tn-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,15,.94) 0%,rgba(22,19,15,.78) 42%,rgba(22,19,15,.18) 78%,rgba(22,19,15,.05) 100%),linear-gradient(0deg,rgba(22,19,15,.6),transparent 40%)}
+.tn-in{position:relative;display:grid;grid-template-columns:minmax(0,640px) 1fr;align-items:end;gap:40px;width:100%;padding-top:110px;padding-bottom:clamp(56px,7vw,96px)}
+.tn .eyebrow{color:#d8b46a}.tn h1{font-size:clamp(52px,7vw,108px);line-height:.95;margin:16px 0 24px}
+.tn .lede{font-size:clamp(17px,1.5vw,20px);max-width:520px;margin:0 0 32px;opacity:.85}
 .tn-cta{display:flex;align-items:center;gap:24px;flex-wrap:wrap}.tn-cta .btn-1{padding:18px 30px}
 .tn-link{color:inherit;text-decoration:none;font-size:16.5px;border-bottom:1.5px solid currentColor;padding-bottom:3px}.tn-link b{font-weight:700}
-.tn-rate{display:flex;align-items:center;gap:10px;margin:28px 0 0;padding-top:20px;border-top:1px solid #ffffff26;font-size:15px;max-width:500px}
-.tn-rate b{font-family:var(--head);font-size:30px;font-weight:400}.tn-rate i{font-style:normal;color:var(--brass);letter-spacing:2px}.tn-rate span{opacity:.7}
-.tn-ph{position:relative;margin:0 0 0 auto;width:min(100%,460px);aspect-ratio:4/5}
-.tn-ph>img{display:block;width:100%;height:100%;object-fit:cover;border-radius:240px 240px 8px 8px}
-.tn-ph::after{content:"";position:absolute;inset:-14px;border:1.5px solid var(--brass);border-radius:254px 254px 14px 14px;pointer-events:none}
-.tn-st{position:absolute;z-index:3;display:grid;place-items:center;width:126px;height:126px;border-radius:50%;padding:16px;text-align:center;
- font-family:var(--head);font-style:italic;font-size:19px;line-height:1.05;background:var(--felt);color:var(--paper);box-shadow:0 12px 26px rgba(0,0,0,.4)}
-.tn-st.s0{left:-56px;bottom:14%;transform:rotate(-10deg)}.tn-st.s1{right:-30px;top:6%;background:var(--paper);color:var(--ink);transform:rotate(8deg)}
+.tn-rate{display:flex;align-items:center;gap:10px;margin:30px 0 0;padding-top:20px;border-top:1px solid #ffffff2e;font-size:15px;max-width:520px}
+.tn-rate b{font-family:var(--head);font-size:30px;font-weight:400}.tn-rate i{font-style:normal;color:#d8b46a;letter-spacing:2px}.tn-rate span{opacity:.75}
+.tn-sts{position:relative;justify-self:end;align-self:start;display:flex;gap:16px;align-items:flex-start;padding-top:40px}
+.tn-st{display:grid;place-items:center;width:132px;height:132px;border-radius:50%;padding:16px;text-align:center;
+ font-family:var(--head);font-style:italic;font-size:19px;line-height:1.05;background:var(--felt);color:var(--paper);box-shadow:0 12px 26px rgba(0,0,0,.4);transform:rotate(-8deg)}
+.tn-st.s1{background:var(--paper);color:var(--ink);transform:rotate(7deg) translateY(46px)}
 .tn-keys{height:70px;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='336' height='70'%3E%3Crect width='336' height='70' fill='%23f4efe4'/%3E%3Cg fill='%2316130f'%3E%3Crect x='47' width='2' height='70'/%3E%3Crect x='95' width='2' height='70'/%3E%3Crect x='143' width='2' height='70'/%3E%3Crect x='191' width='2' height='70'/%3E%3Crect x='239' width='2' height='70'/%3E%3Crect x='287' width='2' height='70'/%3E%3Crect x='335' width='2' height='70'/%3E%3Crect x='34' width='28' height='42' rx='2'/%3E%3Crect x='82' width='28' height='42' rx='2'/%3E%3Crect x='178' width='28' height='42' rx='2'/%3E%3Crect x='226' width='28' height='42' rx='2'/%3E%3Crect x='274' width='28' height='42' rx='2'/%3E%3C/g%3E%3C/svg%3E") repeat-x left top;border-top:3px solid var(--felt)}
 /* hand-drawn objects as the menu */
 .objs{background:var(--paper)}.obj-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px}
@@ -1549,11 +1598,43 @@ h1 mark,h2 mark{background:none;color:var(--brass);font-style:italic}
 .svc{background:#fff}.svc.labels .grid{gap:18px}
 .svc.labels .svc-card{background:var(--paper);border-radius:0;padding:24px 26px;border-left:3px solid var(--brass)}
 .svc.labels .svc-card .ic{display:none}.svc.labels h3{font-family:var(--head);font-size:26px;font-weight:400;margin-bottom:6px}.svc.labels p{opacity:.75}
-.tn-prices{background:var(--paper)}.tn-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
-.tn-q .price-card{background:#fff;padding:30px;border-radius:var(--r);outline:1px solid var(--line);outline-offset:-10px}
-.tn-q h3{font-family:var(--head);font-size:28px;font-weight:400;margin-bottom:10px}.tn-q ul:not(.checks){list-style:none;margin:0;padding:0}
-.tn-q li{display:flex;justify-content:space-between;gap:16px;padding:12px 0;border-bottom:1px dashed var(--line)}.tn-q li b{font-family:var(--head);font-size:24px;font-weight:400}
-.tn-q .checks li{border:0;padding:4px 0;display:grid;justify-content:stretch}.tn-q .checks svg{color:var(--brass)}.tn-q .quote .btn{margin-top:22px}
+/* inside your piano: a drawing with numbered parts */
+.tn-anat{background:#fff}.tn-anat-in{display:grid;grid-template-columns:1.15fr .85fr;gap:clamp(28px,5vw,64px);align-items:center}
+.tn-svg{width:100%;height:auto;display:block}
+.tn-svg .case{fill:#1f1b16}.tn-svg .sb{fill:#c9a46a;opacity:.95}.tn-svg .str{stroke:#f6e7c4;stroke-width:1.2;opacity:.85}
+.tn-svg .pin{fill:#e9e2d4}.tn-svg .ham{stroke:var(--felt);stroke-width:7;stroke-linecap:round}.tn-svg .kbd{fill:#f8f4ea;stroke:#1f1b16;stroke-width:2}
+.tn-svg .kl{stroke:#1f1b16;stroke-width:1}.tn-svg .kb{fill:#1f1b16}.tn-svg .lid{stroke:#1f1b16;stroke-width:6;stroke-linecap:round}
+.tn-svg .spot circle{fill:var(--brass);stroke:#fff;stroke-width:3}.tn-svg .spot text{font:700 15px var(--body);fill:#16130f;text-anchor:middle}
+.tn-parts{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tn-parts li{display:grid;grid-template-columns:44px 1fr;gap:14px;align-items:start;padding:14px 0;border-bottom:1px solid var(--line)}
+.tn-parts .n{display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:var(--brass);color:var(--ink);font-weight:700}
+.tn-parts h3{font-family:var(--head);font-weight:400;font-size:24px;margin:2px 0 4px}.tn-parts p{margin:0;opacity:.75}
+/* services as alternating photo rows */
+.tn-svc{background:var(--paper)}.tn-row{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,72px);align-items:center;margin-top:clamp(28px,4vw,56px)}
+.tn-row.r figure{order:2}.tn-row figure{margin:0;aspect-ratio:4/3;overflow:hidden;border-radius:var(--r)}
+.tn-row img{width:100%;height:100%;object-fit:cover;display:block}
+.tn-n{display:block;font-family:var(--head);font-style:italic;font-size:46px;color:var(--brass);line-height:1;margin-bottom:10px}
+.tn-row h3{font-family:var(--head);font-weight:400;font-size:clamp(30px,3vw,42px);margin-bottom:12px}.tn-row p{font-size:18px;opacity:.78;max-width:440px}
+/* prices: a concert programme card on a dark photo band */
+.tn-pr{position:relative;background:#16130f;color:var(--paper);overflow:hidden}
+.tn-pr-bg{position:absolute;inset:0;margin:0}.tn-pr-bg img{width:100%;height:100%;object-fit:cover;filter:grayscale(.2)}
+.tn-pr-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(22,19,15,.25),rgba(22,19,15,.85) 60%)}
+.tn-pr-in{position:relative;display:flex;justify-content:flex-end}
+.tn-prog{width:min(100%,520px);background:var(--paper);color:var(--ink);padding:clamp(28px,4vw,48px);border-radius:4px;box-shadow:0 30px 60px rgba(0,0,0,.45);
+ outline:1px solid var(--brass);outline-offset:-14px;text-align:center}
+.tn-prog .eyebrow{color:var(--felt)}.tn-prog h2{font-size:clamp(36px,4vw,52px);margin:10px 0 10px}.tn-pi{opacity:.75;margin:0 0 18px}
+.tn-pl{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--felt);margin:22px 0 8px}
+.tn-prog ol{list-style:none;margin:0 0 26px;padding:0;text-align:left}
+.tn-prog li{display:flex;align-items:baseline;gap:12px;padding:12px 0;border-bottom:1px solid var(--line)}
+.tn-prog .rn{font-family:var(--head);font-style:italic;color:var(--brass);min-width:28px}.tn-prog li b{font-weight:500;font-size:17px}
+.tn-prog li i{flex:1;border-bottom:2px dotted #b8914a88;transform:translateY(-4px)}.tn-prog .nt{color:var(--brass)}
+/* one big quote */
+.tn-rev{background:var(--paper)}.tn-rev .eyebrow{color:var(--felt)}
+.tn-q1{margin:18px 0 0}.tn-q1 blockquote{margin:12px 0;font-family:var(--head);font-style:italic;font-size:clamp(32px,4.4vw,60px);line-height:1.1;max-width:20ch}
+.tn-q1 cite,.tn-q2 cite{font-style:normal;font-size:15px;opacity:.7}.tn-rev .stars{color:var(--brass);letter-spacing:2px}
+.tn-qs{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:20px;margin-top:40px;align-items:start}
+.tn-q2{margin:0;background:#fff;border-radius:var(--r);padding:24px}.tn-q2 blockquote{margin:8px 0;font-family:var(--head);font-size:21px;line-height:1.3}
+.tn-score{display:grid;align-content:start;padding:24px;border-left:3px solid var(--brass)}.tn-score b{font-family:var(--head);font-weight:400;font-size:72px;line-height:1}.tn-score span{color:var(--brass)}
 /* steps as a timeline */
 .steps{background:#fff}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px}
 .steps.tl .steps-list{position:relative}.steps.tl .steps-list::before{content:"";position:absolute;left:0;right:0;top:27px;border-top:2px dashed var(--brass)}
@@ -1573,7 +1654,7 @@ h1 mark,h2 mark{background:none;color:var(--brass);font-style:italic}
 .narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:400;font-size:23px}.faq summary::after{color:var(--felt)}
 .contact-sec{background:var(--paper)}.card-place{background:var(--ink);color:var(--paper);border-radius:var(--r)}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
 .foot{background:#0d0b09;color:var(--paper)}
-@media (max-width:900px){.tn-in{grid-template-columns:1fr}.tn-ph{margin:24px auto 0;width:min(86%,380px)}.tn-st{width:100px;height:100px;font-size:16px}.tn-st.s0{left:-22px}.tn-st.s1{right:-14px}
+@media (max-width:900px){.tn{min-height:0}.tn-in{grid-template-columns:1fr;padding-top:220px}.tn-bg::after{background:linear-gradient(0deg,rgba(22,19,15,.96) 0%,rgba(22,19,15,.88) 55%,rgba(22,19,15,.25) 100%)}.tn-sts{position:absolute;right:16px;top:20px;padding:0}.tn-st{width:96px;height:96px;font-size:15px}.tn-st.s1{transform:rotate(7deg) translateY(30px)}.tn-anat-in,.tn-row{grid-template-columns:1fr}.tn-row.r figure{order:0}.tn-pr-in{justify-content:center}.tn-pr-bg::after{background:rgba(22,19,15,.6)}
  .obj-grid{grid-template-columns:1fr 1fr}.obj-art{width:90px;height:68px}.obj-grid .t{font-size:19px}.harc-in{grid-template-columns:1fr}
  .steps-list{grid-template-columns:1fr}.steps.tl .steps-list::before{left:27px;right:auto;top:0;bottom:0;border-top:0;border-left:2px dashed var(--brass)}
  .steps.tl li{padding-left:76px}.steps.tl .num{position:absolute;left:0;top:0}.tn-keys{height:54px;background-size:auto 54px}.facts-strip .wrap{font-size:13px;gap:6px 18px}}

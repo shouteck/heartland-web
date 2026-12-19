@@ -39,16 +39,24 @@
  ],
  "photos": [
   {
-   "url": "https://images.pexels.com/photos/6193847/pexels-photo-6193847.jpeg?auto=compress&cs=tinysrgb&w=1200",
+   "url": "https://images.pexels.com/photos/4019301/pexels-photo-4019301.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "An upright piano by a window in a living room"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6193847/pexels-photo-6193847.jpeg?auto=compress&cs=tinysrgb&w=1600",
    "alt": "Inside a grand piano, hammers and strings"
   },
   {
-   "url": "https://images.pexels.com/photos/320335/pexels-photo-320335.jpeg?auto=compress&cs=tinysrgb&w=1200",
-   "alt": "Strings inside a grand piano"
+   "url": "https://images.pexels.com/photos/36566680/pexels-photo-36566680.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Piano strings and tuning pins in warm light"
   },
   {
-   "url": "https://images.pexels.com/photos/6647849/pexels-photo-6647849.jpeg?auto=compress&cs=tinysrgb&w=1200",
-   "alt": "Piano keys up close"
+   "url": "https://images.pexels.com/photos/164769/pexels-photo-164769.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Old piano keys up close"
+  },
+  {
+   "url": "https://images.pexels.com/photos/320335/pexels-photo-320335.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Strings inside a grand piano"
   }
  ],
  "pick_title": "What does your piano need?",
@@ -87,16 +95,16 @@
  "services_title": "What we do",
  "service_cards": [
   {
-   "title": "Tuning",
-   "text": "Uprights and grands, at your home."
+   "title": "Tuning at home",
+   "text": "We tune uprights and grands where they stand, and tell you when the next tuning is due."
   },
   {
    "title": "Repairs",
-   "text": "Keys, hammers, strings and pedals."
+   "text": "Keys, hammers, strings and pedals, fixed in your home or in our workshop."
   },
   {
    "title": "Restoration",
-   "text": "Old pianos rebuilt and refinished in our workshop."
+   "text": "Old pianos rebuilt and refinished in our workshop, inside and out."
   }
  ],
  "quote_card": {
@@ -109,7 +117,7 @@
   "button": "WhatsApp us"
  },
  "prices_title": "Prices",
- "prices_intro": "Tell us about your piano and we will give you a price.",
+ "prices_intro": "Every piano is different, so we price each job.",
  "steps_title": "How a visit goes",
  "steps": [
   {
@@ -158,6 +166,35 @@
   {
    "q": "Do you fix grand pianos?",
    "a": "Yes, uprights and grands."
+  }
+ ],
+ "parts_title": "Inside your piano",
+ "parts_intro": "Every part we look after, from the keys you touch to the case.",
+ "parts": [
+  {
+   "at": "keys",
+   "name": "Keys",
+   "text": "Sticky, uneven or silent keys fixed."
+  },
+  {
+   "at": "action",
+   "name": "Hammers and action",
+   "text": "Cleaned, regulated and voiced."
+  },
+  {
+   "at": "pins",
+   "name": "Tuning pins",
+   "text": "Set firmly so the piano holds its tune."
+  },
+  {
+   "at": "strings",
+   "name": "Strings",
+   "text": "Broken or rusty strings replaced."
+  },
+  {
+   "at": "case",
+   "name": "Case and finish",
+   "text": "Polished or fully refinished."
   }
  ]
 }
