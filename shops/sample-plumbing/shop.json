@@ -98,43 +98,61 @@
   "headline_mark": "Call now.",
   "photos": [
     {
-      "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Plumber fitting a pipe with tools"
+      "url": "https://images.pexels.com/photos/39885416/pexels-photo-39885416.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Plumber cutting a copper pipe",
+      "position": "62% 45%"
     },
     {
-      "url": "https://images.pexels.com/photos/34295402/pexels-photo-34295402.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Kitchen tap dripping"
-    },
-    {
-      "url": "https://images.pexels.com/photos/8486978/pexels-photo-8486978.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Plumber holding a pipe wrench"
-    },
-    {
-      "url": "https://images.pexels.com/photos/35290675/pexels-photo-35290675.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "url": "https://images.pexels.com/photos/35290675/pexels-photo-35290675.jpeg?auto=compress&cs=tinysrgb&w=1400",
       "alt": "Technician checking a water pump"
+    },
+    {
+      "url": "https://images.pexels.com/photos/34295402/pexels-photo-34295402.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Kitchen tap dripping"
     }
   ],
   "problems": [
     {
       "name": "Choked toilet",
       "icon": "toilet",
-      "message": "my toilet is choked."
+      "message": "my toilet is choked.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/9562388/pexels-photo-9562388.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Toilet cistern and flush button"
+      }
     },
     {
       "name": "Leaking pipe",
       "icon": "pipe",
-      "message": "I have a leaking pipe."
+      "message": "I have a leaking pipe.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/29226620/pexels-photo-29226620.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Plumber fitting a pipe joint",
+        "position": "40% 60%"
+      }
     },
     {
       "name": "Water heater",
       "icon": "heater",
-      "message": "my water heater is not working."
+      "message": "my water heater is not working.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/4194864/pexels-photo-4194864.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Shower running"
+      }
     },
     {
       "name": "Dripping tap",
       "icon": "tap",
-      "message": "my tap keeps dripping."
+      "message": "my tap keeps dripping.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/4494662/pexels-photo-4494662.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Wall tap on a blue pipe"
+      }
     }
   ],
-  "pick_title": "What's wrong?"
+  "pick_title": "What's wrong?",
+  "design_style": "copper",
+  "icon_style": "line",
+  "price_card_title": "Price first",
+  "price_card_text": "You hear the price before we start."
 }
