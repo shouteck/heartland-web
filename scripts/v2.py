@@ -513,7 +513,6 @@ OBJ_CSS = r"""
 .tiles .ic.obj,.stickers .ic.obj,.chunky .ic.obj{--obj:64px}.round .ic.obj{--obj:76px;margin:0 auto 6px}
 .svc-card .ic.obj{--obj:76px;margin-bottom:22px}.chk .ic.obj{--obj:60px;margin-bottom:16px}
 a:hover .ic.obj .i3{transform:translateY(-3px) rotate(-4deg);transition:transform .25s}
-.chip .chip-i{filter:drop-shadow(0 4px 5px rgba(0,0,0,.18))}
 """
 
 # Photo-led cards (how Urban Company, Airbnb and Thumbtack show services) and a crisp line set for small UI icons.
