@@ -65,7 +65,7 @@ section{position:relative}
 .head2{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
 .head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
 .grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
-.tiles a{text-decoration:none}
+.grid a{text-decoration:none}.contact .btns{margin:22px 0 6px}.lead-p{font-size:18px;opacity:.85}
 .ic svg,.ic .i3{width:100%;height:100%;object-fit:contain}
 .ic:has(.i3){padding:6px!important;overflow:visible}.ic .i3{filter:drop-shadow(0 6px 8px rgba(0,0,0,.18));transform:scale(1.15)}
 .status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
@@ -393,7 +393,7 @@ def render_v2(shop, preview, H):
                 f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
         order = [picker("round"), services(), checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
     elif design == "route":
-        polas = "".join(f'<figure class="pola p{i}">{img(p, "", i == 0)}</figure>' for i, p in enumerate(photos[:3]))
+        polas = "".join(f'<figure class="pola p{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:3]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div><div class="polas">{polas}</div></div></section>'
                 + marquee([p["name"] for p in shop.get("problems", [])], "▶"))
@@ -406,7 +406,7 @@ def render_v2(shop, preview, H):
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
         order = [picker("chunky"), checklist(), paybox(), services(), reviews(), faq()]
     elif design == "studio":
-        mosaic = "".join(f'<figure class="m m{i}">{img(p, "", i < 2)}</figure>' for i, p in enumerate(photos[:4]))
+        mosaic = "".join(f'<figure class="m m{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:4]))
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<p id="status-top" class="status-hero">{chips_html}</p></div><div class="mosaic">{mosaic}<span class="sticker-r">{esc(shop.get("sticker", "Walk-ins welcome"))}</span></div></div></section>'
                 + marquee([i["name"] for i in shop.get("items", [])], "✂"))
@@ -455,7 +455,7 @@ def photostrip(ps, img, cls=""):
     ps = [p for p in ps if p]
     if not ps:
         return ""
-    figs = "".join(f'<figure>{img(p)}</figure>' for p in ps)
+    figs = "".join(f'<figure>{img(p, "", True)}</figure>' for p in ps)
     return f'<section class="strip {cls}" aria-label="Photos"><div class="wrap"><div class="strip-in" style="--n:{len(ps)}">{figs}</div></div></section>'
 
 
