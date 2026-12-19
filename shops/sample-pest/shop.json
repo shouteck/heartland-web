@@ -96,7 +96,7 @@
       },
       {
         "title": "Outside your home",
-        "icon": "germ",
+        "icon": "door",
         "items": [
           "Corridor and doorways",
           "Bin chutes and gaps",
@@ -157,16 +157,16 @@
   "headline_mark": "Pests out.",
   "photos": [
     {
-      "url": "https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Pest control technician spraying"
+      "url": "https://images.pexels.com/photos/4176549/pexels-photo-4176549.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Technician in protective suit treating a living room"
     },
     {
       "url": "https://images.pexels.com/photos/32055757/pexels-photo-32055757.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Technician treating a home for pests"
+      "alt": "Technician fogging a storeroom"
     },
     {
-      "url": "https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&cs=tinysrgb&w=1600",
-      "alt": "Pest control treatment in progress"
+      "url": "https://images.pexels.com/photos/4176550/pexels-photo-4176550.jpeg?auto=compress&cs=tinysrgb&w=1600",
+      "alt": "Treating around indoor plants"
     }
   ]
 }
