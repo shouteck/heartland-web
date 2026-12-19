@@ -808,7 +808,7 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 @media (max-width:900px){.hero-in{grid-template-columns:1fr;padding-bottom:110px}.pic{width:min(400px,84%);margin:30px auto 0}.dial{right:-22px;top:-30px;width:140px;height:140px}.dial b{font-size:38px}.dial em{font-size:9px;letter-spacing:.08em}.dial small{font-size:11px}
 .pricecard{left:-18px;bottom:-60px;width:240px}.steps-list{grid-template-columns:1fr}}
 
-.hx-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:min(880px,calc(100vh - 70px));background:linear-gradient(160deg,#eaf4ff 0%,#d6e9ff 55%,#bfdcff 100%)}
+.hx-split{display:grid;grid-template-columns:minmax(0,1.08fr) minmax(0,.92fr);min-height:clamp(620px,calc(100vh - 110px),800px);background:linear-gradient(160deg,#eaf4ff 0%,#d6e9ff 55%,#bfdcff 100%)}
 .hx-field{position:relative;display:flex;flex-direction:column;justify-content:space-between;padding:clamp(70px,9vh,120px) clamp(28px,4vw,56px) 34px max(clamp(18px,4vw,40px),calc((100vw - 1200px)/2));overflow:hidden}
 .hx-field .glow.g1{position:absolute;left:-160px;bottom:-200px;width:520px;height:520px;border-radius:50%;background:radial-gradient(circle,#ff6a3d33,transparent 65%);pointer-events:none}
 .hx-in{position:relative;padding:0}
@@ -881,12 +881,12 @@ h1 mark{color:var(--cu);font-style:italic}
 .callcard{left:-14px;bottom:24px;max-width:250px;padding:12px 16px 12px 12px}.callcard b{font-size:18px}.callcard .cc-i{width:40px;height:40px}.sg-in{grid-template-columns:1fr}.sign{min-height:0}.sign h3{margin-top:18px}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
 @media (max-width:560px){.sg-grid{grid-template-columns:1fr}.sg-n{font-size:64px}}
 
-.hx{min-height:min(880px,calc(100vh - 70px));display:flex;flex-direction:column;justify-content:flex-end;color:#fff}
+.hx{min-height:clamp(620px,calc(100vh - 110px),800px);display:flex;flex-direction:column;justify-content:flex-end;color:#fff}.hx>.wrap{width:100%;box-sizing:border-box}
 .hx .hx-bg img{transform:scaleX(-1);object-position:50% 42%}
 .hx .hx-shade{background:linear-gradient(90deg,rgba(8,34,33,.94) 0%,rgba(8,34,33,.82) 34%,rgba(8,34,33,.25) 66%,rgba(8,34,33,.1) 100%),linear-gradient(0deg,rgba(8,34,33,.92) 0%,rgba(8,34,33,0) 42%)}
-.hx-pipe{position:absolute;left:0;right:0;bottom:118px;height:0;border-top:3px solid var(--cu);opacity:.9;z-index:0}
+.hx-pipe{position:absolute;left:0;right:0;bottom:112px;height:0;border-top:3px solid var(--cu);opacity:.9;z-index:0}
 .hx-pipe::before{content:"";position:absolute;left:clamp(18px,4vw,40px);top:-9px;width:16px;height:16px;border-radius:50%;background:var(--cu);box-shadow:0 0 0 6px #c4602f40}
-.hx-in{position:relative;padding:clamp(120px,15vh,180px) clamp(18px,4vw,40px) clamp(40px,5vw,64px)}
+.hx-in{position:relative;padding:clamp(90px,12vh,150px) clamp(18px,4vw,40px) clamp(36px,4vw,56px)}
 .hx h1{color:#f6f2eb}.hx h1 mark{color:var(--cu2);font-style:italic;background:none}
 .hx .lede{color:#e7efed}.hx .eyebrow{color:var(--cu2)}.hx .eyebrow i{background:var(--cu);box-shadow:0 0 0 5px #c4602f40}
 .hx .btn-1{background:var(--cu);color:#fff;box-shadow:0 14px 30px rgba(196,96,47,.45)}.hx-link{color:#fff}
