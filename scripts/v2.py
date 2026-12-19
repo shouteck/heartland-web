@@ -47,8 +47,8 @@ FONTS = {
 }
 HZ_SIGN = ('<svg class="pb-sign" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="52"/><ellipse cx="60" cy="66" rx="14" ry="20"/>'
            '<circle cx="60" cy="40" r="8"/><path d="M46 56l-14-8M46 68h-16M46 80l-14 8M74 56l14-8M74 68h16M74 80l14 8M54 34l-6-10M66 34l6-10"/><path class="x" d="M23 23l74 74"/></svg>')
-CU_PIPE = ('<svg class="pb-pipe" viewBox="0 0 260 120" aria-hidden="true"><path class="pp" d="M-10 30H150Q200 30 200 80V140"/><path class="ph" d="M-10 24H150Q206 24 206 80V140"/>'
-           '<rect class="pj" x="40" y="16" width="20" height="28" rx="3"/><rect class="pj" x="186" y="96" width="28" height="20" rx="3"/></svg>')
+CU_PIPE = ('<svg class="pb-pipe" viewBox="0 0 260 60" aria-hidden="true"><path class="pp" d="M-10 34H180Q214 34 214 0"/><path class="ph" d="M-10 28H180Q208 28 208 0"/>'
+           '<rect class="pj" x="40" y="20" width="20" height="28" rx="3"/><rect class="pj" x="200" y="0" width="28" height="12" rx="3"/></svg>')
 
 DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "movers": "route",
                    "moving": "route", "plumbing": "hotline", "electrical": "hotline", "repair": "hotline",
@@ -595,7 +595,7 @@ def render_v2(shop, preview, H):
                 f'<div class="orb"><div class="circle">{img(ph(0), "", True)}</div>{float_chips}'
                 f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
         order = [picker("round"), services(), price_band("bubble", '<div class="pb-spark" aria-hidden="true"><span>✦</span><span>✿</span><span>✦</span></div>',
-                 '<span class="pb-bub b1" aria-hidden="true"></span><span class="pb-bub b2" aria-hidden="true"></span><span class="pb-bub b3" aria-hidden="true"></span><span class="pb-bub b4" aria-hidden="true"></span>', 1),
+                 '<span class="pb-bub q1" aria-hidden="true"></span><span class="pb-bub q2" aria-hidden="true"></span><span class="pb-bub q3" aria-hidden="true"></span><span class="pb-bub q4" aria-hidden="true"></span>', 1),
                  checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
     elif design == "route":
         polas = "".join(f'<figure class="pola p{i}">{img(p, "", True)}</figure>' for i, p in enumerate(photos[:3]))
@@ -1058,7 +1058,7 @@ h1 mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inheri
 .pb-spark{margin-top:26px;display:flex;gap:16px;font-size:30px;color:var(--sun)}.pb-spark span:nth-child(2){color:var(--pink);transform:translateY(10px)}.pb-spark span:nth-child(3){color:var(--mint);font-size:20px}
 .pb-bubble .pb-card{background:#fff;padding:clamp(30px,3.8vw,50px);border-radius:var(--r);box-shadow:0 26px 50px rgba(0,0,0,.3)}
 .pb-bub{position:absolute;border-radius:50%;background:radial-gradient(circle at 32% 30%,#fff 0 12%,rgba(255,255,255,.35) 13% 40%,rgba(185,167,255,.35) 70%,rgba(123,224,195,.5));border:1.5px solid rgba(255,255,255,.8);box-shadow:inset -4px -6px 12px rgba(185,167,255,.35)}
-.pb-bub.b1{width:74px;height:74px;right:-26px;top:-30px}.pb-bub.b2{width:40px;height:40px;right:46px;top:-44px}.pb-bub.b3{width:54px;height:54px;left:-24px;bottom:-22px}.pb-bub.b4{width:26px;height:26px;left:40px;bottom:-34px}
+.pb-bubble .pb-bub.q1{width:96px;height:96px;right:-34px;top:-40px;left:auto}.pb-bubble .pb-bub.q2{width:44px;height:44px;right:70px;top:-52px;left:auto}.pb-bubble .pb-bub.q3{width:64px;height:64px;left:-28px;bottom:-26px;top:auto}.pb-bubble .pb-bub.q4{width:30px;height:30px;left:46px;bottom:-40px;top:auto}
 """,
 # ---------------------------------------------------------------- movers: Route
 "route": r"""
@@ -1367,7 +1367,7 @@ h1 mark{color:var(--cu);font-style:italic}
 .pb-dial::before{content:"";position:absolute;inset:10px;border-radius:50%;border:2px dashed #10302f55}
 .pb-dial span{position:absolute;left:50%;top:50%;width:4px;height:40px;margin:-38px 0 0 -2px;background:var(--cu);border-radius:2px;transform-origin:50% 38px;transform:rotate(48deg)}
 .pb-copper .pb-card{background:#fbf8f2;padding:70px clamp(26px,3.6vw,46px) clamp(26px,3vw,40px);border-radius:var(--r);box-shadow:0 30px 60px rgba(0,0,0,.45);overflow:hidden}
-.pb-pipe{position:absolute;left:0;top:0;width:260px;height:120px;fill:none;stroke-linecap:butt}.pb-pipe .pp{stroke:var(--cu);stroke-width:16}.pb-pipe .ph{stroke:var(--cu2);stroke-width:3;opacity:.8}.pb-pipe .pj{fill:#9a4a22}
+.pb-pipe{position:absolute;left:0;top:0;width:260px;height:60px;fill:none;stroke-linecap:butt}.pb-pipe .pp{stroke:var(--cu);stroke-width:16}.pb-pipe .ph{stroke:var(--cu2);stroke-width:3;opacity:.8}.pb-pipe .pj{fill:#9a4a22}
 .pb-copper .pb-tag{position:absolute;right:22px;top:22px;font-size:12px;letter-spacing:.16em;text-transform:uppercase;border:1.5px solid currentColor;padding:4px 8px;opacity:.6}
 """,
 "garage": r"""
