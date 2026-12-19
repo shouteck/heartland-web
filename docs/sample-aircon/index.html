@@ -222,6 +222,14 @@ h1 mark{background:linear-gradient(90deg,var(--blue) 0%,#36b3ff 60%,#7de3ff 100%
 .d-chill .ptiles li{flex:0 0 74%;scroll-snap-align:start}
 .d-chill .ptiles li a{aspect-ratio:4/5}.d-chill .ptiles .t{font-size:24px}
 .d-chill .pick .head2 p::after{content:" Swipe for more \2192";white-space:nowrap;opacity:.7}
+.d-chill .pick ul.ptiles{padding-left:clamp(18px,4vw,40px);padding-right:clamp(18px,4vw,40px);scroll-padding-left:clamp(18px,4vw,40px)}
+.d-chill .reviews{background:var(--paper)}
+.d-chill .bigscore{display:grid;grid-template-columns:auto auto;column-gap:14px;justify-content:start;align-items:center;text-align:left}
+.d-chill .bigscore b{grid-row:1/span 2;font-size:60px;line-height:.9;font-weight:600;color:var(--ink)}
+.d-chill .bigscore span{grid-column:2;align-self:end}.d-chill .bigscore small{grid-column:2;align-self:start}
+.d-chill .reviews-grid{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;gap:12px;margin-left:calc(-1 * clamp(18px,4vw,40px));margin-right:calc(-1 * clamp(18px,4vw,40px));padding:4px clamp(18px,4vw,40px) 10px;scroll-padding-left:clamp(18px,4vw,40px);scrollbar-width:none}
+.d-chill .reviews-grid::-webkit-scrollbar{display:none}
+.d-chill .reviews-grid .rev{flex:0 0 84%;margin:0;scroll-snap-align:start;background:#fff;border:1px solid var(--line)}
 }
 
 .hx{position:relative;overflow:hidden;isolation:isolate;padding:0!important;background:none}
