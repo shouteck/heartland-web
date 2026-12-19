@@ -40,7 +40,8 @@
  "photos": [
   {
    "url": "https://images.pexels.com/photos/4019301/pexels-photo-4019301.jpeg?auto=compress&cs=tinysrgb&w=1600",
-   "alt": "An upright piano by a window in a living room"
+   "alt": "An upright piano by a window in a living room",
+   "position": "30% 82%"
   },
   {
    "url": "https://images.pexels.com/photos/6193847/pexels-photo-6193847.jpeg?auto=compress&cs=tinysrgb&w=1600",
