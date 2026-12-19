@@ -1,0 +1,193 @@
+{
+  "preview": true,
+  "design": "v2",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "slug": "sample-carworkshop",
+  "trade": "car",
+  "design_style": "garage",
+  "name": "Ironside Motor Works",
+  "short_name": "Ironside",
+  "brand": "IRONSIDE MOTOR WORKS",
+  "category": "Car workshop",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 9000 0000",
+  "whatsapp_display": "9000 0000",
+  "email": "hello@example.com",
+  "rating": "4.8",
+  "review_count": 210,
+  "rating_source": "Google",
+  "address": "1 Sample Industrial Park, #01-01, Singapore 000001",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "9 AM–6 PM",
+    "tue": "9 AM–6 PM",
+    "wed": "9 AM–6 PM",
+    "thu": "9 AM–6 PM",
+    "fri": "9 AM–6 PM",
+    "sat": "9 AM–1 PM",
+    "sun": "Closed"
+  },
+  "hero_kicker": "Servicing · repairs · claims",
+  "headline": "Your car, fixed by people who explain it.",
+  "headline_mark": "fixed",
+  "tagline": "Servicing, brakes, aircon and accident claims for Japanese, Korean and Continental cars. Price before we start.",
+  "hero_captions": [
+    "// Workshop #01-01 · Mon to Sat",
+    "Est. 1990"
+  ],
+  "hero_bar": [
+    {
+      "title": "Price first",
+      "text": "You hear it before we start"
+    },
+    {
+      "title": "All makes",
+      "text": "Japanese, Korean, Continental"
+    }
+  ],
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/8985667/pexels-photo-8985667.jpeg?auto=compress&cs=tinysrgb&w=2000",
+      "alt": "Car raised on a lift in a workshop",
+      "position": "50% 60%"
+    },
+    {
+      "url": "https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Mechanic checking under a raised car"
+    }
+  ],
+  "pick_title": "What's your car doing?",
+  "problems": [
+    {
+      "name": "Due for servicing",
+      "message": "my car is due for servicing.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6870297/pexels-photo-6870297.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Mechanic checking engine oil"
+      }
+    },
+    {
+      "name": "Brakes squeaking",
+      "message": "my brakes are squeaking.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/4022545/pexels-photo-4022545.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Brake disc on a raised car"
+      }
+    },
+    {
+      "name": "Strange noise",
+      "message": "my car is making a strange noise.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/8986070/pexels-photo-8986070.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Mechanic checking under a raised car"
+      }
+    }
+  ],
+  "price_tables": [
+    {
+      "title": "Servicing",
+      "rows": [
+        [
+          "Basic servicing",
+          "from S$78"
+        ],
+        [
+          "Full servicing",
+          "from S$180"
+        ],
+        [
+          "Aircon check",
+          "from S$45"
+        ]
+      ],
+      "note": "Sample prices, before GST."
+    },
+    {
+      "title": "Brakes",
+      "rows": [
+        [
+          "Brake pads, front",
+          "from S$120"
+        ],
+        [
+          "Disc skimming",
+          "from S$80"
+        ],
+        [
+          "Brake fluid flush",
+          "from S$60"
+        ]
+      ],
+      "note": "Sample prices, parts may vary."
+    }
+  ],
+  "services_title": "What we do",
+  "service_cards": [
+    {
+      "title": "Servicing",
+      "text": "Oil, filters and a full check, logged so you know what was done.",
+      "duration": "About 2 hours"
+    },
+    {
+      "title": "Brakes and suspension",
+      "text": "Pads, discs, shocks and alignment.",
+      "duration": "Same day for most jobs"
+    },
+    {
+      "title": "Aircon",
+      "text": "Gas, compressor and cooling coil.",
+      "duration": "Diagnosis first"
+    },
+    {
+      "title": "Accident claims",
+      "text": "Reporting, photos and the claim, handled with your insurer.",
+      "duration": "We guide you through it"
+    }
+  ],
+  "steps": [
+    {
+      "title": "WhatsApp us",
+      "text": "Your car model and what it's doing."
+    },
+    {
+      "title": "Get the price",
+      "text": "We tell you the cost before we start."
+    },
+    {
+      "title": "Drive away",
+      "text": "We show you what we changed."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Daniel K.",
+      "stars": 5,
+      "text": "Showed me the worn pads before replacing them. No surprises on the bill."
+    },
+    {
+      "author": "Aisha R.",
+      "stars": 5,
+      "text": "Aircon was blowing warm. Fixed the same afternoon."
+    },
+    {
+      "author": "Wei Ming T.",
+      "stars": 5,
+      "text": "They sorted my accident claim from start to finish."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do I need an appointment?",
+      "a": "WhatsApp us first so we can keep a lift free for you."
+    },
+    {
+      "q": "Do you work on Continental cars?",
+      "a": "Yes, as well as Japanese and Korean cars."
+    },
+    {
+      "q": "Can you help with an accident claim?",
+      "a": "Yes. Bring your car and documents and we guide you through it."
+    }
+  ]
+}

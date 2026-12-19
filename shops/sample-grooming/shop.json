@@ -1,0 +1,195 @@
+{
+  "preview": true,
+  "design": "v2",
+  "banner_text": "Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.",
+  "slug": "sample-grooming",
+  "trade": "grooming",
+  "design_style": "groom",
+  "name": "Bun & Biscuit Grooming",
+  "short_name": "Bun & Biscuit",
+  "brand": "Bun & Biscuit",
+  "category": "Pet grooming",
+  "phone": "+65 6000 0000",
+  "phone_display": "6000 0000",
+  "whatsapp": "+65 9000 0000",
+  "whatsapp_display": "9000 0000",
+  "email": "hello@example.com",
+  "rating": "4.9",
+  "review_count": 180,
+  "rating_source": "Google",
+  "address": "1 Sample Street, #01-01, Singapore 000001",
+  "map_query": "Singapore",
+  "hours": {
+    "mon": "Closed",
+    "tue": "10 AM–7 PM",
+    "wed": "10 AM–7 PM",
+    "thu": "10 AM–7 PM",
+    "fri": "10 AM–7 PM",
+    "sat": "10 AM–7 PM",
+    "sun": "10 AM–6 PM"
+  },
+  "hero_kicker": "Dog and cat grooming",
+  "headline": "Fluffy, calm and home by dinner.",
+  "headline_mark": "calm",
+  "tagline": "Baths, trims and full grooms for dogs and cats, done gently and at their pace.",
+  "trust": [
+    {
+      "title": "Gentle handling",
+      "text": "We go at their pace",
+      "icon": "heart"
+    }
+  ],
+  "sticker": "Cats and dogs welcome",
+  "card_caption": "Fresh from the tub",
+  "photos": [
+    {
+      "url": "https://images.pexels.com/photos/6130997/pexels-photo-6130997.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "Groomer with a small dog on a grooming table",
+      "position": "50% 66%"
+    },
+    {
+      "url": "https://images.pexels.com/photos/6816855/pexels-photo-6816855.jpeg?auto=compress&cs=tinysrgb&w=1400",
+      "alt": "White cat being brushed"
+    }
+  ],
+  "prices_title": "The grooming menu",
+  "price_tables": [
+    {
+      "title": "Small dogs",
+      "rows": [
+        [
+          "Bath and tidy",
+          "S$50"
+        ],
+        [
+          "Full groom",
+          "S$85"
+        ]
+      ],
+      "note": "Sample prices."
+    },
+    {
+      "title": "Big dogs",
+      "rows": [
+        [
+          "Bath and tidy",
+          "S$90"
+        ],
+        [
+          "Full groom",
+          "S$170"
+        ]
+      ],
+      "note": "Sample prices."
+    },
+    {
+      "title": "Cats",
+      "rows": [
+        [
+          "Basic groom",
+          "S$65"
+        ],
+        [
+          "Lion cut",
+          "S$100"
+        ]
+      ],
+      "note": "Sample prices."
+    }
+  ],
+  "pick_title": "What does your pet need?",
+  "problems": [
+    {
+      "name": "A bath and blow-dry",
+      "message": "my pet needs a bath.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6131580/pexels-photo-6131580.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Groomer blow-drying a small dog"
+      }
+    },
+    {
+      "name": "A haircut",
+      "message": "my pet needs a haircut.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6130977/pexels-photo-6130977.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "Cat having a trim"
+      }
+    },
+    {
+      "name": "Cat grooming",
+      "message": "I'd like to book a cat groom.",
+      "photo": {
+        "url": "https://images.pexels.com/photos/6816855/pexels-photo-6816855.jpeg?auto=compress&cs=tinysrgb&w=1400",
+        "alt": "White cat being brushed"
+      }
+    }
+  ],
+  "checklist": {
+    "title": "Every full groom includes",
+    "groups": [
+      {
+        "title": "Clean",
+        "icon": "drop",
+        "items": [
+          "Bath with gentle shampoo",
+          "Blow-dry and brush-out",
+          "Ear cleaning"
+        ]
+      },
+      {
+        "title": "Tidy",
+        "icon": "scissors",
+        "items": [
+          "Haircut of your choice",
+          "Nail trim",
+          "Paw pad trim"
+        ]
+      }
+    ]
+  },
+  "steps": [
+    {
+      "title": "WhatsApp us",
+      "text": "Your pet's breed and size."
+    },
+    {
+      "title": "Pick a time",
+      "text": "We confirm the price and slot."
+    },
+    {
+      "title": "Pick up",
+      "text": "We send you a photo when they're ready."
+    }
+  ],
+  "reviews": [
+    {
+      "author": "Rachel L.",
+      "stars": 5,
+      "text": "My nervous poodle came back relaxed. They took their time."
+    },
+    {
+      "author": "Hafiz M.",
+      "stars": 5,
+      "text": "Great lion cut on our Persian. Very gentle with her."
+    },
+    {
+      "author": "Joanne T.",
+      "stars": 5,
+      "text": "Clear prices and they sent a photo when he was done."
+    }
+  ],
+  "faq": [
+    {
+      "q": "Do you groom cats?",
+      "a": "Yes, cats and dogs of all sizes."
+    },
+    {
+      "q": "How long does it take?",
+      "a": "Most grooms take 2 to 3 hours."
+    },
+    {
+      "q": "What if my pet is nervous?",
+      "a": "Tell us when you book. We go slowly and stop if they're stressed."
+    }
+  ]
+}
