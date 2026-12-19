@@ -388,8 +388,8 @@ def render_v2(shop, preview, H):
         rv = shop.get("reviews", [])
         if not rv and not rating:
             return ""
-        cards = "".join(f'<figure class="rev"><div class="stars" aria-label="{esc(r.get("stars", 5))} out of 5">{H.stars(r.get("stars", 5))}</div>'
-                        f'<blockquote>“{esc(r["text"])}”</blockquote><cite>{esc(r.get("cite") or (r["author"] + ", on " + r.get("source", source)))}</cite></figure>' for r in rv[:3])
+        cards = "".join(('<figure class="rev">' + (f'<div class="stars" aria-label="{esc(r["stars"])} out of 5">{H.stars(r["stars"])}</div>' if r.get("stars") else "")
+                         + f'<blockquote>“{esc(r["text"])}”</blockquote><cite>{esc(r.get("cite") or (r["author"] + ", on " + r.get("source", source)))}</cite></figure>') for r in rv[:3])
         big = (f'<div class="bigscore"><b>{esc(rating)}</b><span>{stars}</span><small>{esc(rline)}</small></div>' if rating else "")
         return (f'<section class="sec reviews" id="reviews"><div class="wrap"><div class="head2"><h2>{esc(shop.get("reviews_title", "What customers say"))}</h2>{big}</div>'
                 f'<div class="reviews-grid">{cards}</div></div></section>')
