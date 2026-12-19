@@ -577,7 +577,9 @@ def render_v2(shop, preview, H):
         hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div><div class="polas">{polas}</div></div></section>'
                 + marquee([p["name"] for p in shop.get("problems", [])], "▶"))
-        order = [picker("tiles"), f'<section class="sec quote-sec"><div class="wrap">{prices()}</div></section>' if prices() else "",
+        road = ('<svg class="pb-road" viewBox="0 0 300 70" aria-hidden="true"><path class="r" d="M14 50C80 50 90 18 150 18S220 50 286 50"/>'
+                '<circle class="p" cx="14" cy="50" r="9"/><circle class="p" cx="286" cy="50" r="9"/></svg>')
+        order = [picker("tiles"), price_band("route", road, '<span class="pb-boxtape" aria-hidden="true">This side up ↑ This side up ↑</span>', 1, "Get a moving quote"),
                  steps("road"), checklist(), reviews(), faq()]
     elif design == "hotline":
         big = esc(phone or wa_show)
@@ -1048,6 +1050,13 @@ h1 mark{background:none;color:transparent;-webkit-text-stroke:2.5px var(--ink)}
 .contact-sec{background:var(--o)}.card-place{background:#fff;border:3px solid var(--ink)}.lines li{border-color:#0003}
 .foot{background:var(--ink);color:#fff}
 @media (max-width:900px){.hero-in{grid-template-columns:1fr}.price-card.quote{grid-template-columns:1fr}.steps.road .steps-list{grid-template-columns:1fr}.steps.road .steps-list::before{display:none}}
+
+/* prices: a moving box with packing tape, over the move */
+.pb-route .eyebrow{color:#ffd23f}
+.pb-road{display:block;margin-top:34px;width:300px;height:70px}.pb-road .r{fill:none;stroke:#fff;stroke-width:4;stroke-dasharray:12 10;stroke-linecap:round}.pb-road .p{fill:#ffd23f;stroke:#151515;stroke-width:3}
+.pb-route .pb-card{background:#d9b382;background-image:repeating-linear-gradient(90deg,#0000 0 3px,#00000008 3px 6px);padding:clamp(54px,5vw,66px) clamp(26px,3.4vw,44px) clamp(26px,3vw,40px);border-radius:6px;box-shadow:0 30px 60px rgba(0,0,0,.5)}
+.pb-boxtape{position:absolute;left:-12px;right:-12px;top:16px;padding:8px 0;text-align:center;font:700 12px/1 var(--body);letter-spacing:.2em;text-transform:uppercase;color:#7a5a1f;background:#f3e4b5ee;transform:rotate(-1.5deg);box-shadow:0 2px 4px #0003}
+.pb-route .pb-c{background:#fffdf7;padding:clamp(22px,3vw,34px);border-radius:4px}
 """,
 # ---------------------------------------------------------------- plumbing: Hotline
 "hotline": r"""
