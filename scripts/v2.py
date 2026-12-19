@@ -643,9 +643,31 @@ def render_v2(shop, preview, H):
         hero = (facts_strip() + f'<section class="hero fr"><div class="wrap fr-in"><div class="fr-copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
                 f'<p class="lede">{tagline}</p><div class="fr-cta">{main_btn}{call_link}</div>{fr_rate}</div>'
                 f'<div class="fr-wall" aria-hidden="true">{frames}{stickers}</div></div></section>')
-        pr = prices()
-        frp = (f'<section class="sec fr-prices" id="prices"><div class="wrap"><div class="head2"><h2>{esc(shop.get("prices_title", "Prices"))}</h2>'
-               + (f'<p>{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else "") + f'</div><div class="fr-q">{pr}</div></div></section>') if pr else ""
+        def frame_price():
+            # Prices as a framed order slip hung on a dimmed gallery wall, with moulding corner samples beside it.
+            qc = shop.get("quote_card")
+            tables = shop.get("price_tables", [])
+            if not qc and not tables:
+                return ""
+            bg = photos[shop.get("prices_photo", 1 if len(photos) > 1 else 0)] if photos else None
+            if tables:
+                inner = "".join(f'<div class="fp-t"><h3>{esc(t["title"])}</h3><ul>' + "".join(f'<li><span>{esc(r[0])}</span><i></i><b>{esc(r[-1])}</b></li>' for r in t["rows"]) + "</ul>"
+                                + (f'<p class="pn">{esc(t["note"])}</p>' if t.get("note") else "") + "</div>" for t in tables[:2])
+            else:
+                inner = ('<p class="fp-l">Tell us these and we will give you a price:</p><ol class="fp-ol">'
+                         + "".join(f'<li><span class="n">{n + 1}</span><b>{esc(t)}</b><i aria-hidden="true"></i></li>' for n, t in enumerate(qc.get("items", [])[:4])) + "</ol>")
+            btn = f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc((qc or {}).get("button", main_label))}</a>' if first else ""
+            dims = ('<svg class="fp-dim" viewBox="0 0 120 96" aria-hidden="true"><rect x="22" y="12" width="76" height="62" rx="1"/><rect class="m" x="32" y="22" width="56" height="42"/>'
+                    '<path class="a" d="M22 86h76M22 82v8M98 82v8M108 12v62M104 12h8M104 74h8"/><text x="60" y="95">W</text><text x="116" y="47">H</text></svg>')
+            intro = f'<p class="fp-i">{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else ""
+            title = esc((qc or {}).get("title", "Ask for a price")) if qc else esc(shop.get("prices_title", "Prices"))
+            return (f'<section class="sec fp" id="prices"><figure class="fp-bg">{img(bg)}</figure><div class="wrap fp-in">'
+                    f'<div class="fp-copy"><span class="eyebrow">{esc(shop.get("prices_title", "Prices"))}</span><h2>{title}</h2>{intro}'
+                    '<div class="fp-cs" aria-hidden="true"><i class="c0"></i><i class="c1"></i><i class="c2"></i><i class="c3"></i></div></div>'
+                    f'<div class="fp-frame"><span class="fr-nail" aria-hidden="true"></span><div class="fp-mat"><div class="fp-ruler" aria-hidden="true"></div>'
+                    f'<div class="fp-body">{dims}<div class="fp-list">{inner}</div></div>{btn}</div></div></div></section>')
+
+        frp = frame_price()
         order = [objects("What are you framing?"), services("labels"), frp, steps(), hours_arc(), reviews(), faq()]
     elif design == "upholster":
         # Refs (Squarespace showcase): Stretch Squared (a small two-line label ending in a dash), Frankly Good Coffee
@@ -1482,6 +1504,32 @@ h1 mark,h2 mark{background:none;color:var(--oak);font-style:italic;font-weight:4
 .svc{background:var(--paper)}.svc.labels .grid{gap:18px}
 .svc.labels .svc-card{background:#fff;border-radius:0;padding:24px 26px;box-shadow:0 1px 0 var(--line);border-left:3px solid var(--oak)}
 .svc.labels .svc-card .ic{display:none}.svc.labels h3{font-family:var(--head);font-size:26px;font-weight:500;margin-bottom:6px}.svc.labels p{opacity:.75}
+/* prices: a framed order slip hung on a dimmed gallery wall */
+.fp{position:relative;background:#1d1a16;color:var(--paper);overflow:hidden}
+.fp-bg{position:absolute;inset:0;margin:0}.fp-bg img{width:100%;height:100%;object-fit:cover;display:block}
+.fp-bg::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,rgba(29,26,22,.92) 0%,rgba(29,26,22,.82) 45%,rgba(29,26,22,.45) 100%)}
+.fp-in{position:relative;display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(32px,6vw,90px);align-items:center}
+.fp .eyebrow{color:#e8c36a}.fp h2{margin:12px 0 16px;color:var(--paper)}.fp-i{font-size:18px;opacity:.8;max-width:420px;margin:0}
+.fp-cs{display:flex;gap:14px;margin-top:36px}
+.fp-cs i{width:62px;height:62px;border-top:14px solid;border-left:14px solid;box-shadow:inset 3px 3px 0 #ffffff1f,-1px -1px 0 #0006}
+.fp-cs .c0{border-color:#a8743f}.fp-cs .c1{border-color:#1b1916}.fp-cs .c2{border-color:#c9a24f}.fp-cs .c3{border-color:#efe9dd}
+.fp-frame{position:relative;padding:20px;background:linear-gradient(135deg,#b78752,#8d5f34 60%,#7a4f2b);box-shadow:0 34px 60px rgba(0,0,0,.5),inset 0 0 0 1px #ffffff2e;margin-top:30px}
+.fp-frame .fr-nail{top:-40px}
+.fp-mat{background:#fbf8f1;color:var(--ink);padding:clamp(24px,3.4vw,44px);box-shadow:inset 3px 3px 10px rgba(0,0,0,.2)}
+.fp-ruler{height:16px;margin:0 0 22px;border-bottom:1px solid #1d1a1655;
+ background:repeating-linear-gradient(90deg,#1d1a1688 0 1px,transparent 1px 10px) bottom/100% 7px no-repeat,repeating-linear-gradient(90deg,#1d1a16aa 0 1px,transparent 1px 50px) bottom/100% 15px no-repeat}
+.fp-body{display:grid;grid-template-columns:118px 1fr;gap:26px;align-items:start}
+.fp-dim{width:118px;height:auto;fill:none;stroke:var(--ink);stroke-width:2;stroke-linecap:round}.fp-dim .m{stroke:var(--oak);stroke-dasharray:3 5}
+.fp-dim .a{stroke:var(--oak)}.fp-dim text{fill:var(--oak);stroke:none;font:600 11px var(--body);text-anchor:middle}
+.fp-l{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--oak);margin:0 0 6px}
+.fp-ol{list-style:none;margin:0;padding:0}
+.fp-ol li{display:flex;align-items:baseline;gap:12px;padding:13px 0}
+.fp-ol .n{font-family:var(--head);font-style:italic;font-size:22px;color:var(--oak);min-width:18px}.fp-ol b{font-weight:500;font-size:17px;white-space:nowrap}
+.fp-ol i{flex:1;border-bottom:1.5px solid #1d1a1640;transform:translateY(-3px)}
+.fp-t h3{font-family:var(--head);font-size:26px;font-weight:500;margin:0 0 8px}.fp-t ul{list-style:none;margin:0 0 18px;padding:0}
+.fp-t li{display:flex;align-items:baseline;gap:10px;padding:10px 0}.fp-t li i{flex:1;border-bottom:1.5px dotted #1d1a1655}.fp-t li b{font-family:var(--head);font-size:22px;font-weight:500}
+.fp-mat .btn{margin-top:26px}
+@media (max-width:900px){.fp-in{grid-template-columns:1fr}.fp-bg::after{background:rgba(29,26,22,.82)}.fp-body{grid-template-columns:1fr}.fp-dim{width:96px}.fp-cs{margin-top:24px}.fp-cs i{width:48px;height:48px;border-width:11px}}
 .fr-prices{background:#fff}.fr-q{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px}
 .fr-q .price-card{background:var(--paper);padding:30px;border-radius:0;outline:1px solid var(--line);outline-offset:-10px}
 .fr-q h3{font-family:var(--head);font-size:28px;font-weight:500;margin-bottom:10px}.fr-q ul:not(.checks){list-style:none;margin:0;padding:0}
