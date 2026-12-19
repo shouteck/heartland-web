@@ -73,6 +73,10 @@ section{position:relative}
  .top nav{display:none}.contact{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}
  .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:flex}
 }
+.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:18px;padding-bottom:clamp(40px,6vw,80px)}.strip figure{margin:0}
+.strip img{width:100%;aspect-ratio:4/3;object-fit:cover;border-radius:18px;display:block}
+.d-frost .strip img{border-radius:26px;box-shadow:0 22px 44px rgba(6,34,70,.18)}
+.d-hotline .strip img{border-radius:var(--r,14px);border:3px solid var(--n,#0b1030);box-shadow:8px 8px 0 var(--c,#00e5ff)}
 @media (max-width:560px){.grid{grid-template-columns:1fr}}
 
 :root{--paper:#fff3d6;--ink:#2a0d00;--line:rgba(42,13,0,.18);--head:"Bricolage Grotesque",sans-serif;--body:"Bricolage Grotesque",sans-serif;--red:#e2321b;--egg:#ffc933;--leaf:#2f8f4e;--r:24px}
