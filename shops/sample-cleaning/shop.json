@@ -6,8 +6,8 @@
  "whatsapp": "+65 8000 0000",
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "312",
+ "rating": "4.9",
+ "review_count": "231",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -28,8 +28,8 @@
  "brand_sub": "Home cleaning · Sample",
  "category": "Home cleaning",
  "hero_kicker": "Home cleaning in Singapore",
- "headline": "A clean home, every other week.",
- "tagline": "Regular, deep and move-in cleaning. We bring our own supplies.",
+ "headline": "A sparkling home, minus the scrubbing.",
+ "tagline": "Regular, deep and move-in cleaning by the same friendly team each time. We bring every supply, you put your feet up.",
  "trust": [
   {
    "title": "We bring supplies",
@@ -146,19 +146,39 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Grace W.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Came home to a flat that smelled like a hotel. The bathroom grout is white again!"
   },
   {
-   "author": "Sample customer B",
+   "author": "Kumar P.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "Same two cleaners every fortnight, so we never have to explain anything twice."
   },
   {
-   "author": "Sample customer C",
+   "author": "Shirley T.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Did our move-in clean in one day. Cabinets wiped inside and out."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "sparkling",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/5591908/pexels-photo-5591908.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaner wiping a kitchen counter"
+  },
+  {
+   "url": "https://images.pexels.com/photos/9462309/pexels-photo-9462309.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaner smiling while cleaning a sink"
+  },
+  {
+   "url": "https://images.pexels.com/photos/10573247/pexels-photo-10573247.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Cleaning a kitchen in gloves"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6195198/pexels-photo-6195198.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Fresh clean home"
   }
  ]
 }

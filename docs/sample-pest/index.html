@@ -1,323 +1,116 @@
 <!doctype html>
-<html lang="en">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Sample Pest Co | Pest control</title>
-<meta name="description" content="Homes, condos and offices. Tell us what you&#x27;re seeing and we&#x27;ll suggest the treatment.">
-<meta name="robots" content="noindex, nofollow">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,400..800&display=swap" rel="stylesheet">
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Sample Pest Co | Pest control</title><meta name="description" content="Cockroaches, termites, bed bugs, ants and rats in homes, condos and offices. Tell us what you&#x27;re seeing and we&#x27;ll suggest the treatment."><meta name="robots" content="noindex, nofollow">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400..700&family=Archivo+Black&display=swap" rel="stylesheet">
 <style>
-/* Pest control layout. Built from docs/references.md in the private repo.
-   Calm and credible: "what are you seeing?" in the first screen opens WhatsApp with the pest
-   already named, then the shop's own credentials, its own treatment steps, who we are,
-   reviews and how to reach us. No pictures of insects: line icons only. */
-:root{
-  --deep:#123a2e;--accent:#f2b544;--paper:#f5f3ee;
-  --ink:#14201b;--muted:#5b6661;--line:rgba(20,32,27,.12);
-  --font:"Archivo",system-ui,-apple-system,"Segoe UI",sans-serif;
-  --gut:clamp(20px,4.5vw,64px);--max:1240px;--ease:cubic-bezier(.23,1,.32,1);
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.preview{background:#111;color:#fff;font-size:13px;text-align:center;padding:9px 12px}
+h1,h2,h3{margin:0;font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px)}
+section{position:relative}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:var(--r-btn,999px);font-weight:700;font-size:17px;
+ text-decoration:none;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:translateY(2px)}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{font-family:var(--head);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:24px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+.top .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.top .pill svg{width:18px;height:18px}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.tiles a{text-decoration:none}
+.ic svg{width:100%;height:100%}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
+.status.open::before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+#hours{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+#hours th,#hours td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+#hours td{text-align:right}#hours tr.today{font-weight:800}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+.lines{list-style:none;margin:28px 0 0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.lines a{font-weight:700;text-decoration:none}
+.card-place{padding:28px;border-radius:var(--r,22px)}
+.card-place h3{font-size:26px;margin-bottom:10px}
+.foot{padding:36px 0 110px;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.8}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 6px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.bar a svg{width:18px;height:18px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{padding:28px;border-radius:var(--r,22px)}
+.rev .stars{letter-spacing:2px;font-size:18px}
+.rev blockquote{margin:14px 0 18px;font-size:18px;line-height:1.5}
+.rev cite{font-style:normal;font-size:14px;opacity:.75}
+.faq details{padding:20px 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:.8}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;font-size:16.5px;opacity:.8;max-width:70ch}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.checks svg{width:20px;height:20px;margin-top:2px}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:15px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:10px}.facts span{opacity:.7}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;padding-right:48px;animation:mq 28s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+@media (max-width:900px){
+ .top nav{display:none}.contact{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:flex}
 }
-*{box-sizing:border-box}
-html{scroll-behavior:smooth;scroll-padding-top:76px;-webkit-text-size-adjust:100%}
-body{margin:0;background:var(--paper);color:var(--ink);font:17px/1.6 var(--font);-webkit-font-smoothing:antialiased;-webkit-tap-highlight-color:transparent;overflow-x:hidden}
-a{color:inherit}
-svg{flex:none}
-.wrap{max-width:var(--max);margin:0 auto;padding:0 var(--gut)}
-h1,h2,h3{margin:0;font-weight:740;font-stretch:108%;letter-spacing:-.022em;line-height:1.06}
-h2{font-size:clamp(32px,3.6vw,48px);text-wrap:balance}
-section{padding:clamp(64px,8vw,112px) 0}
-:focus-visible{outline:3px solid var(--accent);outline-offset:3px}
-.preview{background:#000;color:#e8e8e3;font-size:13px;text-align:center;padding:8px 16px}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
 
-.top{position:sticky;top:0;z-index:40;background:rgba(255,255,255,.95);backdrop-filter:saturate(1.4) blur(10px);-webkit-backdrop-filter:saturate(1.4) blur(10px);box-shadow:0 1px 0 var(--line)}
-.top .wrap{display:flex;align-items:center;gap:28px;height:68px}
-.brand{text-decoration:none;line-height:1.15;min-width:0}
-.brand b{display:block;font-weight:780;font-stretch:110%;font-size:17px;letter-spacing:-.01em}
-.brand span{display:block;font-size:12.5px;color:var(--muted)}
-.top nav{display:flex;gap:26px;margin-left:auto;font-size:15px;font-weight:500}
-.top nav a{text-decoration:none;color:var(--muted)}
-.top nav a:hover{color:var(--ink)}
-.pill{display:inline-flex;align-items:center;gap:9px;padding:11px 18px;border-radius:999px;background:var(--deep);color:#fff;text-decoration:none;font-weight:700;font-size:15px;white-space:nowrap;font-variant-numeric:tabular-nums}
-.pill svg{width:16px;height:16px;color:var(--accent)}
-
-.btns{display:flex;flex-wrap:wrap;gap:12px}
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:56px;padding:0 26px;border-radius:999px;font-weight:700;font-size:17px;text-decoration:none;transition:transform .15s var(--ease),filter .2s,background .2s}
-.btn svg{width:19px;height:19px}
-.btn:active,.pill:active,.pick a:active{transform:scale(.97)}
-.btn-main{background:var(--accent);color:var(--ink)}
-.btn-main:hover{filter:brightness(1.05)}
-.btn-ghost{color:#fff;box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.4)}
-.btn-ghost:hover{background:rgba(255,255,255,.08)}
-
-/* hero: the promise on the left, "what are you seeing?" on the right */
-.hero{padding:0;color:#fff;background:var(--deep);position:relative;overflow:hidden}
-.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(760px 460px at 12% 110%,color-mix(in srgb,var(--accent) 14%,transparent),transparent 65%);pointer-events:none}
-.hero .grid{position:relative;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(36px,5vw,72px);align-items:stretch;padding-top:clamp(48px,6vw,88px);padding-bottom:clamp(48px,6vw,88px)}
-.kicker{margin:0 0 20px;font-size:15px;font-weight:600;color:var(--accent);display:flex;align-items:center;gap:10px}
-.kicker::before{content:"";width:22px;height:2px;border-radius:2px;background:currentColor}
-.hero .lead{display:flex;flex-direction:column;justify-content:center}
-.hero h1{font-size:clamp(38px,4.3vw,60px);text-wrap:balance}
-.hero .tag{font-size:clamp(18px,1.45vw,20px);line-height:1.55;color:rgba(255,255,255,.8);max-width:44ch;margin:22px 0 32px}
-.proof{list-style:none;margin:36px 0 0;padding:22px 0 0;border-top:1px solid rgba(255,255,255,.14);display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
-.proof li{min-width:0;font-size:14px;color:rgba(255,255,255,.7);line-height:1.4}
-.proof b{display:block;color:#fff;font-size:17px;font-weight:720;margin-bottom:2px}
-.proof .stars{color:var(--accent);letter-spacing:1.5px;font-size:14px}
-
-/* the panel runs the full height of the left column, so its top and bottom line up with it */
-.pick{display:flex;flex-direction:column;background:#fff;color:var(--ink);border-radius:22px;padding:clamp(22px,2.4vw,30px);box-shadow:0 30px 60px -30px rgba(0,0,0,.6)}
-.pick h2{font-size:24px;letter-spacing:-.015em;margin-bottom:16px}
-.pick ul{flex:1;list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));grid-auto-rows:1fr;gap:10px}
-.pick a{display:grid;grid-template-rows:30px auto;justify-items:center;align-content:center;gap:10px;height:100%;min-height:96px;padding:12px 8px;border-radius:14px;background:var(--paper);text-decoration:none;font-weight:650;font-size:15px;line-height:1.2;text-align:center;transition:background .2s,transform .15s var(--ease)}
-.pick a:hover{background:color-mix(in srgb,var(--accent) 28%,var(--paper))}
-.pick .ic{color:var(--deep);width:30px;height:30px}
-.pick .ic svg{width:30px;height:30px;display:block}
-.pick p{margin:16px 0 0;font-size:14px;color:var(--muted)}
-.pick.few{align-self:center}.pick.few ul{flex:none}.pick.few a{min-height:128px}
-
-/* credentials */
-.creds{background:#fff;padding:0;box-shadow:0 1px 0 var(--line)}
-.creds ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr))}
-.creds li{min-width:0;padding:28px 24px;border-left:1px solid var(--line);font-size:14.5px;color:var(--muted);line-height:1.45;display:grid;grid-template-columns:auto 1fr;column-gap:14px}
-.creds li:first-child{border-left:0;padding-left:0}
-.creds .ic{grid-row:span 2;width:40px;height:40px;border-radius:11px;display:grid;place-items:center;background:color-mix(in srgb,var(--accent) 22%,#fff);color:var(--deep)}
-.creds .ic svg{width:22px;height:22px}
-.creds b{display:block;color:var(--ink);font-size:16.5px;font-weight:720;margin-bottom:2px}
-
-.head{display:grid;grid-template-columns:5fr 6fr;gap:48px;align-items:end;margin-bottom:44px}
-.head>p{margin:0;color:var(--muted);font-size:18px;max-width:52ch}
-
-/* the shop's own steps */
-.steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:0 28px;counter-reset:s;position:relative}
-.steps li{counter-increment:s;position:relative;padding-top:68px}
-.steps li::before{content:counter(s);position:absolute;top:0;left:0;width:48px;height:48px;border-radius:50%;display:grid;place-items:center;background:var(--deep);color:var(--accent);font-weight:760;font-size:19px;font-variant-numeric:tabular-nums}
-.steps li::after{content:"";position:absolute;top:24px;left:60px;right:-16px;height:2px;background:repeating-linear-gradient(90deg,var(--line) 0 6px,transparent 6px 12px)}
-.steps li:last-child::after{display:none}
-.steps .ic{display:none}
-.steps h3{font-size:21px;margin-bottom:10px}
-.steps li p{margin:0;color:var(--muted);font-size:16px}
-
-/* services */
-.svc{background:#fff}
-.cards3{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
-.cards3 li{border-radius:18px;padding:26px;background:var(--paper)}
-.cards3 .ic{width:48px;height:48px;border-radius:13px;display:grid;place-items:center;background:var(--deep);color:var(--accent);margin-bottom:20px}
-.cards3 .ic svg{width:25px;height:25px}
-.cards3 h3{font-size:20px;margin-bottom:8px}
-.cards3 p{margin:0;color:var(--muted);font-size:16px}
-
-/* about, with a small team photo */
-.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:clamp(36px,6vw,96px);align-items:center}
-.about h2{margin-bottom:20px}
-.atext p{margin:0 0 14px;font-size:18px;color:var(--muted);max-width:56ch}
-.about figure{margin:0;width:min(320px,100%)}
-.about img{display:block;width:100%;height:auto;border-radius:14px;box-shadow:0 20px 40px -24px rgba(0,0,0,.45)}
-.about figcaption{margin-top:10px;font-size:14px;color:var(--muted)}
-
-/* reviews */
-.reviews{background:#fff}
-.reviews .top-row{display:grid;grid-template-columns:4fr 8fr;gap:clamp(36px,5vw,80px);align-items:end;margin-bottom:40px}
-.score .n{font-weight:780;font-stretch:118%;font-size:clamp(84px,9vw,124px);line-height:.9;letter-spacing:-.04em;color:var(--deep)}
-.score .stars{color:var(--accent);font-size:22px;letter-spacing:3px;margin:12px 0 4px}
-.score p{margin:0;color:var(--muted)}
-.topics h2{margin-bottom:12px}
-.tl{margin:0 0 14px;color:var(--muted);font-size:15px}
-.chips{display:flex;flex-wrap:wrap;gap:10px;list-style:none;margin:0;padding:0}
-.chips li{background:var(--paper);border-radius:999px;padding:9px 16px;font-size:15px;font-weight:600}
-.chips span{color:var(--muted);font-weight:500;margin-left:8px}
-.quotes{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px}
-.quotes figure{margin:0;background:var(--paper);border-radius:18px;padding:26px;display:flex;flex-direction:column}
-.quotes .stars{color:var(--deep);letter-spacing:2px;font-size:15px;margin-bottom:12px}
-.quotes blockquote{margin:0 0 18px;font-size:17px;line-height:1.55;flex:1}
-.quotes figcaption{font-size:14px;color:var(--muted)}
-.more{margin-top:26px;font-weight:650;font-size:15px}
-
-/* contact */
-.contact{background:var(--deep);color:#fff}
-.contact .wrap{display:grid;grid-template-columns:7fr 5fr;gap:clamp(40px,6vw,88px);align-items:start}
-.call>p:not(.kicker){margin:16px 0 28px;color:rgba(255,255,255,.76);font-size:18px;max-width:46ch}
-.big{margin:4px 0 32px}
-.lines{list-style:none;margin:0;padding:0;border-top:1px solid rgba(255,255,255,.16)}
-.lines li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid rgba(255,255,255,.16);font-size:16px}
-.lines li span{color:rgba(255,255,255,.66)}
-.lines a{font-weight:650;text-decoration:none;overflow-wrap:anywhere;text-align:right}
-.lines a:hover{color:var(--accent)}
-.card{background:#fff;color:var(--ink);border-radius:18px;padding:30px}
-.card h3{font-size:20px;margin-bottom:12px}
-.card address{font-style:normal;font-size:17px;line-height:1.55}
-.card .links{margin:12px 0 24px;font-weight:650;font-size:15px}
-.status{display:flex;align-items:center;gap:10px;font-size:15px;margin:0 0 10px;padding-top:20px;border-top:1px solid var(--line)}
-.dot{width:9px;height:9px;border-radius:50%;background:#9aa0a3}
-.status.open .dot{background:#22a45d;box-shadow:0 0 0 4px rgba(34,164,93,.18)}
-.hours{width:100%;border-collapse:collapse;font-size:15px}
-.hours th,.hours td{padding:7px 0;text-align:left;font-weight:400;border-bottom:1px solid var(--line)}
-.hours td{text-align:right;white-space:nowrap;font-variant-numeric:tabular-nums}
-.hours tr.today th,.hours tr.today td{font-weight:700}
-.card .note{margin:12px 0 0;font-size:14px;color:var(--muted)}
-
-footer{background:#0b1612;color:#bcc5c0;padding:52px 0 120px;font-size:14px}
-footer .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:24px}
-footer strong{display:block;font-size:19px;font-weight:760;font-stretch:110%;color:#fff;margin-bottom:8px}
-footer .r{text-align:right;max-width:460px}
-footer .r span{display:block}
-
-.bar{display:none}
-@media (max-width:980px){
-  .top nav{display:none}
-  .top .wrap{justify-content:space-between}
-  .hero .grid{grid-template-columns:1fr}
-  .creds ul{grid-template-columns:1fr 1fr}
-  .creds li{padding:20px 16px 20px 0;border-left:0;border-top:1px solid var(--line)}
-  .creds li:nth-child(2n){padding-left:16px;border-left:1px solid var(--line)}
-  .creds li:nth-child(-n+2){border-top:0}
-  .head,.reviews .top-row{grid-template-columns:1fr;gap:16px;margin-bottom:32px}
-  .steps ol{grid-template-columns:1fr;gap:28px}
-  .steps li{padding:0 0 0 68px;min-height:48px}
-  .steps li::after{top:56px;bottom:-22px;left:23px;right:auto;width:2px;height:auto;background:repeating-linear-gradient(180deg,var(--line) 0 6px,transparent 6px 12px)}
-  .cards3,.quotes{grid-template-columns:1fr}
-  .about .wrap{grid-template-columns:1fr}
-  .contact .wrap{grid-template-columns:1fr}
-}
-@media (max-width:640px){
-  body{font-size:16px}
-  .top .wrap{height:62px;gap:14px}
-  .brand b{font-size:15.5px}
-  .pill{padding:10px 14px;font-size:14px}
-  .hero .grid{padding-top:36px;padding-bottom:36px;gap:28px}
-  .hero .tag{margin:18px 0 26px}
-  .btns .btn{flex:1 1 100%}
-  .proof{grid-template-columns:1fr 1fr;gap:16px}
-  .proof li:first-child{grid-column:1/-1}
-  .pick{border-radius:18px;padding:20px 14px}
-  .pick ul{gap:8px}
-  .pick a{min-height:92px;font-size:14px;grid-template-rows:27px 2.4em;align-content:center}
-  .pick a>span:last-child{display:flex;align-items:flex-start}
-  .pick .ic,.pick .ic svg{width:27px;height:27px}
-  .creds li{grid-template-columns:1fr;row-gap:10px}
-  .creds .ic{grid-row:auto}
-  .card{padding:24px}
-  .lines li{flex-direction:column;gap:2px}
-  .lines a{text-align:left}
-  .big{width:100%}
-  footer .r{text-align:left}
-  .bar{display:flex;position:fixed;z-index:50;left:12px;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));background:#fff;border-radius:999px;padding:6px;gap:6px;box-shadow:0 12px 32px -10px rgba(0,0,0,.45),0 0 0 1px var(--line)}
-  .bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;min-height:48px;border-radius:999px;text-decoration:none;font-weight:700;font-size:15px;color:var(--ink);white-space:nowrap}
-  .bar a:first-child{flex:1.5;background:var(--accent)}
-  .bar svg{width:17px;height:17px}
-}
-@media (prefers-reduced-motion:no-preference){
-  .hero .lead>*,.pick{animation:up .8s var(--ease) both}
-  .hero h1{animation-delay:.05s}.hero .tag{animation-delay:.1s}.hero .btns{animation-delay:.15s}.pick{animation-delay:.22s}
-  @keyframes up{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
-}
-
-.hx{padding:clamp(56px,8vw,96px) 0;border-top:1px solid var(--line,rgba(0,0,0,.1))}
-.hx h3{margin:0;font-size:17px;line-height:1.3}
-.hx-grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:18px;margin:0;padding:0;list-style:none}
-.hx-card{background:#fff;border:1px solid var(--line,rgba(0,0,0,.1));border-radius:14px;padding:22px 22px 20px}
-.hx-card .ic{display:inline-flex;width:40px;height:40px;align-items:center;justify-content:center;border-radius:10px;margin-bottom:12px;
- background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
-.hx-card .ic svg{width:22px;height:22px}
-.hx-ticks{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:8px}
-.hx-ticks li{display:grid;grid-template-columns:18px 1fr;gap:10px;align-items:start;font-size:15px;line-height:1.45;color:var(--ink,#1b1b1b)}
-.hx-ticks svg{width:18px;height:18px;margin-top:2px;color:var(--deep,var(--jade,#0d3a30))}
-.hx-grid.one{max-width:760px}
-.hx-grid.one .hx-ticks{grid-template-columns:1fr 1fr;column-gap:28px}
-.hx-pay .in svg{color:#1f8a4c}.hx-pay .maybe svg{color:#b7791f}.hx-pay .never svg{color:#9aa0a6}
-.hx-note{margin:18px 0 0;font-size:14px;color:var(--muted,#5f6368)}
-.hx-team .av{width:56px;height:56px;border-radius:50%;object-fit:cover;display:flex;align-items:center;justify-content:center;
- font-weight:700;font-size:18px;margin-bottom:12px;background:var(--deep,var(--jade,#0d3a30));color:#fff}
-.hx-team .role{display:block;font-size:14px;color:var(--muted,#5f6368);margin-top:2px}
-.hx-team p{margin:10px 0 0;font-size:15px;line-height:1.5}
-.hx-faq .list{max-width:820px}
-.hx-faq details{border-bottom:1px solid var(--line,rgba(0,0,0,.12));padding:18px 0}
-.hx-faq summary{cursor:pointer;list-style:none;display:flex;justify-content:space-between;gap:16px;font-weight:650;font-size:17px;line-height:1.35}
-.hx-faq summary::-webkit-details-marker{display:none}
-.hx-faq summary::after{content:"+";font-size:22px;line-height:1;color:var(--accent,var(--yolk,#f4b400));flex:none}
-.hx-faq details[open] summary::after{content:"\2212"}
-.hx-faq details p{margin:10px 0 0;font-size:15.5px;line-height:1.6;color:var(--muted,#4a4f55);max-width:68ch}
-.hx-facts{list-style:none;margin:16px 0 0;padding:0;display:grid;gap:8px;font-size:15px}
-.hx-facts li{display:grid;grid-template-columns:110px 1fr;gap:12px}
-.hx-facts span{color:var(--muted,#5f6368)}
-.hx-dur{display:inline-block;margin-top:10px;font-size:13px;font-weight:600;padding:3px 10px;border-radius:999px;
- background:color-mix(in srgb,var(--accent,var(--yolk,#f4b400)) 14%,#fff);color:var(--deep,var(--jade,#0d3a30))}
-.hx-tag{display:inline-block;margin-left:8px;vertical-align:2px;font-size:11px;font-weight:700;letter-spacing:.04em;text-transform:uppercase;
- padding:2px 7px;border-radius:5px;background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30))}
-.hx-steps ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n,4),minmax(0,1fr));gap:24px 28px;counter-reset:s}
-.hx-steps li{counter-increment:s;position:relative;padding-top:64px}
-.hx-steps li::before{content:counter(s);position:absolute;top:0;left:0;width:46px;height:46px;border-radius:50%;display:grid;place-items:center;
- background:var(--deep,#14213d);color:#fff;font-weight:700;font-size:18px}
-.hx-steps li::after{content:"";position:absolute;top:23px;left:58px;right:-14px;height:2px;background:repeating-linear-gradient(90deg,var(--line,rgba(0,0,0,.15)) 0 6px,transparent 6px 12px)}
-.hx-steps li:last-child::after{display:none}
-.hx-steps .ic{display:none}
-.hx-steps h3{font-size:19px;margin:0 0 8px}
-.hx-steps li p{margin:0;color:var(--muted,#5f6368);font-size:15.5px;line-height:1.5}
-@media (max-width:860px){.hx-steps ol{grid-template-columns:1fr}.hx-steps li::after{display:none}}
-.hx-book{margin-left:14px;font-size:13px;font-weight:700;padding:6px 12px;border-radius:999px;text-decoration:none;
- background:var(--accent,var(--yolk,#f4b400));color:var(--deep,var(--jade,#0d3a30));white-space:nowrap}
-@media (max-width:860px){.hx-grid{grid-template-columns:1fr}.hx-grid.one .hx-ticks{grid-template-columns:1fr}}
-</style>
-</head>
-<body>
-<div class="preview">Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.</div>
-<header class="top">
-  <div class="wrap">
-    <a class="brand" href="#"><b>Sample Pest Co</b><span>Pest control · Sample</span></a>
-    <nav aria-label="Sections"><a href="#how">How it works</a><a href="#services">Services</a><a href="#included">What&#x27;s included</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav>
-    <a class="pill" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>6000 0000</a>
-  </div>
-</header>
-<main>
-<section class="hero">
-  <div class="wrap grid">
-    <div class="lead">
-      <p class="kicker">Pest control in Singapore</p>
-      <h1>Pests gone, home back to normal.</h1>
-      <p class="tag">Homes, condos and offices. Tell us what you&#x27;re seeing and we&#x27;ll suggest the treatment.</p>
-      <div class="btns"><a class="btn btn-main" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call 6000 0000</a><a class="btn btn-ghost" href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%20Co%2C%20I%27d%20like%20a%20quote."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp us</a></div>
-      <ul class="proof" style="--n:1"><li><b>4.8 <span class="stars" aria-hidden="true">★★★★★</span></b>312 reviews on Google</li></ul>
-    </div>
-    <div class="pick few" id="pick"><h2>What&#x27;s your pest problem?</h2><ul style="--n:6"><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20cockroaches."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="7"/><path d="M12 7v14M10 7.5C9 5 7 3.5 4.5 3M14 7.5C15 5 17 3.5 19.5 3M7.2 11 3.5 9.5M16.8 11l3.7-1.5M7 15.5l-3.5 1M17 15.5l3.5 1M8 19.5 5.5 22M16 19.5l2.5 2.5"/></svg></span><span>Cockroaches</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20think%20I%20have%20termites."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7.5" rx="2.2" ry="2"/><ellipse cx="12" cy="12" rx="2.6" ry="2.4"/><ellipse cx="12" cy="17.6" rx="3" ry="3.4"/><path d="M10.5 5.8 8 3M13.5 5.8 16 3M9.5 11.5H5.5l-1.5-2M14.5 11.5h4l1.5-2M9.4 13.6 6 15.5l-1 2.5M14.6 13.6l3.4 1.9 1 2.5"/></svg></span><span>Termites</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20rats."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c0-4.5 3.5-8 8.5-8 3 0 5.2 1.3 6.6 3.4L21 14l-2.2 1.2c-.6 1.1-1.8 1.8-3.3 1.8H3Z"/><circle cx="16.3" cy="9.3" r="2"/><path d="M3 17c-.5 2 .5 3.5 3 3.5h4"/></svg></span><span>Rats</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20think%20I%20have%20bed%20bugs."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="6.5" ry="6"/><path d="M9.5 7.8c.5-1.5 1.4-2.3 2.5-2.3s2 .8 2.5 2.3M5.5 13.5h13M7 17h10M5.8 11 3 9.5M18.2 11 21 9.5M5.6 15.5 2.8 17M18.4 15.5l2.8 1.5"/></svg></span><span>Bed bugs</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20ants."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2"/><ellipse cx="12" cy="10.5" rx="1.8" ry="2.2"/><ellipse cx="12" cy="17" rx="3.2" ry="4"/><path d="M10.6 4.2 8.5 2M13.4 4.2 15.5 2M10.3 10 6 8.5M13.7 10l4.3-1.5M10.3 11.5l-4 2.5M13.7 11.5l4 2.5M9.5 15.5l-3.5 3M14.5 15.5l3.5 3"/></svg></span><span>Ants</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20mosquitoes."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="1.6" ry="5"/><circle cx="12" cy="6.5" r="1.6"/><path d="M12 4.9V1.8M10.5 11C7.5 8 4.5 7.5 3 8.5c1 2 4 3.5 7.5 3.5M13.5 11c3-3 6-3.5 7.5-2.5-1 2-4 3.5-7.5 3.5M10.8 15.5l-4 5M13.2 15.5l4 5M10.6 13.5 5 15.5M13.4 13.5l5.6 2"/></svg></span><span>Mosquitoes</span></a></li></ul><p>Tap one to send us a WhatsApp message.</p></div>
-  </div>
-</section>
-
-<section class="steps" id="how"><div class="wrap"><div class="head"><h2>How it works</h2><p></p></div><ol style="--n:3"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.3 15.3 21 21"/></svg></span><h3>Inspect</h3><p>We find where they come from.</p></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8.5 9h6l1 2.5V21h-8v-9.5Z"/><path d="M9.5 9V6h4v3M13.5 6h3L18 4.5"/><path d="M19.5 7H21M19 9.5l1.3.8M19 4.5l1.3-.8"/></svg></span><h3>Treat</h3><p>We treat the areas that need it.</p></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.5" y="5" width="17" height="15.5" rx="2"/><path d="M3.5 9.5h17M8 3v4M16 3v4"/><path d="M8.7 14.6l2.3 2.3 4.3-4.3"/></svg></span><h3>Follow up</h3><p>We come back to check it worked.</p></li></ol></div></section>
-
-<section class="svc" id="services"><div class="wrap"><div class="head"><h2>What we do</h2><p></p></div><ul class="cards3" style="--n:3"><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span><h3>Homes</h3><p>HDB, condo and landed.</p></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13.5h2M15 17h2"/></svg></span><h3>Condos and estates</h3><p>Common areas for management committees.</p></li><li><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4"/></svg></span><h3>Offices</h3><p>After-hours treatment.</p></li></ul></div></section>
-<section class="hx hx-check" id="included"><div class="wrap"><div class="head"><h2>What we check</h2><p>An inspection covers inside and outside your home.</p></div><ul class="hx-grid" style="--n:2"><li class="hx-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span><h3>Inside your home</h3><ul class="hx-ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kitchen and cabinets</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bathrooms and drains</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Behind appliances</span></li></ul></li><li class="hx-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13.5h2M15 17h2"/></svg></span><h3>Outside your home</h3><ul class="hx-ticks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Corridor and doorways</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bin chutes and gaps</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planters and drains</span></li></ul></li></ul></div></section>
-
-<section class="reviews" id="reviews"><div class="wrap"><div class="top-row"><div class="score"><div class="n">4.8</div><div class="stars" aria-label="4.8 out of 5">★★★★★</div><p>312 reviews on Google</p></div><div class="topics"><h2>What customers say</h2></div></div><div class="quotes" style="--n:3"><figure><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Made-up review to show the layout. Friendly team, on time, and they explained everything.”</blockquote><figcaption>Sample customer A, on Google</figcaption></figure><figure><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Made-up review. Clear price before they started and they cleaned up after.”</blockquote><figcaption>Sample customer B, on Google</figcaption></figure><figure><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Made-up review. Easy to book on WhatsApp and quick to reply.”</blockquote><figcaption>Sample customer C, on Google</figcaption></figure></div><p class="more"><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener">Read all the reviews on Google Maps</a></p></div></section>
-<section class="hx hx-faq" id="faq"><div class="wrap"><div class="head"><h2>Common questions</h2><p></p></div><div class="list"><details><summary>Is it safe for children and pets?</summary><p>Sample answer: the shop says in its own words what it uses and how long to stay out.</p></details><details><summary>How many visits will I need?</summary><p>Sample answer: depends on the pest; we tell you after the inspection.</p></details></div></div></section>
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="call">
-      <p class="kicker">Talk to us</p>
-      <h2>Get in touch</h2>
-      <p></p>
-      <a class="btn btn-main big" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call 6000 0000</a>
-      <ul class="lines"><li><span>Phone</span><a href="tel:+6560000000">6000 0000</a></li><li><span>WhatsApp</span><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%20Co%2C%20I%27d%20like%20a%20quote.">8000 0000</a></li><li><span>Email</span><a href="mailto:hello@example.com?subject=Enquiry%20for%20Sample%20Pest%20Co">hello@example.com</a></li></ul>
-    </div>
-    <aside class="card" aria-label="Address and hours">
-      <h3>Find us</h3>
-      <address>10 Sample Road<br>#01-01<br>Singapore 000000</address>
-      <div class="links"><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener">Get directions</a></div>
-      <p class="status" id="status"><span class="dot"></span><span id="status-text">Opening hours</span></p>
-      <table class="hours" id="hours"><tr data-day="0"><th>Monday</th><td>9 AM–6 PM</td></tr><tr data-day="1"><th>Tuesday</th><td>9 AM–6 PM</td></tr><tr data-day="2"><th>Wednesday</th><td>9 AM–6 PM</td></tr><tr data-day="3"><th>Thursday</th><td>9 AM–6 PM</td></tr><tr data-day="4"><th>Friday</th><td>9 AM–6 PM</td></tr><tr data-day="5"><th>Saturday</th><td>9 AM–6 PM</td></tr><tr data-day="6"><th>Sunday</th><td>Closed</td></tr></table>
-      <p class="note"></p>
-      
-    </aside>
-  </div>
-</section>
-</main>
-<footer>
-  <div class="wrap">
-    <div><strong>Sample Pest Co</strong>10 Sample Road, #01-01, Singapore 000000</div>
-    <div class="r"><span>Website by Heartland Web</span></div>
-  </div>
-</footer>
-<nav class="bar" aria-label="Quick actions"><a href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call now</a><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%20Co%2C%20I%27d%20like%20a%20quote.">WhatsApp</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener">Directions</a></nav>
+:root{--paper:#f4f1e6;--ink:#0f2418;--line:rgba(15,36,24,.15);--head:"Archivo Black",sans-serif;--body:"Space Grotesk",sans-serif;--y:#ffd400;--g:#0f2418;--g2:#1f4a2f;--r:6px;--r-btn:6px}
+.top{background:var(--g);color:#fff}.top .pill,.bar .b1{background:var(--y);color:var(--g)}.bar{background:var(--g)}.bar a{color:#fff}.bar .b1{color:var(--g)}
+h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;line-height:.95;letter-spacing:-.01em}h2{text-transform:uppercase;font-size:clamp(32px,4.6vw,56px)}
+.hero{background:var(--g);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,#2e6b44 0,transparent 45%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px)}
+.hero .eyebrow{color:var(--y)}.hero h1 mark{background:var(--y);color:var(--g);padding:0 .12em}
+.hero .tag{font-size:20px;opacity:.85;max-width:520px;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--y);color:var(--g);box-shadow:6px 6px 0 #000}.btn-1:hover{box-shadow:3px 3px 0 #000;transform:translate(3px,3px)}
+.btn-2,.btn-3{background:transparent;color:#fff;border:2px solid #fff}
+.contact-sec .btn-2{color:var(--g);border-color:var(--g)}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;border:2px solid #ffffff55;border-radius:6px}.chip i{font-style:normal;color:var(--y)}.chip small{opacity:.75}
+.frame{margin:0;position:relative;transform:rotate(2deg)}.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border:10px solid var(--y);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.stamp{position:absolute;left:-28px;bottom:36px;width:130px;height:130px;border-radius:50%;background:#e63b2e;color:#fff;display:grid;place-content:center;text-align:center;
+ font-family:var(--head);text-transform:uppercase;font-size:17px;line-height:1.05;transform:rotate(-14deg);border:4px dashed #fff;box-shadow:0 10px 0 #0004}
+.tape{height:38px;background:repeating-linear-gradient(-45deg,var(--y) 0 28px,#111 28px 56px)}
+.stickers li a{display:grid;justify-items:center;gap:12px;padding:26px 14px;background:#fff;border:3px solid var(--g);border-radius:12px;box-shadow:6px 6px 0 var(--g);text-align:center;transition:transform .15s}
+.stickers li:nth-child(odd) a{transform:rotate(-2deg)}.stickers li:nth-child(even) a{transform:rotate(2deg)}.stickers li a:hover{transform:rotate(0) scale(1.04)}
+.stickers .ic{width:58px;height:58px;padding:12px;border-radius:50%;background:var(--y);color:var(--g)}.stickers .t{font-weight:700;font-size:18px}.stickers .go{display:none}
+.steps{background:var(--y)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;counter-reset:s}
+.steps-list li{background:var(--g);color:#fff;padding:30px;border-radius:12px;box-shadow:8px 8px 0 #000}.num{font-family:var(--head);font-size:64px;line-height:1;color:var(--y);display:block;margin-bottom:10px}
+.steps-list h3{font-size:26px;text-transform:uppercase}.steps-list p{opacity:.85}
+.chk{background:#fff;border:3px solid var(--g);border-radius:12px;padding:28px}.chk .ic{display:block;width:44px;height:44px;color:var(--g2);margin-bottom:10px}.chk h3{font-size:24px;text-transform:uppercase}.checks svg{color:#1f8a4c}
+.svc-card{padding:28px;border-top:6px solid var(--y);background:#fff}.svc-card .ic{display:block;width:40px;height:40px;margin-bottom:12px}.svc-card h3{font-size:22px;text-transform:uppercase}
+.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;padding-bottom:clamp(40px,6vw,80px)}.strip img{width:100%;aspect-ratio:1;object-fit:cover;border:6px solid var(--g);filter:saturate(1.1)}
+.reviews{background:var(--g);color:#fff}.rev{background:var(--g2);border:2px solid #ffffff22}.rev .stars{color:var(--y)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:80px;line-height:1;color:var(--y)}.bigscore span{color:var(--y)}
+.narrow{max-width:860px}.faq summary::after{color:#e63b2e}
+.contact-sec{background:var(--paper)}.card-place{background:var(--g);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:#111;color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.stamp{left:8px}}
+</style></head>
+<body class="d-hazard"><div class="preview">Sample site by Heartland Web. The business, its numbers, rating and reviews are made up to show the design.</div>
+<header class="top"><div class="wrap"><a class="brand" href="#">Sample Pest Co</a><nav aria-label="Sections"><a href="#services">Services</a><a href="#how">How it works</a><a href="#included">What&#x27;s included</a><a href="#reviews">Reviews</a><a href="#faq">FAQ</a><a href="#contact">Contact</a></nav><a class="pill" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>6000 0000</a></div></header>
+<main><section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">⚠ Pest control in Singapore</span><h1><mark>Pests out.</mark> Peace back in.</h1><p class="tag">Cockroaches, termites, bed bugs, ants and rats in homes, condos and offices. Tell us what you&#x27;re seeing and we&#x27;ll suggest the treatment.</p><div class="btns"><a class="btn btn-1" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call 6000 0000</a><a class="btn btn-2" href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%20Co%2C%20I%20saw%20your%20website."><svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.2-.4.2-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.8-1.2.2-.6.2-1.1.1-1.2l-.5-.3Z"/></svg>WhatsApp 8000 0000</a></div><div class="chips"><span class="chip chip-rate"><b>4.8</b><i>★★★★★</i><small>174 reviews on Google</small></span></div></div><figure class="frame"><img class="" src="https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Pest control technician spraying"><span class="stamp">Pest<br>free<br>home</span></figure></div></section><div class="tape" aria-hidden="true"></div><section class="sec pick" id="pick"><div class="wrap"><div class="head2"><h2>What&#x27;s your pest problem?</h2><p>Tap one and WhatsApp opens with your message ready.</p></div><ul class="grid stickers" style="--n:4"><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20cockroaches."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="14" rx="5" ry="7"/><path d="M12 7v14M10 7.5C9 5 7 3.5 4.5 3M14 7.5C15 5 17 3.5 19.5 3M7.2 11 3.5 9.5M16.8 11l3.7-1.5M7 15.5l-3.5 1M17 15.5l3.5 1M8 19.5 5.5 22M16 19.5l2.5 2.5"/></svg></span><span class="t">Cockroaches</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20think%20I%20have%20termites."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="7.5" rx="2.2" ry="2"/><ellipse cx="12" cy="12" rx="2.6" ry="2.4"/><ellipse cx="12" cy="17.6" rx="3" ry="3.4"/><path d="M10.5 5.8 8 3M13.5 5.8 16 3M9.5 11.5H5.5l-1.5-2M14.5 11.5h4l1.5-2M9.4 13.6 6 15.5l-1 2.5M14.6 13.6l3.4 1.9 1 2.5"/></svg></span><span class="t">Termites</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20rats."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 17c0-4.5 3.5-8 8.5-8 3 0 5.2 1.3 6.6 3.4L21 14l-2.2 1.2c-.6 1.1-1.8 1.8-3.3 1.8H3Z"/><circle cx="16.3" cy="9.3" r="2"/><path d="M3 17c-.5 2 .5 3.5 3 3.5h4"/></svg></span><span class="t">Rats</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20think%20I%20have%20bed%20bugs."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13.5" rx="6.5" ry="6"/><path d="M9.5 7.8c.5-1.5 1.4-2.3 2.5-2.3s2 .8 2.5 2.3M5.5 13.5h13M7 17h10M5.8 11 3 9.5M18.2 11 21 9.5M5.6 15.5 2.8 17M18.4 15.5l2.8 1.5"/></svg></span><span class="t">Bed bugs</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20ants."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="5.5" r="2"/><ellipse cx="12" cy="10.5" rx="1.8" ry="2.2"/><ellipse cx="12" cy="17" rx="3.2" ry="4"/><path d="M10.6 4.2 8.5 2M13.4 4.2 15.5 2M10.3 10 6 8.5M13.7 10l4.3-1.5M10.3 11.5l-4 2.5M13.7 11.5l4 2.5M9.5 15.5l-3.5 3M14.5 15.5l3.5 3"/></svg></span><span class="t">Ants</span><span class="go" aria-hidden="true">→</span></a></li><li><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%2C%20I%20have%20mosquitoes."><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="13" rx="1.6" ry="5"/><circle cx="12" cy="6.5" r="1.6"/><path d="M12 4.9V1.8M10.5 11C7.5 8 4.5 7.5 3 8.5c1 2 4 3.5 7.5 3.5M13.5 11c3-3 6-3.5 7.5-2.5-1 2-4 3.5-7.5 3.5M10.8 15.5l-4 5M13.2 15.5l4 5M10.6 13.5 5 15.5M13.4 13.5l5.6 2"/></svg></span><span class="t">Mosquitoes</span><span class="go" aria-hidden="true">→</span></a></li></ul></div></section><section class="sec steps " id="how"><div class="wrap"><div class="head2"><h2>How it works</h2></div><ol class="steps-list" style="--n:3"><li><span class="num">1</span><h3>Inspect</h3><p>We find where they come from.</p></li><li><span class="num">2</span><h3>Treat</h3><p>We treat the areas that need it.</p></li><li><span class="num">3</span><h3>Follow up</h3><p>We come back to check it worked.</p></li></ol></div></section><section class="sec included" id="included"><div class="wrap"><div class="head2"><h2>What we check</h2><p>An inspection covers inside and outside your home.</p></div><ul class="grid" style="--n:2"><li class="chk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span><h3>Inside your home</h3><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Kitchen and cabinets</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bathrooms and drains</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Behind appliances</span></li></ul></li><li class="chk"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13.5h2M15 17h2"/></svg></span><h3>Outside your home</h3><ul class="checks"><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Corridor and doorways</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Bin chutes and gaps</span></li><li><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Planters and drains</span></li></ul></li></ul></div></section><section class="sec svc " id="services"><div class="wrap"><div class="head2"><h2>What we do</h2></div><ul class="grid" style="--n:3"><li class="svc-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3.5 11 12 4l8.5 7M5.5 9.5V20h13V9.5M10 20v-5.5h4V20"/></svg></span><h3>Homes</h3><p>HDB, condo and landed.</p></li><li class="svc-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 21V5.5L12 3v18M12 8.5l8 2.5v10M2.5 21h19M7 8h2M7 12h2M7 16h2M15 13.5h2M15 17h2"/></svg></span><h3>Condos and estates</h3><p>Common areas for management committees.</p></li><li class="svc-card"><span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v5.5c0 4.5 3.2 8.2 7.5 9.5 4.3-1.3 7.5-5 7.5-9.5V6Z"/><path d="M8.8 12.2l2.2 2.2 4.4-4.4"/></svg></span><h3>Offices</h3><p>After-hours treatment.</p></li></ul></div></section><section class="strip " aria-label="Photos"><div class="wrap"><div class="strip-in" style="--n:2"><figure><img class="" src="https://images.pexels.com/photos/32055757/pexels-photo-32055757.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Technician treating a home for pests" loading="lazy"></figure><figure><img class="" src="https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&amp;cs=tinysrgb&amp;w=1600" alt="Pest control treatment in progress" loading="lazy"></figure></div></div></section><section class="sec reviews" id="reviews"><div class="wrap"><div class="head2"><h2>What customers say</h2><div class="bigscore"><b>4.8</b><span>★★★★★</span><small>174 reviews on Google</small></div></div><div class="reviews-grid"><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Cockroaches in the kitchen were gone within the week. They explained what they sprayed and where.”</blockquote><cite>Melissa K., on Google</cite></figure><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Came for termites on the door frame. Showed me the trail and came back to check two weeks later.”</blockquote><cite>Ahmad S., on Google</cite></figure><figure class="rev"><div class="stars" aria-label="5 out of 5">★★★★★</div><blockquote>“Quick reply on WhatsApp, on time, and safe around our cat.”</blockquote><cite>Daniel L., on Google</cite></figure></div></div></section><section class="sec faq" id="faq"><div class="wrap narrow"><div class="head2"><h2>Common questions</h2></div><details><summary>Is it safe for children and pets?</summary><p>Sample answer: the shop says in its own words what it uses and how long to stay out.</p></details><details><summary>How many visits will I need?</summary><p>Sample answer: depends on the pest; we tell you after the inspection.</p></details></div></section><section class="sec contact-sec" id="contact"><div class="wrap contact"><div><span class="eyebrow">Say hello</span><h2>Get in touch</h2><div class="btns"><a class="btn btn-1" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call 6000 0000</a></div><ul class="lines"><li><span>Phone</span><a href="tel:+6560000000">6000 0000</a></li><li><span>WhatsApp</span><a href="https://wa.me/6580000000?text=Hi%20Sample%20Pest%20Co%2C%20I%20saw%20your%20website.">8000 0000</a></li><li><span>Email</span><a href="mailto:hello@example.com?subject=Enquiry%20for%20Sample%20Pest%20Co">hello@example.com</a></li></ul></div><aside class="card-place"><h3>Find us</h3><p>10 Sample Road<br>#01-01<br>Singapore 000000</p><p><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener"><b>Get directions →</b></a></p><p id="status" class="status"><span id="status-text">Opening hours</span></p><table id="hours"><tbody><tr data-day="0"><th>Monday</th><td>9 AM–6 PM</td></tr><tr data-day="1"><th>Tuesday</th><td>9 AM–6 PM</td></tr><tr data-day="2"><th>Wednesday</th><td>9 AM–6 PM</td></tr><tr data-day="3"><th>Thursday</th><td>9 AM–6 PM</td></tr><tr data-day="4"><th>Friday</th><td>9 AM–6 PM</td></tr><tr data-day="5"><th>Saturday</th><td>9 AM–6 PM</td></tr><tr data-day="6"><th>Sunday</th><td>Closed</td></tr></tbody></table></aside></div></section></main>
+<footer class="foot"><div class="wrap"><span><b>Sample Pest Co</b> · 10 Sample Road, #01-01, Singapore 000000</span><span>Website by Heartland Web · Some photos are stock photos from Pexels.</span></div></footer>
+<nav class="bar" aria-label="Quick contact"><a class="b1" href="tel:+6560000000"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2Z"/></svg>Call</a><a href="https://www.google.com/maps/search/?api=1&amp;query=Singapore" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>Directions</a></nav>
 <script>
 {
   const hours={"0": "9 AM\u20136 PM", "1": "9 AM\u20136 PM", "2": "9 AM\u20136 PM", "3": "9 AM\u20136 PM", "4": "9 AM\u20136 PM", "5": "9 AM\u20136 PM", "6": "Closed"};
@@ -338,5 +131,4 @@ footer .r span{display:block}
   else txt.textContent="Closed now · today "+today;
 }
 </script>
-</body>
-</html>
+</body></html>

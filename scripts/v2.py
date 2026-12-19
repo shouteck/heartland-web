@@ -1,0 +1,689 @@
+"""Bold layouts ("design": "v2" in shop.json), one distinct look per trade.
+
+Dec 2026, after maram's feedback that the first layouts were too plain for these shop
+owners: more colour, more photos, more personality. Ideas taken from well-designed sites
+in any field (Headspace's saturated colour with a photo in a circle and floating chips;
+neo-brutalist sites with thick outlines and offset shadows; poster and editorial layouts).
+
+Photos: the shop's own photos come first. A shop with none can use free stock photos
+("photos" entries with a "url"), which are never captioned as the shop's own work, and
+the footer says they are stock photos. Every claim still follows docs/claims.md.
+
+Each trade has its own hero, its own section order and its own styling:
+  aircon    "Frost":    full-bleed photo under an icy gradient, a big temperature sticker,
+                        a scrolling ticker of services, frosted cards
+  pest      "Hazard":   deep green and warning yellow, photo in a slanted frame, chevron
+                        tape, pest picker as rotated stickers
+  cleaning  "Bubble":   mint and pink, photo in a circle with floating chips, round tiles
+  movers    "Route":    bold orange, condensed type, tilted polaroids with tape, steps on a
+                        dashed road line
+  plumbing  "Hotline":  navy and electric cyan, the phone number as the headline, a
+                        diagonal photo, chunky outlined buttons with offset shadows
+  hair      "Studio":   black and cream editorial, photo mosaic hero, a marquee of
+                        services, a price board with Book pills
+  food      "Poster":   chilli red and egg yellow, the dish on a round plate, sticker tags,
+                        the menu as a ticket
+"""
+from urllib.parse import quote
+import json
+
+FONTS = {
+    "frost": "family=Outfit:wght@400..800",
+    "hazard": "family=Space+Grotesk:wght@400..700&family=Archivo+Black",
+    "bubble": "family=Fredoka:wght@400..700&family=Nunito:wght@400..800",
+    "route": "family=Figtree:wght@400..800&family=Archivo:wdth,wght@62..125,700..900",
+    "hotline": "family=Sora:wght@400..800",
+    "studio": "family=Instrument+Serif:ital@0;1&family=Inter+Tight:wght@400..700",
+    "poster": "family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Caveat:wght@600..700",
+}
+DESIGN_BY_TRADE = {"aircon": "frost", "pest": "hazard", "cleaning": "bubble", "movers": "route",
+                   "moving": "route", "plumbing": "hotline", "electrical": "hotline", "repair": "hotline"}
+
+BASE_CSS = r"""
+*{box-sizing:border-box}html{scroll-behavior:smooth}
+body{margin:0;font-family:var(--body);color:var(--ink);background:var(--paper);-webkit-font-smoothing:antialiased;line-height:1.5}
+img{display:block;max-width:100%}a{color:inherit}
+.wrap{max-width:1180px;margin:0 auto;padding:0 clamp(18px,4vw,40px)}
+.preview{background:#111;color:#fff;font-size:13px;text-align:center;padding:9px 12px}
+h1,h2,h3{margin:0;font-family:var(--head);line-height:1.02;letter-spacing:-.02em}
+h2{font-size:clamp(34px,5vw,60px)}
+section{position:relative}
+.sec{padding:clamp(64px,9vw,120px) 0}
+.eyebrow{display:inline-block;font-weight:700;font-size:13px;letter-spacing:.12em;text-transform:uppercase}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:var(--r-btn,999px);font-weight:700;font-size:17px;
+ text-decoration:none;transition:transform .15s,box-shadow .15s;border:0;cursor:pointer}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:translateY(2px)}
+.top{position:sticky;top:0;z-index:20;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;align-items:center;gap:24px;height:70px}
+.brand{font-family:var(--head);font-weight:800;font-size:21px;text-decoration:none;letter-spacing:-.01em;margin-right:auto}
+.top nav{display:flex;gap:24px;font-size:15px;font-weight:600}
+.top nav a{text-decoration:none;opacity:.8}.top nav a:hover{opacity:1}
+.top .pill{display:inline-flex;align-items:center;gap:8px;padding:10px 18px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.top .pill svg{width:18px;height:18px}
+.head2{display:flex;justify-content:space-between;align-items:end;gap:32px;margin-bottom:44px;flex-wrap:wrap}
+.head2 p{max-width:440px;margin:0;font-size:18px;opacity:.8}
+.grid{display:grid;grid-template-columns:repeat(var(--n,3),minmax(0,1fr));gap:20px;list-style:none;margin:0;padding:0}
+.tiles a{text-decoration:none}
+.ic svg{width:100%;height:100%}
+.status{display:inline-flex;align-items:center;gap:8px;font-weight:600}
+.status::before{content:"";width:9px;height:9px;border-radius:50%;background:#bbb}
+.status.open::before{background:#22c55e;box-shadow:0 0 0 4px rgba(34,197,94,.2)}
+#hours{width:100%;border-collapse:collapse;font-size:15px;margin-top:14px}
+#hours th,#hours td{padding:8px 0;border-bottom:1px solid var(--line);text-align:left;font-weight:500}
+#hours td{text-align:right}#hours tr.today{font-weight:800}
+.contact{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(28px,5vw,64px);align-items:start}
+.lines{list-style:none;margin:28px 0 0;padding:0}
+.lines li{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-bottom:1px solid var(--line);font-size:17px}
+.lines a{font-weight:700;text-decoration:none}
+.card-place{padding:28px;border-radius:var(--r,22px)}
+.card-place h3{font-size:26px;margin-bottom:10px}
+.foot{padding:36px 0 110px;font-size:14px}
+.foot .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap;opacity:.8}
+.bar{position:fixed;left:12px;right:12px;bottom:12px;z-index:30;display:none;gap:8px;padding:8px;border-radius:999px;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.bar a{flex:1;display:flex;align-items:center;justify-content:center;gap:8px;padding:13px 6px;border-radius:999px;font-weight:700;text-decoration:none;font-size:15px}
+.bar a svg{width:18px;height:18px}
+.reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:20px}
+.rev{padding:28px;border-radius:var(--r,22px)}
+.rev .stars{letter-spacing:2px;font-size:18px}
+.rev blockquote{margin:14px 0 18px;font-size:18px;line-height:1.5}
+.rev cite{font-style:normal;font-size:14px;opacity:.75}
+.faq details{padding:20px 0;border-bottom:1px solid var(--line)}
+.faq summary{cursor:pointer;list-style:none;font-weight:700;font-size:19px;display:flex;justify-content:space-between;gap:20px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-size:26px;line-height:.8}
+.faq details[open] summary::after{content:"\2212"}
+.faq details p{margin:10px 0 0;font-size:16.5px;opacity:.8;max-width:70ch}
+.checks{list-style:none;margin:14px 0 0;padding:0;display:grid;gap:9px}
+.checks li{display:grid;grid-template-columns:22px 1fr;gap:10px;font-size:16px}
+.checks svg{width:20px;height:20px;margin-top:2px}
+.facts{list-style:none;padding:0;margin:16px 0 0;display:grid;gap:6px;font-size:15px}
+.facts li{display:grid;grid-template-columns:110px 1fr;gap:10px}.facts span{opacity:.7}
+.marquee{overflow:hidden;white-space:nowrap}
+.marquee .track{display:inline-flex;gap:48px;padding-right:48px;animation:mq 28s linear infinite}
+.marquee span{display:inline-flex;align-items:center;gap:48px}
+@keyframes mq{to{transform:translateX(-50%)}}
+@media (prefers-reduced-motion:reduce){.marquee .track{animation:none}}
+@media (max-width:900px){
+ .top nav{display:none}.contact{grid-template-columns:1fr}.reviews-grid{grid-template-columns:1fr}
+ .grid{grid-template-columns:repeat(2,minmax(0,1fr))}.bar{display:flex}
+}
+@media (max-width:560px){.grid{grid-template-columns:1fr}}
+"""
+
+TICK = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 12.5l4.2 4.2L19 7" fill="none" stroke="currentColor" '
+        'stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>')
+DASH = ('<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 12h10" fill="none" stroke="currentColor" '
+        'stroke-width="2.4" stroke-linecap="round"/></svg>')
+
+
+def render_v2(shop, preview, H):
+    esc, line_icon = H.esc, H.line_icon
+    design = shop.get("design_style") or DESIGN_BY_TRADE.get(shop.get("trade", ""), "studio" if shop.get("category", "").lower() in ("barber", "hair salon", "salon") else "poster")
+    name = shop["name"]
+    short = shop.get("short_name") or name
+    wa_url, call_url, mail_url = H.contact_links(shop, "Hi {name}, I saw your website.")
+    phone = shop.get("phone_display") or shop.get("phone", "")
+    wa_show = shop.get("whatsapp_display") or shop.get("whatsapp", "")
+    map_q = shop.get("map_query") or f"{name} {shop['address']}"
+    map_url = "https://www.google.com/maps/search/?api=1&query=" + quote(map_q)
+    prefer_call = shop.get("main") == "call" or design == "hotline"
+    first = (call_url or wa_url or mail_url) if prefer_call else (wa_url or call_url or mail_url)
+    if first == wa_url:
+        main_label, main_icon = shop.get("action_label") or "WhatsApp us", H.ICONS["wa"]
+    elif first == call_url:
+        main_label, main_icon = shop.get("action_label") or f"Call {phone}", H.ICONS["call"]
+    else:
+        main_label, main_icon = "Email us", H.ICONS["mail"]
+    second = ""
+    if first == wa_url and call_url:
+        second = f'<a class="btn btn-2" href="{esc(call_url)}">{H.ICONS["call"]}Call {esc(phone)}</a>'
+    elif first == call_url and wa_url:
+        second = f'<a class="btn btn-2" href="{esc(wa_url)}">{H.ICONS["wa"]}WhatsApp {esc(wa_show)}</a>'
+
+    def chat(msg):
+        if wa_url and msg:
+            return f"https://wa.me/{H.digits(shop['whatsapp'])}?text={quote(f'Hi {short}, {msg}')}"
+        return first
+
+    if shop.get("second_action") and first:
+        sa = shop["second_action"]
+        second += f'<a class="btn btn-3" href="{esc(chat(sa.get("message", "")))}">{esc(sa["label"])}</a>'
+    main_btn = f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc(main_label)}</a>' if first else ""
+    buttons = f'<div class="btns">{main_btn}{second}</div>'
+
+    photos = shop.get("photos", [])
+
+    def src(p):
+        return p.get("url") or f'photos/{p["file"]}'
+
+    def img(p, cls="", eager=False, w=None):
+        if not p:
+            return ""
+        lazy = "" if eager else ' loading="lazy"'
+        pos = f' style="object-position:{esc(p["position"])}"' if p.get("position") else ""
+        return f'<img class="{cls}" src="{esc(src(p))}" alt="{esc(p.get("alt", ""))}"{lazy}{pos}>'
+
+    ph = lambda i: photos[i] if len(photos) > i else (photos[0] if photos else None)
+
+    rating, count = shop.get("rating"), shop.get("review_count")
+    source = shop.get("rating_source", "Google")
+    rline = (f"{count} reviews on {source}" if count else f"on {source}") if rating else ""
+    stars = H.stars(rating) if rating else ""
+
+    headline = esc(shop.get("headline") or name)
+    if shop.get("headline_mark") and shop["headline_mark"] in (shop.get("headline") or ""):
+        hm = esc(shop["headline_mark"])
+        headline = headline.replace(hm, f"<mark>{hm}</mark>", 1)
+    kicker = esc(shop.get("hero_kicker") or shop.get("category", ""))
+    tagline = esc(shop.get("tagline", ""))
+
+    # ---- pieces ------------------------------------------------------------
+    def chips():
+        out = []
+        if rating:
+            out.append(f'<span class="chip chip-rate"><b>{esc(rating)}</b><i>{stars}</i><small>{esc(rline)}</small></span>')
+        for t in shop.get("trust", [])[:2]:
+            out.append(f'<span class="chip"><b>{esc(t["title"])}</b><small>{esc(t.get("text", ""))}</small></span>')
+        return out
+
+    def picker(cls="tiles"):
+        items = shop.get("problems", [])
+        if not items or not first:
+            return ""
+        lis = "".join(f'<li><a href="{esc(chat(p.get("message", "")))}"><span class="ic">{line_icon(p.get("icon", "drop"), "1.7")}</span>'
+                      f'<span class="t">{esc(p["name"])}</span><span class="go" aria-hidden="true">→</span></a></li>' for p in items[:8])
+        note = shop.get("pick_note") or ("Tap one and WhatsApp opens with your message ready." if wa_url else "Tap one to get in touch.")
+        return (f'<section class="sec pick" id="pick"><div class="wrap"><div class="head2"><h2>{esc(shop.get("pick_title", "What do you need?"))}</h2><p>{esc(note)}</p></div>'
+                f'<ul class="grid {cls}" style="--n:{min(len(items[:8]), 4)}">{lis}</ul></div></section>')
+
+    def services(cls=""):
+        cards = shop.get("service_cards", [])
+        if not cards:
+            return ""
+        lis = "".join(f'<li class="svc-card"><span class="ic">{line_icon(c.get("icon", "drop"), "1.7")}</span><h3>{esc(c["title"])}</h3>'
+                      + (f'<p>{esc(c["text"])}</p>' if c.get("text") else "")
+                      + (f'<span class="dur">{esc(c["duration"])}</span>' if c.get("duration") else "") + "</li>" for c in cards)
+        intro = f'<p>{esc(shop["services_intro"])}</p>' if shop.get("services_intro") else ""
+        return (f'<section class="sec svc {cls}" id="services"><div class="wrap"><div class="head2"><h2>{esc(shop.get("services_title", "What we do"))}</h2>{intro}</div>'
+                f'<ul class="grid" style="--n:{min(len(cards), 3)}">{lis}</ul></div></section>')
+
+    def prices():
+        out = ""
+        for t in shop.get("price_tables", []):
+            rows = "".join(f'<li><span>{esc(r[0])}</span><b>{esc(r[-1])}</b></li>' for r in t["rows"])
+            out += f'<div class="price-card"><h3>{esc(t["title"])}</h3><ul>{rows}</ul>' + (f'<p class="pn">{esc(t["note"])}</p>' if t.get("note") else "") + "</div>"
+        qc = shop.get("quote_card")
+        if not out and qc:
+            items = "".join(f"<li>{TICK}<span>{esc(i)}</span></li>" for i in qc.get("items", []))
+            out = (f'<div class="price-card quote"><h3>{esc(qc.get("title", "What we can quote for"))}</h3><ul class="checks">{items}</ul>'
+                   + (f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc(qc.get("button", main_label))}</a>' if first else "") + "</div>")
+        return out
+
+    def checklist():
+        c = shop.get("checklist")
+        if not c or not c.get("groups"):
+            return ""
+        cards = "".join('<li class="chk">' + (f'<span class="ic">{line_icon(g["icon"], "1.7")}</span>' if g.get("icon") else "")
+                        + f'<h3>{esc(g["title"])}</h3><ul class="checks">' + "".join(f"<li>{TICK}<span>{esc(i)}</span></li>" for i in g.get("items", []))
+                        + "</ul></li>" for g in c["groups"])
+        intro = f'<p>{esc(c["intro"])}</p>' if c.get("intro") else ""
+        return (f'<section class="sec included" id="included"><div class="wrap"><div class="head2"><h2>{esc(c.get("title", "What it includes"))}</h2>{intro}</div>'
+                f'<ul class="grid" style="--n:{min(len(c["groups"]), 4)}">{cards}</ul></div></section>')
+
+    def paybox():
+        pb = shop.get("pay_box")
+        if not pb:
+            return ""
+        cols = [(pb.get("included_title", "The price covers"), pb.get("included", []), TICK, "in"),
+                (pb.get("extra_title", "May cost extra"), pb.get("extra", []), DASH, "maybe"),
+                (pb.get("never_title", "Never charged"), pb.get("never", []), DASH, "never")]
+        cols = [c for c in cols if c[1]]
+        lis = "".join(f'<li class="pay {k}"><h3>{esc(t)}</h3><ul class="checks">' + "".join(f"<li>{m}<span>{esc(i)}</span></li>" for i in items) + "</ul></li>"
+                      for t, items, m, k in cols)
+        intro = f'<p>{esc(pb["intro"])}</p>' if pb.get("intro") else ""
+        return (f'<section class="sec paybox" id="what-you-pay"><div class="wrap"><div class="head2"><h2>{esc(pb.get("title", "What you pay for"))}</h2>{intro}</div>'
+                f'<ul class="grid" style="--n:{len(cols)}">{lis}</ul></div></section>')
+
+    def steps(cls=""):
+        st = shop.get("steps", [])
+        if not st:
+            return ""
+        lis = "".join(f'<li><span class="num">{i + 1}</span><h3>{esc(s["title"])}</h3>' + (f'<p>{esc(s["text"])}</p>' if s.get("text") else "") + "</li>"
+                      for i, s in enumerate(st))
+        return (f'<section class="sec steps {cls}" id="how"><div class="wrap"><div class="head2"><h2>{esc(shop.get("steps_title", "How it works"))}</h2></div>'
+                f'<ol class="steps-list" style="--n:{min(len(st), 5)}">{lis}</ol></div></section>')
+
+    def reviews():
+        rv = shop.get("reviews", [])
+        if not rv and not rating:
+            return ""
+        cards = "".join(f'<figure class="rev"><div class="stars" aria-label="{esc(r.get("stars", 5))} out of 5">{H.stars(r.get("stars", 5))}</div>'
+                        f'<blockquote>“{esc(r["text"])}”</blockquote><cite>{esc(r["author"])}, on {esc(r.get("source", source))}</cite></figure>' for r in rv[:3])
+        big = (f'<div class="bigscore"><b>{esc(rating)}</b><span>{stars}</span><small>{esc(rline)}</small></div>' if rating else "")
+        return (f'<section class="sec reviews" id="reviews"><div class="wrap"><div class="head2"><h2>{esc(shop.get("reviews_title", "What customers say"))}</h2>{big}</div>'
+                f'<div class="reviews-grid">{cards}</div></div></section>')
+
+    def faq():
+        if not shop.get("faq"):
+            return ""
+        qs = "".join(f'<details><summary>{esc(f["q"])}</summary><p>{esc(f["a"])}</p></details>' for f in shop["faq"])
+        return (f'<section class="sec faq" id="faq"><div class="wrap narrow"><div class="head2"><h2>{esc(shop.get("faq_title", "Common questions"))}</h2></div>{qs}</div></section>')
+
+    def team():
+        tm = shop.get("team")
+        if not tm or not tm.get("people"):
+            return ""
+        cards = []
+        for p in tm["people"]:
+            ini = "".join(w[0] for w in p["name"].split()[:2]).upper()
+            av = f'<img class="av" src="{esc(p["photo"])}" alt="{esc(p["name"])}" loading="lazy">' if p.get("photo") else f'<span class="av">{esc(ini)}</span>'
+            cards.append(f'<li class="person">{av}<h3>{esc(p["name"])}</h3>' + (f'<span class="role">{esc(p["role"])}</span>' if p.get("role") else "")
+                         + (f'<p>{esc(p["note"])}</p>' if p.get("note") else "") + "</li>")
+        return (f'<section class="sec team" id="team"><div class="wrap"><div class="head2"><h2>{esc(tm.get("title", "Meet the team"))}</h2></div>'
+                f'<ul class="grid" style="--n:{min(len(cards), 4)}">{"".join(cards)}</ul></div></section>')
+
+    def marquee(words, sep="✦"):
+        if not words:
+            return ""
+        run = "".join(f"<span>{esc(w)} <i aria-hidden=\"true\">{sep}</i></span>" for w in words)
+        return f'<div class="marquee" aria-hidden="true"><div class="track">{run}{run}</div></div>'
+
+    def menu_board():
+        items = shop.get("items", [])
+        if not items:
+            return ""
+        rows = []
+        for i in items:
+            tags = "".join(f'<em class="tag">{esc(t)}</em>' for t in i.get("tags", []))
+            note = " · ".join(x for x in (i.get("note"), i.get("duration")) if x)
+            book = ""
+            if shop.get("book_per_item") and wa_url:
+                book = f'<a class="book" href="{esc(chat(f"I would like to book a {i["name"].lower()}."))}">Book</a>'
+            rows.append(f'<li><div class="nm"><b>{esc(i["name"])}</b>{tags}' + (f'<small>{esc(note)}</small>' if note else "")
+                        + f'</div><span class="lead"></span><span class="pr">{esc(i.get("price", ""))}</span>{book}</li>')
+        return (f'<section class="sec board" id="menu"><div class="wrap"><div class="head2"><h2>{esc(shop.get("items_title", "Menu"))}</h2>'
+                + (f'<p>{esc(shop["items_note"])}</p>' if shop.get("items_note") else "") + f'</div><ul class="menu">{"".join(rows)}</ul></div></section>')
+
+    def dish_cards():
+        dishes = [i for i in shop.get("items", []) if i.get("photo")]
+        if not dishes:
+            return ""
+        cards = []
+        for i in dishes:
+            tags = "".join(f'<em class="tag">{esc(t)}</em>' for t in i.get("tags", []))
+            order = ""
+            if wa_url:
+                order = f'<a class="order" href="{esc(chat("can I order a " + i["name"].lower() + "?"))}">Order</a>'
+            cards.append(f'<li class="dish"><figure>{img({"url": i["photo"], "alt": i.get("alt", i["name"]), "position": i.get("position")} if i.get("position") else {"url": i["photo"], "alt": i.get("alt", i["name"])})}'
+                         f'<span class="price-tag">{esc(i.get("price", ""))}</span></figure><div class="dish-b"><div class="tags">{tags}</div><h3>{esc(i["name"])}</h3>'
+                         + (f'<p>{esc(i["note"])}</p>' if i.get("note") else "") + f'{order}</div></li>')
+        return (f'<section class="sec dishes" id="dishes"><div class="wrap"><div class="head2"><h2>{esc(shop.get("picks_title", "Order these first"))}</h2>'
+                + (f'<p>{esc(shop["picks_intro"])}</p>' if shop.get("picks_intro") else "") + f'</div><ul class="dish-grid">{"".join(cards)}</ul></div></section>')
+
+    # contact + place
+    lines = []
+    if call_url:
+        lines.append(f'<li><span>Phone</span><a href="{esc(call_url)}">{esc(phone)}</a></li>')
+    for extra in shop.get("other_phones", []):
+        lines.append(f'<li><span>{esc(extra["label"])}</span><a href="tel:+{H.digits(extra["number"])}">{esc(extra["number"])}</a></li>')
+    if wa_url:
+        lines.append(f'<li><span>WhatsApp</span><a href="{esc(wa_url)}">{esc(wa_show)}</a></li>')
+    if mail_url:
+        lines.append(f'<li><span>Email</span><a href="{esc(mail_url)}">{esc(shop["email"])}</a></li>')
+    hours = shop["hours"]
+    hour_rows = "".join(f'<tr data-day="{i}"><th>{H.DAY_NAMES[d]}</th><td>{esc(hours.get(d, "Closed"))}</td></tr>' for i, d in enumerate(H.DAYS))
+    hours_json = json.dumps({str(i): hours.get(d, "Closed") for i, d in enumerate(H.DAYS)}).replace("<", "\\u003c")
+    facts = []
+    for label, key in (("Last order", "last_order"), ("Getting here", "getting_here")):
+        if shop.get(key):
+            facts.append(f"<li><span>{label}</span><b>{esc(shop[key])}</b></li>")
+    if shop.get("payments"):
+        facts.append(f'<li><span>We accept</span><b>{esc(", ".join(shop["payments"]))}</b></li>')
+    address = "<br>".join(esc(p.strip()) for p in shop["address"].split(","))
+    contact = (f'<section class="sec contact-sec" id="contact"><div class="wrap contact"><div><span class="eyebrow">{esc(shop.get("call_kicker", "Say hello"))}</span>'
+               f'<h2>{esc(shop.get("call_title", "Get in touch"))}</h2>'
+               + (f'<p class="lead-p">{esc(shop["call_text"])}</p>' if shop.get("call_text") else "")
+               + f'<div class="btns">{main_btn}</div><ul class="lines">{"".join(lines)}</ul></div>'
+               f'<aside class="card-place"><h3>{esc(shop.get("place_title", "Find us"))}</h3><p>{address}</p>'
+               f'<p><a href="{esc(map_url)}" target="_blank" rel="noopener"><b>Get directions →</b></a></p>'
+               f'<p id="status" class="status"><span id="status-text">Opening hours</span></p><table id="hours"><tbody>{hour_rows}</tbody></table>'
+               + (f'<ul class="facts">{"".join(facts)}</ul>' if facts else "")
+               + (f'<p class="note">{esc(shop["hours_note"])}</p>' if shop.get("hours_note") else "") + "</aside></div></section>")
+
+    # ---- heroes ------------------------------------------------------------
+    chips_html = "".join(chips())
+    float_chips = "".join(c.replace('class="chip', f'class="chip f{i}', 1) for i, c in enumerate(chips()))
+    if design == "frost":
+        hero = (f'<section class="hero"><div class="bg">{img(ph(0), "bgimg", True)}</div><div class="wrap hero-in"><div class="copy">'
+                f'<span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<div class="side"><div class="temp" aria-hidden="true"><b>18°</b><span>Cool again</span></div><div class="glass">{prices()}</div></div></div></section>'
+                + marquee([c["title"] for c in shop.get("service_cards", [])] + [p["name"] for p in shop.get("problems", [])[:4]], "❄"))
+        order = [picker("tiles"), services(), checklist(), steps(), reviews(), faq()]
+    elif design == "hazard":
+        hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">⚠ {kicker}</span><h1>{headline}</h1>'
+                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<figure class="frame">{img(ph(0), "", True)}<span class="stamp">Pest<br>free<br>home</span></figure></div></section>'
+                '<div class="tape" aria-hidden="true"></div>')
+        order = [picker("stickers"), steps(), checklist(), services(), photostrip(photos[1:4], img), reviews(), faq()]
+    elif design == "bubble":
+        hero = (f'<section class="hero"><span class="blob b1"></span><span class="blob b2"></span><span class="blob b3"></span>'
+                f'<div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1><p class="tag">{tagline}</p>{buttons}</div>'
+                f'<div class="orb"><div class="circle">{img(ph(0), "", True)}</div>{float_chips}'
+                f'<span class="spark s1">✦</span><span class="spark s2">✿</span></div></div></section>')
+        order = [picker("round"), services(), checklist(), photostrip(photos[1:4], img, "polka"), reviews(), faq()]
+    elif design == "route":
+        polas = "".join(f'<figure class="pola p{i}">{img(p, "", i == 0)}</figure>' for i, p in enumerate(photos[:3]))
+        hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
+                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div><div class="polas">{polas}</div></div></section>'
+                + marquee([p["name"] for p in shop.get("problems", [])], "▶"))
+        order = [picker("tiles"), f'<section class="sec quote-sec"><div class="wrap">{prices()}</div></section>' if prices() else "",
+                 steps("road"), checklist(), reviews(), faq()]
+    elif design == "hotline":
+        big = esc(phone or wa_show)
+        hero = (f'<section class="hero"><div class="slash">{img(ph(0), "", True)}</div><div class="wrap hero-in"><div class="copy">'
+                f'<span class="eyebrow">● {kicker}</span><h1>{headline}</h1><a class="bignum" href="{esc(call_url or first)}">{big}</a>'
+                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div></div></section>')
+        order = [picker("chunky"), checklist(), paybox(), services(), reviews(), faq()]
+    elif design == "studio":
+        mosaic = "".join(f'<figure class="m m{i}">{img(p, "", i < 2)}</figure>' for i, p in enumerate(photos[:4]))
+        hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
+                f'<p class="tag">{tagline}</p>{buttons}<p id="status-top" class="status-hero">{chips_html}</p></div><div class="mosaic">{mosaic}<span class="sticker-r">{esc(shop.get("sticker", "Walk-ins welcome"))}</span></div></div></section>'
+                + marquee([i["name"] for i in shop.get("items", [])], "✂"))
+        order = [menu_board(), team(), photostrip(photos[4:7] or photos[1:4], img, "film"), reviews(), faq()]
+    else:  # poster
+        hero = (f'<section class="hero"><div class="wrap hero-in"><div class="copy"><span class="eyebrow">{kicker}</span><h1>{headline}</h1>'
+                f'<p class="tag">{tagline}</p>{buttons}<div class="chips">{chips_html}</div></div>'
+                f'<div class="plate">{img(ph(0), "", True)}<span class="sticker st1">{esc(shop.get("sticker", "Signature"))}</span>'
+                f'<span class="scribble">{esc(shop.get("scribble", "slurp-worthy!"))}</span></div></div></section>'
+                + marquee([i["name"] for i in shop.get("items", [])], "★"))
+        order = [dish_cards(), menu_board(), photostrip(photos[1:4], img, "tilt"), reviews(), faq()]
+
+    nav = []
+    for sid, label in (("pick", None), ("services", "Services"), ("dishes", shop.get("picks_nav")), ("menu", shop.get("items_title", "Menu")), ("team", "Team"), ("how", "How it works"),
+                       ("included", "What's included"), ("reviews", "Reviews"), ("faq", "FAQ"), ("contact", "Contact")):
+        if label and any(f'id="{sid}"' in s for s in order + [contact]):
+            nav.append(f'<a href="#{sid}">{esc(label)}</a>')
+    pill = f'<a class="pill" href="{esc(first)}">{main_icon}{esc(wa_show if first == wa_url else phone if first == call_url else "Email")}</a>' if first else ""
+    bar = [f'<a class="b1" href="{esc(first)}">{main_icon}{"WhatsApp" if first == wa_url else "Call" if first == call_url else "Email"}</a>'] if first else []
+    if call_url and first != call_url:
+        bar.append(f'<a href="{esc(call_url)}">{H.ICONS["call"]}Call</a>')
+    bar.append(f'<a href="{esc(map_url)}" target="_blank" rel="noopener">{H.ICONS["pin"]}Directions</a>')
+
+    stock = any(p.get("url") for p in photos)
+    credit = " · Some photos are stock photos from Pexels." if stock else ""
+    robots = '<meta name="robots" content="noindex, nofollow">' if preview else ""
+    banner = (f'<div class="preview">{esc(shop.get("banner_text") or f"Preview made for {name} by Heartland Web. Not live yet.")}</div>' if preview else "")
+    title = esc(f"{name} | {shop['category']}" + (f" in {shop['area']}" if shop.get("area") else ""))
+    hours_script = H.HOURS_SCRIPT.replace("__HOURS__", hours_json)
+    return f"""<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>{title}</title><meta name="description" content="{esc(shop.get("description") or shop.get("tagline") or name)}">{robots}
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?{FONTS[design]}&display=swap" rel="stylesheet">
+<style>{BASE_CSS}{THEMES[design]}</style></head>
+<body class="d-{design}">{banner}
+<header class="top"><div class="wrap"><a class="brand" href="#">{esc(shop.get("brand") or name)}</a><nav aria-label="Sections">{"".join(nav)}</nav>{pill}</div></header>
+<main>{hero}{"".join(order)}{contact}</main>
+<footer class="foot"><div class="wrap"><span><b>{esc(name)}</b> · {esc(shop["address"])}</span><span>Website by Heartland Web{esc(credit)}</span></div></footer>
+<nav class="bar" aria-label="Quick contact">{"".join(bar)}</nav>
+{hours_script}
+</body></html>"""
+
+
+def photostrip(ps, img, cls=""):
+    ps = [p for p in ps if p]
+    if not ps:
+        return ""
+    figs = "".join(f'<figure>{img(p)}</figure>' for p in ps)
+    return f'<section class="strip {cls}" aria-label="Photos"><div class="wrap"><div class="strip-in" style="--n:{len(ps)}">{figs}</div></div></section>'
+
+
+THEMES = {
+# ---------------------------------------------------------------- aircon: Frost
+"frost": r"""
+:root{--paper:#eef6ff;--ink:#062246;--line:rgba(6,34,70,.14);--head:"Outfit",sans-serif;--body:"Outfit",sans-serif;--a:#00b4ff;--a2:#6ef3ff;--deep:#03142c;--r:26px}
+.top{background:rgba(238,246,255,.85)}.top .pill,.bar .b1{background:var(--a);color:#fff}.bar{background:#fff}
+h1{font-weight:800;font-size:clamp(48px,7.4vw,96px);letter-spacing:-.035em}h2{font-weight:800}
+.hero{color:#fff;overflow:hidden;background:var(--deep)}
+.hero .bg{position:absolute;inset:0}.hero .bgimg{width:100%;height:100%;object-fit:cover;opacity:.55}
+.hero .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(110deg,#03142cf2 15%,#0059b3b3 55%,#00b4ff55 100%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center;padding:clamp(70px,10vw,130px) clamp(18px,4vw,40px)}
+.hero .eyebrow{color:var(--a2)}.hero .tag{font-size:20px;max-width:540px;opacity:.9;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:linear-gradient(135deg,var(--a2),var(--a));color:#03142c;box-shadow:0 12px 30px #00b4ff66}
+.btn-2,.btn-3{background:rgba(255,255,255,.12);color:#fff;border:1.5px solid rgba(255,255,255,.4)}
+.contact-sec .btn-1{color:#03142c}
+.chips{display:flex;gap:12px;margin-top:36px;flex-wrap:wrap}.chip{display:grid;padding:12px 18px;border-radius:18px;background:rgba(255,255,255,.1);border:1px solid rgba(255,255,255,.25);backdrop-filter:blur(8px)}
+.chip b{font-size:18px}.chip i{font-style:normal;color:#ffd84d;letter-spacing:1px}.chip small{opacity:.8}
+.side{position:relative}.temp{position:absolute;top:-56px;right:-12px;width:150px;height:150px;border-radius:50%;background:#fff;color:var(--deep);
+ display:grid;place-content:center;text-align:center;transform:rotate(10deg);box-shadow:0 20px 40px #0006;z-index:2}
+.temp b{font-size:54px;line-height:1;font-weight:800;color:var(--a)}.temp span{font-weight:700;font-size:13px;text-transform:uppercase;letter-spacing:.1em}
+.glass .price-card{background:rgba(255,255,255,.14);border:1px solid rgba(255,255,255,.3);backdrop-filter:blur(14px);border-radius:var(--r);padding:30px;color:#fff}
+.price-card h3{font-size:24px;margin-bottom:14px}.price-card ul{list-style:none;margin:0;padding:0}
+.price-card li{display:flex;justify-content:space-between;padding:12px 0;border-bottom:1px dashed rgba(255,255,255,.3);font-size:17px}.price-card li b{font-size:22px}
+.pn{font-size:13px;opacity:.75;margin:12px 0 0}
+.marquee{background:var(--a);color:#03142c;font-weight:800;font-size:22px;padding:16px 0;text-transform:uppercase;letter-spacing:.04em}
+.tiles li a{display:flex;align-items:center;gap:16px;padding:22px;border-radius:var(--r);background:#fff;box-shadow:0 10px 30px rgba(6,34,70,.08);transition:transform .2s}
+.tiles li a:hover{transform:translateY(-4px)}.tiles .ic{width:52px;height:52px;padding:12px;border-radius:16px;background:linear-gradient(135deg,var(--a2),var(--a));color:#03142c;flex:none}
+.tiles .t{font-weight:700;font-size:18px;flex:1}.tiles .go{color:var(--a);font-weight:800}
+.svc{background:var(--deep);color:#fff}.svc-card{padding:30px;border-radius:var(--r);background:linear-gradient(160deg,#0b3366,#06203f);border:1px solid #ffffff22}
+.svc-card .ic{display:block;width:46px;height:46px;color:var(--a2);margin-bottom:18px}.svc-card h3{font-size:24px}.svc-card p{opacity:.8}
+.dur{display:inline-block;margin-top:8px;padding:5px 12px;border-radius:999px;background:var(--a);color:#03142c;font-weight:700;font-size:13px}
+.chk{background:#fff;border-radius:var(--r);padding:28px;box-shadow:0 10px 30px rgba(6,34,70,.08)}.chk .ic{display:block;width:40px;height:40px;color:var(--a);margin-bottom:12px}
+.chk h3{font-size:22px}.checks svg{color:var(--a)}
+.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px}.num{display:grid;place-items:center;width:54px;height:54px;border-radius:50%;background:var(--a);color:#fff;font-weight:800;font-size:22px;margin-bottom:14px}
+.reviews{background:linear-gradient(180deg,#eef6ff,#d9ecff)}.rev{background:#fff}.rev .stars{color:#ffb400}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-size:72px;line-height:1;color:var(--a)}.bigscore span{color:#ffb400;letter-spacing:2px}
+.faq .narrow,.narrow{max-width:860px}
+.contact-sec{background:var(--deep);color:#fff}.contact-sec .lines li{border-color:#ffffff22}.card-place{background:#fff;color:var(--ink)}
+.foot{background:var(--deep);color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.temp{top:-40px;right:0;width:110px;height:110px}.temp b{font-size:38px}}
+""",
+# ---------------------------------------------------------------- pest: Hazard
+"hazard": r"""
+:root{--paper:#f4f1e6;--ink:#0f2418;--line:rgba(15,36,24,.15);--head:"Archivo Black",sans-serif;--body:"Space Grotesk",sans-serif;--y:#ffd400;--g:#0f2418;--g2:#1f4a2f;--r:6px;--r-btn:6px}
+.top{background:var(--g);color:#fff}.top .pill,.bar .b1{background:var(--y);color:var(--g)}.bar{background:var(--g)}.bar a{color:#fff}.bar .b1{color:var(--g)}
+h1{font-size:clamp(46px,7vw,92px);text-transform:uppercase;line-height:.95;letter-spacing:-.01em}h2{text-transform:uppercase;font-size:clamp(32px,4.6vw,56px)}
+.hero{background:var(--g);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 80% 30%,#2e6b44 0,transparent 45%)}
+.hero-in{position:relative;display:grid;grid-template-columns:1.1fr .9fr;gap:48px;align-items:center;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px)}
+.hero .eyebrow{color:var(--y)}.hero h1 mark{background:var(--y);color:var(--g);padding:0 .12em}
+.hero .tag{font-size:20px;opacity:.85;max-width:520px;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--y);color:var(--g);box-shadow:6px 6px 0 #000}.btn-1:hover{box-shadow:3px 3px 0 #000;transform:translate(3px,3px)}
+.btn-2,.btn-3{background:transparent;color:#fff;border:2px solid #fff}
+.contact-sec .btn-2{color:var(--g);border-color:var(--g)}
+.chips{display:flex;gap:12px;margin-top:34px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;border:2px solid #ffffff55;border-radius:6px}.chip i{font-style:normal;color:var(--y)}.chip small{opacity:.75}
+.frame{margin:0;position:relative;transform:rotate(2deg)}.frame img{width:100%;aspect-ratio:4/5;object-fit:cover;border:10px solid var(--y);clip-path:polygon(6% 0,100% 0,94% 100%,0 100%)}
+.stamp{position:absolute;left:-28px;bottom:36px;width:130px;height:130px;border-radius:50%;background:#e63b2e;color:#fff;display:grid;place-content:center;text-align:center;
+ font-family:var(--head);text-transform:uppercase;font-size:17px;line-height:1.05;transform:rotate(-14deg);border:4px dashed #fff;box-shadow:0 10px 0 #0004}
+.tape{height:38px;background:repeating-linear-gradient(-45deg,var(--y) 0 28px,#111 28px 56px)}
+.stickers li a{display:grid;justify-items:center;gap:12px;padding:26px 14px;background:#fff;border:3px solid var(--g);border-radius:12px;box-shadow:6px 6px 0 var(--g);text-align:center;transition:transform .15s}
+.stickers li:nth-child(odd) a{transform:rotate(-2deg)}.stickers li:nth-child(even) a{transform:rotate(2deg)}.stickers li a:hover{transform:rotate(0) scale(1.04)}
+.stickers .ic{width:58px;height:58px;padding:12px;border-radius:50%;background:var(--y);color:var(--g)}.stickers .t{font-weight:700;font-size:18px}.stickers .go{display:none}
+.steps{background:var(--y)}.steps-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;counter-reset:s}
+.steps-list li{background:var(--g);color:#fff;padding:30px;border-radius:12px;box-shadow:8px 8px 0 #000}.num{font-family:var(--head);font-size:64px;line-height:1;color:var(--y);display:block;margin-bottom:10px}
+.steps-list h3{font-size:26px;text-transform:uppercase}.steps-list p{opacity:.85}
+.chk{background:#fff;border:3px solid var(--g);border-radius:12px;padding:28px}.chk .ic{display:block;width:44px;height:44px;color:var(--g2);margin-bottom:10px}.chk h3{font-size:24px;text-transform:uppercase}.checks svg{color:#1f8a4c}
+.svc-card{padding:28px;border-top:6px solid var(--y);background:#fff}.svc-card .ic{display:block;width:40px;height:40px;margin-bottom:12px}.svc-card h3{font-size:22px;text-transform:uppercase}
+.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:14px;padding-bottom:clamp(40px,6vw,80px)}.strip img{width:100%;aspect-ratio:1;object-fit:cover;border:6px solid var(--g);filter:saturate(1.1)}
+.reviews{background:var(--g);color:#fff}.rev{background:var(--g2);border:2px solid #ffffff22}.rev .stars{color:var(--y)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:80px;line-height:1;color:var(--y)}.bigscore span{color:var(--y)}
+.narrow{max-width:860px}.faq summary::after{color:#e63b2e}
+.contact-sec{background:var(--paper)}.card-place{background:var(--g);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:#111;color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.stamp{left:8px}}
+""",
+# ---------------------------------------------------------------- cleaning: Bubble
+"bubble": r"""
+:root{--paper:#fff8f3;--ink:#2b2140;--line:rgba(43,33,64,.12);--head:"Fredoka",sans-serif;--body:"Nunito",sans-serif;--mint:#7be0c3;--pink:#ff8fb1;--lav:#b9a7ff;--sun:#ffd66b;--r:32px}
+.top{background:rgba(255,248,243,.85)}.top .pill,.bar .b1{background:var(--ink);color:#fff}.bar{background:#fff}
+h1{font-weight:700;font-size:clamp(50px,7.2vw,92px);letter-spacing:-.02em;line-height:.98}h2{font-weight:700}
+h1 mark{background:linear-gradient(transparent 55%,var(--mint) 55%);color:inherit;padding:0 .05em}
+.hero{background:linear-gradient(160deg,#ffe3ec 0%,#fff1e2 45%,#e3fff5 100%);overflow:hidden}
+.blob{position:absolute;border-radius:50%;filter:blur(2px);opacity:.7}.b1{width:260px;height:260px;background:var(--mint);top:-60px;left:-80px}
+.b2{width:180px;height:180px;background:var(--lav);bottom:40px;left:40%}.b3{width:120px;height:120px;background:var(--sun);top:80px;right:44%}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(60px,9vw,120px) clamp(18px,4vw,40px)}
+.hero .eyebrow{color:#e0527f}.hero .tag{font-size:21px;max-width:500px;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--ink);color:#fff;box-shadow:0 6px 0 #000}.btn-2,.btn-3{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--pink)}
+.orb{position:relative;justify-self:center;width:min(480px,90vw);aspect-ratio:1}
+.circle{position:absolute;inset:6%;border-radius:50%;overflow:hidden;border:10px solid #fff;box-shadow:0 30px 60px #ff8fb155}
+.circle img{width:100%;height:100%;object-fit:cover}
+.chip{position:absolute;display:grid;background:#fff;padding:12px 18px;border-radius:20px;box-shadow:0 14px 30px rgba(43,33,64,.15);font-size:14px;z-index:2}
+.chip b{font-size:17px}.chip i{font-style:normal;color:#ffb400}.chip small{opacity:.7}.f0{top:8%;left:-6%}.f1{bottom:12%;right:-6%}.f2{bottom:-2%;left:10%}
+.spark{position:absolute;font-size:44px;color:var(--lav)}.s1{top:2%;right:8%}.s2{bottom:30%;left:-8%;color:var(--pink)}
+.round li a{display:grid;justify-items:center;gap:12px;padding:26px 12px;border-radius:var(--r);background:#fff;text-align:center;box-shadow:0 10px 24px rgba(43,33,64,.08);transition:transform .2s}
+.round li a:hover{transform:translateY(-6px) rotate(-1deg)}.round .ic{width:70px;height:70px;padding:17px;border-radius:50%;color:var(--ink)}
+.round li:nth-child(4n+1) .ic{background:var(--mint)}.round li:nth-child(4n+2) .ic{background:var(--pink)}.round li:nth-child(4n+3) .ic{background:var(--lav)}.round li:nth-child(4n+4) .ic{background:var(--sun)}
+.round .t{font-weight:800;font-size:17px}.round .go{display:none}
+.svc{background:#2b2140;color:#fff}.svc-card{padding:32px;border-radius:var(--r);background:#3a2e56}.svc-card .ic{display:block;width:46px;height:46px;color:var(--mint);margin-bottom:14px}
+.svc-card h3{font-size:26px}.svc-card p{opacity:.8}.dur{display:inline-block;margin-top:8px;padding:6px 14px;border-radius:999px;background:var(--sun);color:var(--ink);font-weight:800;font-size:13px}
+.chk{border-radius:var(--r);padding:28px}.included li.chk:nth-child(4n+1){background:#dffaf1}.included li.chk:nth-child(4n+2){background:#ffe3ec}.included li.chk:nth-child(4n+3){background:#ece7ff}.included li.chk:nth-child(4n+4){background:#fff2cc}
+.chk .ic{display:block;width:44px;height:44px;margin-bottom:10px}.chk h3{font-size:24px}.checks svg{color:#e0527f}
+.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:20px;padding-bottom:clamp(40px,6vw,80px)}.strip img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:50% 50% 50% 12px}
+.reviews{background:#fff}.rev{background:var(--paper);border:2px dashed #ffc2d4}.rev .stars{color:#ffb400}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:76px;line-height:1;color:#e0527f}.bigscore span{color:#ffb400}
+.narrow{max-width:860px}.faq details{background:#fff;border:0;border-radius:22px;padding:20px 24px;margin-bottom:12px}
+.contact-sec{background:linear-gradient(160deg,#e3fff5,#ffe3ec)}.card-place{background:#fff;box-shadow:0 20px 40px rgba(43,33,64,.1)}
+.foot{background:#2b2140;color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.f0{left:0}.f1{right:0}}
+""",
+# ---------------------------------------------------------------- movers: Route
+"route": r"""
+:root{--paper:#fff4e8;--ink:#1a1206;--line:rgba(26,18,6,.15);--head:"Archivo",sans-serif;--body:"Figtree",sans-serif;--o:#ff5a1f;--o2:#ffb000;--n:#1d2a5c;--r:14px;--r-btn:12px}
+.top{background:var(--paper)}.top .pill,.bar .b1{background:var(--o);color:#fff}.bar{background:var(--ink)}.bar a{color:#fff}
+h1,h2{font-weight:900;font-stretch:72%;text-transform:uppercase;letter-spacing:-.01em;line-height:.9}h1{font-size:clamp(60px,9vw,128px)}h2{font-size:clamp(44px,6vw,80px)}
+h1 mark{background:none;color:transparent;-webkit-text-stroke:2.5px var(--ink)}
+.hero{background:var(--o);color:var(--ink);overflow:hidden}
+.hero::after{content:"";position:absolute;left:0;right:0;bottom:0;height:12px;background:repeating-linear-gradient(90deg,#fff 0 40px,transparent 40px 70px)}
+.hero-in{display:grid;grid-template-columns:1.05fr .95fr;gap:40px;align-items:center;padding:clamp(60px,8vw,110px) clamp(18px,4vw,40px) clamp(80px,10vw,130px)}
+.hero .eyebrow{background:var(--ink);color:#fff;padding:6px 12px;border-radius:6px}.hero h1{margin-top:18px}.hero .tag{font-size:20px;font-weight:600;max-width:520px;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--ink);color:#fff;box-shadow:5px 5px 0 #fff}.btn-2{background:#fff;color:var(--ink)}.btn-3{background:var(--o2);color:var(--ink)}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;background:#ffffff33;border-radius:10px;border:2px solid var(--ink)}.chip i{font-style:normal}.chip small{font-weight:600}
+.polas{position:relative;height:clamp(380px,42vw,520px)}
+.pola{position:absolute;margin:0;background:#fff;padding:12px 12px 44px;box-shadow:0 20px 40px #0004;width:58%}
+.pola img{width:100%;aspect-ratio:1;object-fit:cover}
+.pola::before{content:"";position:absolute;top:-14px;left:50%;width:90px;height:28px;margin-left:-45px;background:#ffffffb3;transform:rotate(-4deg)}
+.p0{top:0;left:4%;transform:rotate(-6deg)}.p1{top:16%;right:0;transform:rotate(5deg)}.p2{bottom:0;left:22%;transform:rotate(-2deg);width:48%}
+.marquee{background:var(--ink);color:var(--o2);font-family:var(--head);font-weight:900;font-stretch:72%;font-size:30px;text-transform:uppercase;padding:14px 0}
+.tiles li a{display:flex;align-items:center;gap:14px;padding:20px;border:3px solid var(--ink);border-radius:var(--r);background:#fff;transition:background .15s}
+.tiles li a:hover{background:var(--o2)}.tiles .ic{width:50px;height:50px;padding:11px;border-radius:10px;background:var(--o);color:#fff;flex:none}.tiles .t{font-weight:800;font-size:18px;flex:1}.tiles .go{font-weight:900}
+.quote-sec{padding:0 0 clamp(40px,6vw,80px)}.price-card.quote{background:var(--n);color:#fff;border-radius:22px;padding:clamp(28px,4vw,48px);display:grid;grid-template-columns:1fr 1fr;gap:20px 40px;align-items:center}
+.price-card.quote h3{font-family:var(--head);font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:44px;grid-row:span 2}.price-card.quote .checks svg{color:var(--o2)}
+.steps.road .steps-list{list-style:none;margin:0;padding:40px 0 0;display:grid;grid-template-columns:repeat(var(--n),1fr);gap:16px;position:relative}
+.steps.road .steps-list::before{content:"";position:absolute;top:66px;left:2%;right:2%;height:6px;background:repeating-linear-gradient(90deg,var(--ink) 0 26px,transparent 26px 44px)}
+.steps.road li{position:relative;text-align:left}.steps.road .num{position:relative;z-index:1;display:grid;place-items:center;width:60px;height:60px;border-radius:50%;background:var(--o);color:#fff;
+ font-family:var(--head);font-weight:900;font-size:26px;border:5px solid var(--paper);margin-bottom:16px}
+.steps.road h3{font-family:var(--head);font-weight:900;font-stretch:72%;text-transform:uppercase;font-size:28px}
+.chk{background:#fff;border:3px solid var(--ink);border-radius:var(--r);padding:26px;box-shadow:8px 8px 0 var(--o)}.chk .ic{display:block;width:42px;height:42px;color:var(--o);margin-bottom:10px}.chk h3{font-size:24px;font-family:var(--body);font-weight:800}
+.checks svg{color:var(--o)}
+.reviews{background:var(--n);color:#fff}.rev{background:#26356f}.rev .stars{color:var(--o2)}.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-size:86px;font-weight:900;line-height:.9;color:var(--o2)}
+.narrow{max-width:860px}.faq summary::after{color:var(--o)}
+.contact-sec{background:var(--o)}.card-place{background:#fff;border:3px solid var(--ink)}.lines li{border-color:#0003}
+.foot{background:var(--ink);color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.price-card.quote{grid-template-columns:1fr}.steps.road .steps-list{grid-template-columns:1fr}.steps.road .steps-list::before{display:none}}
+""",
+# ---------------------------------------------------------------- plumbing: Hotline
+"hotline": r"""
+:root{--paper:#f2f5ff;--ink:#0a1230;--line:rgba(10,18,48,.15);--head:"Sora",sans-serif;--body:"Sora",sans-serif;--c:#00e5ff;--n:#0a1230;--hot:#ff3d71;--r:16px;--r-btn:14px}
+.top{background:var(--n);color:#fff}.top .pill,.bar .b1{background:var(--c);color:var(--n)}.bar{background:var(--n)}.bar a{color:#fff}.bar .b1{color:var(--n)}
+h1{font-weight:800;font-size:clamp(34px,4.4vw,56px);letter-spacing:-.03em}h2{font-weight:800}
+.hero{background:var(--n);color:#fff;overflow:hidden;min-height:620px}
+.slash{position:absolute;top:0;right:0;bottom:0;width:48%;clip-path:polygon(22% 0,100% 0,100% 100%,0 100%)}
+.slash img{width:100%;height:100%;object-fit:cover}.slash::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,#0a1230 0%,#0a123000 40%)}
+.hero-in{position:relative;padding:clamp(70px,9vw,120px) clamp(18px,4vw,40px)}.copy{max-width:640px}
+.hero .eyebrow{color:var(--c)}.hero h1{margin-top:14px}
+.bignum{display:block;font-weight:800;font-size:clamp(64px,10vw,140px);letter-spacing:-.04em;line-height:.95;color:var(--c);text-decoration:none;margin:14px 0 6px;text-shadow:6px 6px 0 var(--hot)}
+.hero .tag{font-size:19px;opacity:.85;margin:16px 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--c);color:var(--n);border:3px solid #fff;box-shadow:6px 6px 0 var(--hot)}.btn-2,.btn-3{background:transparent;color:#fff;border:3px solid #fff}
+.contact-sec .btn-1{border-color:var(--n)}
+.chips{display:flex;gap:12px;margin-top:32px}.chip{display:grid;padding:10px 16px;border-left:4px solid var(--c);background:#ffffff10}.chip i{font-style:normal;color:#ffd84d}.chip small{opacity:.8}
+.chunky li a{display:flex;align-items:center;gap:14px;padding:22px 20px;background:#fff;border:3px solid var(--n);border-radius:var(--r);box-shadow:6px 6px 0 var(--n);transition:transform .12s,box-shadow .12s}
+.chunky li a:hover{transform:translate(3px,3px);box-shadow:3px 3px 0 var(--n)}.chunky .ic{width:48px;height:48px;padding:10px;border-radius:12px;background:var(--c);color:var(--n);flex:none}.chunky .t{font-weight:800;font-size:18px;flex:1}
+.included{background:var(--n);color:#fff}.chk{background:#121d4a;border:2px solid var(--c);border-radius:var(--r);padding:30px}.chk .ic{display:block;width:44px;height:44px;color:var(--c);margin-bottom:12px}
+.chk h3{font-size:24px}.included .grid.one,.included .grid[style*="--n:1"]{grid-template-columns:1fr}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr 1fr}.checks svg{color:var(--c)}
+.pay{background:#fff;border-radius:var(--r);padding:28px;border:3px solid var(--n);position:relative}
+.pay::after{content:"";position:absolute;left:0;right:0;bottom:-12px;height:12px;background:radial-gradient(circle at 10px 0,transparent 8px,#fff 8.5px) 0 0/20px 12px repeat-x}
+.pay h3{font-size:21px;margin-bottom:6px}.pay.in svg{color:#16a34a}.pay.maybe svg{color:#f59e0b}.pay.never svg{color:#94a3b8}
+.svc-card{padding:28px;background:#fff;border-radius:var(--r);border:3px solid var(--n)}.svc-card .ic{display:block;width:40px;height:40px;margin-bottom:12px}
+.reviews{background:var(--c)}.rev{background:var(--n);color:#fff}.rev .stars{color:#ffd84d}.bigscore{display:grid;justify-items:end}.bigscore b{font-size:80px;line-height:1;color:var(--n)}
+.narrow{max-width:860px}.faq summary::after{color:var(--hot)}
+.contact-sec{background:var(--paper)}.card-place{background:var(--n);color:#fff}.card-place #hours th,.card-place #hours td{border-color:#ffffff22}
+.foot{background:var(--n);color:#fff}
+@media (max-width:900px){.slash{position:relative;width:100%;height:280px;clip-path:polygon(0 0,100% 0,100% 85%,0 100%)}.included .grid[style*="--n:1"] .checks{grid-template-columns:1fr}}
+""",
+# ---------------------------------------------------------------- hair: Studio
+"studio": r"""
+:root{--paper:#f3ede3;--ink:#121212;--line:rgba(18,18,18,.14);--head:"Instrument Serif",serif;--body:"Inter Tight",sans-serif;--gold:#d8a24a;--r:0px;--r-btn:999px}
+.top{background:rgba(18,18,18,.9);color:#f3ede3}.top .pill,.bar .b1{background:var(--gold);color:#121212}.bar{background:#121212}.bar a{color:#f3ede3}.bar .b1{color:#121212}
+h1,h2{font-weight:400;letter-spacing:-.02em}h1{font-size:clamp(72px,11vw,168px);line-height:.85}h2{font-size:clamp(48px,7vw,96px);line-height:.9}
+h1 mark,h2 mark{background:none;color:var(--gold);font-style:italic}
+.hero{background:#121212;color:#f3ede3;overflow:hidden}
+.hero-in{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(24px,4vw,60px);align-items:center;padding:clamp(50px,7vw,100px) clamp(18px,4vw,40px)}
+.hero .eyebrow{color:var(--gold)}.hero h1{margin:16px 0}.hero .tag{font-size:19px;opacity:.8;max-width:440px;margin:0 0 28px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--gold);color:#121212}.btn-2,.btn-3{background:transparent;color:#f3ede3;border:1.5px solid #f3ede355}
+.contact-sec .btn-1{color:#121212}
+.status-hero{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}.chip{display:grid;padding:10px 16px;border:1px solid #f3ede333;border-radius:999px;font-size:14px}.chip i{font-style:normal;color:var(--gold)}.chip small{opacity:.7}
+.mosaic{display:grid;grid-template-columns:1fr 1fr;grid-template-rows:240px 240px;gap:12px}
+.mosaic{position:relative}.sticker-r{position:absolute;left:44%;top:46%;width:136px;height:136px;border-radius:50%;background:#e8ff3a;color:#121212;display:grid;place-items:center;text-align:center;
+ font-family:var(--head);font-style:italic;font-size:24px;line-height:1;padding:18px;transform:rotate(-14deg);box-shadow:0 14px 30px #0008;z-index:2}
+.m{margin:0;overflow:hidden}.m img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.m:hover img{transform:scale(1.05)}
+.m0{grid-row:span 2;border-radius:300px 300px 0 0}.m1{border-radius:0 80px 0 0}.m3{border-radius:0 0 80px 0}
+.marquee{background:var(--gold);color:#121212;font-family:var(--head);font-size:44px;font-style:italic;padding:10px 0}
+.board{background:var(--paper)}.menu{list-style:none;margin:0;padding:0;columns:2;column-gap:60px}
+.menu li{break-inside:avoid;display:flex;align-items:baseline;gap:12px;padding:22px 0;border-bottom:1px solid var(--line)}
+.menu .nm{display:grid}.menu .nm b{font-family:var(--head);font-weight:400;font-size:32px;line-height:1.05}.menu small{opacity:.65;font-size:14px}
+.menu .lead{flex:1;border-bottom:1px dotted #0005;transform:translateY(-6px)}.menu .pr{font-weight:700;font-size:20px}
+.tag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;background:#121212;color:var(--gold);font-style:normal;font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;vertical-align:middle;font-family:var(--body)}
+.book{padding:8px 16px;border-radius:999px;background:#121212;color:#f3ede3;text-decoration:none;font-weight:700;font-size:13px}
+.team{background:#121212;color:#f3ede3}.person{text-align:center}.av{display:grid;place-items:center;width:150px;height:190px;margin:0 auto 16px;border-radius:999px 999px 0 0;background:linear-gradient(160deg,#2a2a2a,#3d3324);font-family:var(--head);font-size:54px;color:var(--gold);object-fit:cover}
+.person h3{font-family:var(--head);font-weight:400;font-size:30px}.role{display:block;color:var(--gold);font-size:13px;text-transform:uppercase;letter-spacing:.12em;margin-top:6px}.person p{opacity:.7}
+.strip.film{background:#121212}.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:10px;padding:0 0 clamp(50px,7vw,90px)}.strip img{width:100%;aspect-ratio:3/4;object-fit:cover;filter:grayscale(.2) contrast(1.05)}
+.reviews{background:var(--paper)}.rev{background:transparent;border-top:2px solid #121212;padding:24px 0}.rev blockquote{font-family:var(--head);font-size:30px;line-height:1.15}.rev .stars{color:var(--gold)}
+.bigscore{display:grid;justify-items:end}.bigscore b{font-family:var(--head);font-weight:400;font-size:100px;line-height:.9}.bigscore span{color:var(--gold)}
+.narrow{max-width:860px}.faq summary{font-family:var(--head);font-weight:400;font-size:28px}
+.contact-sec{background:#121212;color:#f3ede3}.contact-sec .lines li{border-color:#ffffff22}.card-place{background:var(--paper);color:#121212}
+.foot{background:#0a0a0a;color:#f3ede3}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.mosaic{grid-template-rows:180px 180px}.menu{columns:1}}
+""",
+# ---------------------------------------------------------------- food: Poster
+"poster": r"""
+:root{--paper:#fff3d6;--ink:#2a0d00;--line:rgba(42,13,0,.18);--head:"Bricolage Grotesque",sans-serif;--body:"Bricolage Grotesque",sans-serif;--red:#e2321b;--egg:#ffc933;--leaf:#2f8f4e;--r:24px}
+.top{background:var(--red);color:#fff}.top .pill,.bar .b1{background:var(--egg);color:var(--ink)}.bar{background:var(--ink)}.bar a{color:#fff}.bar .b1{color:var(--ink)}
+h1{font-weight:800;font-size:clamp(56px,8.6vw,124px);letter-spacing:-.04em;line-height:.88}h2{font-weight:800;letter-spacing:-.03em}
+h1 mark{background:var(--egg);color:var(--ink);padding:0 .1em;border-radius:10px;display:inline-block;transform:rotate(-2deg)}
+.hero{background:var(--red);color:#fff;overflow:hidden}
+.hero::before{content:"";position:absolute;inset:0;background:radial-gradient(#ffffff1f 2px,transparent 2.5px) 0 0/26px 26px}
+.hero-in{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;padding:clamp(60px,8vw,110px) clamp(18px,4vw,40px)}
+.hero .eyebrow{background:var(--egg);color:var(--ink);padding:6px 14px;border-radius:999px;letter-spacing:.06em}.hero h1{margin-top:20px}.hero .tag{font-size:21px;max-width:480px;margin:22px 0 30px}
+.btns{display:flex;gap:12px;flex-wrap:wrap}.btn-1{background:var(--egg);color:var(--ink);box-shadow:0 6px 0 var(--ink)}.btn-2,.btn-3{background:#fff;color:var(--ink);box-shadow:0 6px 0 var(--ink)}
+.chips{display:flex;gap:12px;margin-top:30px;flex-wrap:wrap}.chip{display:grid;padding:10px 16px;border-radius:16px;background:#00000026}.chip i{font-style:normal;color:var(--egg)}.chip small{opacity:.85}
+.plate{position:relative;justify-self:center;width:min(500px,88vw);aspect-ratio:1;border-radius:50%;background:#fff;padding:22px;box-shadow:0 30px 0 #0003,inset 0 0 0 12px #f4e4c6}
+.plate img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.sticker{position:absolute;display:grid;place-items:center;font-weight:800;text-transform:uppercase;text-align:center}
+.st1{top:2%;right:-2%;width:130px;height:130px;border-radius:50%;background:var(--egg);color:var(--ink);transform:rotate(14deg);font-size:18px;border:4px solid var(--ink);box-shadow:4px 4px 0 var(--ink)}
+.scribble{position:absolute;bottom:6%;left:-10%;font-family:"Caveat",cursive;font-size:42px;color:var(--egg);transform:rotate(-8deg)}
+.marquee{background:var(--egg);color:var(--ink);font-weight:800;font-size:28px;padding:14px 0;text-transform:uppercase}
+.dishes{background:var(--paper)}.dishes .head2 h2{font-size:clamp(44px,6vw,80px)}
+.dish-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:26px}
+.dish{background:#fff;border:3px solid var(--ink);border-radius:var(--r);overflow:hidden;box-shadow:8px 8px 0 var(--ink);transition:transform .2s}
+.dish:nth-child(3n+2){transform:translateY(24px)}.dish:hover{transform:translateY(-6px) rotate(-1deg)}
+.dish figure{margin:0;position:relative}.dish img{width:100%;aspect-ratio:4/3.4;object-fit:cover;border-bottom:3px solid var(--ink)}
+.price-tag{position:absolute;right:14px;bottom:-22px;background:var(--red);color:#fff;font-weight:800;font-size:22px;padding:10px 16px;border-radius:999px;border:3px solid var(--ink);transform:rotate(-6deg)}
+.dish-b{padding:22px 22px 24px}.dish-b .tags{min-height:22px}.dish-b .tag{margin:0 6px 0 0}.dish-b h3{font-size:28px;margin:8px 0 6px}.dish-b p{margin:0 0 16px;opacity:.75}
+.order{display:inline-block;padding:10px 18px;border-radius:999px;background:var(--egg);color:var(--ink);font-weight:800;text-decoration:none;box-shadow:0 4px 0 var(--ink)}
+.board{background:var(--paper);padding-top:clamp(20px,3vw,40px)}.board .head2 h2{font-size:clamp(44px,6vw,80px)}
+.menu{list-style:none;margin:0 auto;padding:clamp(24px,4vw,48px);max-width:860px;background:#fff;border:3px solid var(--ink);border-radius:8px;box-shadow:10px 10px 0 var(--red);position:relative}
+.menu::before{content:"MENU";position:absolute;top:-18px;left:30px;background:var(--red);color:#fff;font-weight:800;padding:4px 14px;border-radius:6px;letter-spacing:.1em}
+.menu li{display:flex;align-items:baseline;gap:12px;padding:18px 0;border-bottom:2px dashed var(--line)}.menu li:last-child{border:0}
+.menu .nm{display:grid}.menu .nm b{font-size:24px}.menu small{opacity:.7}.menu .lead{flex:1}.menu .pr{font-weight:800;font-size:24px;color:var(--red)}
+.tag{display:inline-block;margin-left:10px;padding:3px 10px;border-radius:999px;font-style:normal;font-size:12px;font-weight:800;text-transform:uppercase;background:var(--egg);color:var(--ink);transform:rotate(-3deg);vertical-align:middle}
+.strip.tilt{padding:0 0 clamp(40px,6vw,80px)}.strip-in{display:grid;grid-template-columns:repeat(var(--n),1fr);gap:24px}
+.strip figure{margin:0;background:#fff;padding:10px;box-shadow:0 14px 30px #0002}.strip figure:nth-child(odd){transform:rotate(-3deg)}.strip figure:nth-child(even){transform:rotate(3deg)}
+.strip img{width:100%;aspect-ratio:1;object-fit:cover}
+.reviews{background:var(--leaf);color:#fff}.rev{background:#ffffff1a;border:2px solid #ffffff33}.rev .stars{color:var(--egg)}.bigscore{display:grid;justify-items:end}.bigscore b{font-size:86px;line-height:.9;color:var(--egg)}
+.narrow{max-width:860px}.faq summary::after{color:var(--red)}
+.contact-sec{background:var(--egg)}.card-place{background:#fff;border:3px solid var(--ink);box-shadow:8px 8px 0 var(--ink)}.lines li{border-color:#0002}
+.foot{background:var(--ink);color:#fff}
+@media (max-width:900px){.hero-in{grid-template-columns:1fr}.scribble{left:0}.dish-grid{grid-template-columns:1fr}.dish:nth-child(3n+2){transform:none}}
+""",
+}

@@ -73,6 +73,10 @@ ARROW = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width
 
 
 def render(shop, preview):
+    if shop.get("design") == "v2":
+        sys.path.insert(0, str(Path(__file__).resolve().parent))
+        import v2
+        return v2.render_v2(shop, preview, sys.modules[__name__])
     missing = [k for k in REQUIRED if not shop.get(k)]
     if missing:
         sys.exit(f"shop.json is missing: {', '.join(missing)}")

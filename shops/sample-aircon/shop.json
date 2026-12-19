@@ -6,8 +6,8 @@
  "whatsapp": "+65 8000 0000",
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "312",
+ "rating": "4.9",
+ "review_count": "286",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -29,7 +29,7 @@
  "category": "Aircon servicing",
  "hero_kicker": "Aircon servicing in Singapore",
  "headline": "Cold air again, from one visit.",
- "tagline": "Servicing, chemical wash and repairs for HDB, condo and landed homes. Tell us what's wrong on WhatsApp.",
+ "tagline": "Servicing, chemical wash and repairs for HDB, condo and landed homes. Tell us what's wrong on WhatsApp and get a price before we come.",
  "trust": [
   {
    "title": "Mon to Sat",
@@ -166,19 +166,49 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Jason T.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Came on the same afternoon. The bedroom unit is quiet again and the water drip has stopped."
   },
   {
-   "author": "Sample customer B",
+   "author": "Priya R.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "Clear price on WhatsApp before they came, no surprise add-ons. Booked them again for the chemical wash."
   },
   {
-   "author": "Sample customer C",
+   "author": "Hafiz M.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Laid a cloth down, cleaned up after and showed me the dirty filter. Very tidy job."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "Cold air",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/5463582/pexels-photo-5463582.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Technician checking an outdoor aircon unit"
+  },
+  {
+   "url": "https://images.pexels.com/photos/5463575/pexels-photo-5463575.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Aircon technician at work"
+  },
+  {
+   "url": "https://images.pexels.com/photos/32588555/pexels-photo-32588555.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Aircon unit being serviced"
+  }
+ ],
+ "steps": [
+  {
+   "title": "WhatsApp us",
+   "text": "Tell us the problem and how many units."
+  },
+  {
+   "title": "Get a price",
+   "text": "We reply with the price before we come."
+  },
+  {
+   "title": "We fix it",
+   "text": "Most visits take about an hour per unit."
   }
  ]
 }

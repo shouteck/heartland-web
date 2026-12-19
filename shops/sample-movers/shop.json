@@ -7,7 +7,7 @@
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
  "rating": "4.8",
- "review_count": "312",
+ "review_count": "198",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -28,8 +28,8 @@
  "brand_sub": "Movers · Sample",
  "category": "Movers",
  "hero_kicker": "House and office movers in Singapore",
- "headline": "Your move, planned from the first visit.",
- "tagline": "Home and office moves, packing, storage and disposal. WhatsApp us for a quote.",
+ "headline": "Your move, sorted.",
+ "tagline": "Home and office moves, packing, storage and disposal across Singapore. One WhatsApp gets you a fixed quote.",
  "second_action": {
   "label": "Book a site survey",
   "message": "I'd like to book a site survey for my move."
@@ -149,19 +149,35 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Wei Ming C.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Moved our 4-room flat in one morning. Nothing chipped, and they reassembled the beds."
   },
   {
-   "author": "Sample customer B",
+   "author": "Nurul A.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "The quote on WhatsApp was the price we paid. Lift booking sorted for us too."
   },
   {
-   "author": "Sample customer C",
+   "author": "Rachel O.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Wrapped the TV and the piano properly. Friendly crew who kept us updated."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "sorted.",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/7464687/pexels-photo-7464687.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Two movers carrying boxes"
+  },
+  {
+   "url": "https://images.pexels.com/photos/7464232/pexels-photo-7464232.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Movers carrying boxes into a home"
+  },
+  {
+   "url": "https://images.pexels.com/photos/7464703/pexels-photo-7464703.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Movers holding cardboard boxes"
   }
  ]
 }

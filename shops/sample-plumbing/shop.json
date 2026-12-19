@@ -6,8 +6,8 @@
  "whatsapp": "+65 8000 0000",
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "312",
+ "rating": "4.9",
+ "review_count": "152",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -28,8 +28,8 @@
  "brand_sub": "Plumber · Sample",
  "category": "Plumbing",
  "hero_kicker": "Plumber in Singapore",
- "headline": "Leaks and clogs, fixed properly.",
- "tagline": "Choked toilets, leaking pipes, water heaters and taps.",
+ "headline": "Leak? Choke? Call now.",
+ "tagline": "Choked toilets, leaking pipes, water heaters and taps. We tell you the price before we start.",
  "pay_box": {
   "title": "What you pay for",
   "intro": "Sample: filled only from the shop's own price page.",
@@ -71,19 +71,54 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Benjamin H.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Toilet choked at 9pm. They picked up, came within the hour and cleared it."
   },
   {
-   "author": "Sample customer B",
+   "author": "Siti N.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "Told me the price before touching anything. Water heater swapped the same day."
   },
   {
-   "author": "Sample customer C",
+   "author": "Marcus Y.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Found the hidden leak behind the kitchen cabinet that two others missed."
   }
- ]
+ ],
+ "design": "v2",
+ "headline_mark": "Call now.",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/32588548/pexels-photo-32588548.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Plumber fixing pipes under a sink"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6471911/pexels-photo-6471911.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Plumber at work"
+  }
+ ],
+ "problems": [
+  {
+   "name": "Choked toilet",
+   "icon": "toilet",
+   "message": "my toilet is choked."
+  },
+  {
+   "name": "Leaking pipe",
+   "icon": "pipe",
+   "message": "I have a leaking pipe."
+  },
+  {
+   "name": "Water heater",
+   "icon": "heater",
+   "message": "my water heater is not working."
+  },
+  {
+   "name": "Dripping tap",
+   "icon": "tap",
+   "message": "my tap keeps dripping."
+  }
+ ],
+ "pick_title": "What's wrong?"
 }

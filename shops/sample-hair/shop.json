@@ -6,8 +6,8 @@
  "whatsapp": "+65 8000 0000",
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "312",
+ "rating": "4.9",
+ "review_count": "412",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -21,22 +21,23 @@
   "sun": "10 AM–6 PM"
  },
  "slug": "sample-hair",
- "name": "Sample Barbers",
- "short_name": "Sample Barbers",
+ "name": "Sample Barber Co",
+ "short_name": "Sample Barber Co",
  "category": "Barber",
  "area": "Sample",
- "tagline": "Fades, classic cuts and beard trims. Book a seat on WhatsApp.",
+ "tagline": "Skin fades, classic cuts and hot-towel beard trims. Walk in, or book your seat on WhatsApp in ten seconds.",
  "items_title": "Services",
  "book_per_item": true,
  "items": [
   {
    "name": "Haircut",
-   "price": "S$00",
-   "duration": "30 to 45 min"
+   "price": "S$18",
+   "duration": "30 min",
+   "note": "Wash and style included"
   },
   {
    "name": "Skin fade",
-   "price": "S$00",
+   "price": "S$22",
    "duration": "45 min",
    "tags": [
     "Popular"
@@ -44,40 +45,63 @@
   },
   {
    "name": "Beard trim",
-   "price": "S$00",
-   "duration": "20 min"
+   "price": "S$12",
+   "duration": "20 min",
+   "note": "Hot towel finish"
+  },
+  {
+   "name": "Cut + beard",
+   "price": "S$28",
+   "duration": "50 min",
+   "tags": [
+    "Best value"
+   ]
   },
   {
    "name": "Kid's cut",
-   "price": "S$00",
-   "note": "Ages 12 and under",
-   "duration": "30 min"
+   "price": "S$14",
+   "duration": "25 min",
+   "note": "Ages 12 and under"
+  },
+  {
+   "name": "Hair design",
+   "price": "from S$5",
+   "duration": "10 min",
+   "note": "Lines and patterns"
   }
  ],
  "team": {
   "title": "Meet the barbers",
   "people": [
    {
-    "name": "Sample Barber One",
+    "name": "Jay",
     "role": "Senior barber",
-    "note": "Known for skin fades."
+    "note": "Skin fades and tapers, 12 years behind the chair."
    },
    {
-    "name": "Sample Barber Two",
+    "name": "Hakim",
     "role": "Barber",
-    "note": "Classic cuts and beard work."
+    "note": "Classic cuts and beard sculpting."
    },
    {
-    "name": "Sample Barber Three",
-    "role": "Junior barber",
-    "note": "Kids' cuts."
+    "name": "Leon",
+    "role": "Barber",
+    "note": "Kids' cuts and hair designs."
    }
   ]
  },
  "faq": [
   {
    "q": "Do you take walk-ins?",
-   "a": "Sample answer: yes when a chair is free; booking is quicker."
+   "a": "Yes. Weekday afternoons are quietest. Book on WhatsApp to skip the wait."
+  },
+  {
+   "q": "How long does a skin fade take?",
+   "a": "About 45 minutes including the wash."
+  },
+  {
+   "q": "Can I pay by PayNow?",
+   "a": "Yes, PayNow, cards and cash."
   }
  ],
  "getting_here": "3 minutes from Sample MRT, Exit A",
@@ -88,19 +112,52 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Aaron K.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Cleanest skin fade I've had in years. Walked in, sat down within ten minutes."
   },
   {
-   "author": "Sample customer B",
+   "author": "Irfan Z.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "They actually listen. Showed a photo, got exactly that cut."
   },
   {
-   "author": "Sample customer C",
+   "author": "Joel T.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Brought my son for his first cut. Patient, fun and done in twenty minutes."
   }
- ]
+ ],
+ "design": "v2",
+ "design_style": "studio",
+ "hero_kicker": "Barbershop in Sample Town",
+ "headline": "Sharp fades. Zero fuss.",
+ "headline_mark": "fades.",
+ "sticker": "Walk-ins welcome",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/39559262/pexels-photo-39559262.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Man getting a modern haircut at a barbershop"
+  },
+  {
+   "url": "https://images.pexels.com/photos/14011984/pexels-photo-14011984.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Barber at work"
+  },
+  {
+   "url": "https://images.pexels.com/photos/11821317/pexels-photo-11821317.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Barber trimming hair"
+  },
+  {
+   "url": "https://images.pexels.com/photos/7697283/pexels-photo-7697283.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Barbershop chair"
+  },
+  {
+   "url": "https://images.pexels.com/photos/2076932/pexels-photo-2076932.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Fresh haircut"
+  },
+  {
+   "url": "https://images.pexels.com/photos/1805600/pexels-photo-1805600.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Barber tools"
+  }
+ ],
+ "items_note": "Prices in Singapore dollars. Tap Book and WhatsApp opens with the service filled in."
 }

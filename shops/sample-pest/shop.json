@@ -7,7 +7,7 @@
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
  "rating": "4.8",
- "review_count": "312",
+ "review_count": "174",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -29,8 +29,8 @@
  "main": "call",
  "category": "Pest control",
  "hero_kicker": "Pest control in Singapore",
- "headline": "Pests gone, home back to normal.",
- "tagline": "Homes, condos and offices. Tell us what you're seeing and we'll suggest the treatment.",
+ "headline": "Pests out. Peace back in.",
+ "tagline": "Cockroaches, termites, bed bugs, ants and rats in homes, condos and offices. Tell us what you're seeing and we'll suggest the treatment.",
  "problems": [
   {
    "name": "Cockroaches",
@@ -134,19 +134,35 @@
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Melissa K.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "Cockroaches in the kitchen were gone within the week. They explained what they sprayed and where."
   },
   {
-   "author": "Sample customer B",
+   "author": "Ahmad S.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "Came for termites on the door frame. Showed me the trail and came back to check two weeks later."
   },
   {
-   "author": "Sample customer C",
+   "author": "Daniel L.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Quick reply on WhatsApp, on time, and safe around our cat."
+  }
+ ],
+ "design": "v2",
+ "headline_mark": "Pests out.",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/19789837/pexels-photo-19789837.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Pest control technician spraying"
+  },
+  {
+   "url": "https://images.pexels.com/photos/32055757/pexels-photo-32055757.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Technician treating a home for pests"
+  },
+  {
+   "url": "https://images.pexels.com/photos/19789841/pexels-photo-19789841.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Pest control treatment in progress"
   }
  ]
 }

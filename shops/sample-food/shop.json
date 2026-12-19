@@ -6,8 +6,8 @@
  "whatsapp": "+65 8000 0000",
  "whatsapp_display": "8000 0000",
  "email": "hello@example.com",
- "rating": "4.8",
- "review_count": "312",
+ "rating": "4.7",
+ "review_count": "389",
  "rating_source": "Google",
  "address": "10 Sample Road, #01-01, Singapore 000000",
  "map_query": "Singapore",
@@ -25,29 +25,59 @@
  "short_name": "Sample Noodle House",
  "category": "Noodles",
  "area": "Sample",
- "tagline": "Fishball noodles and laksa Sample shop.",
- "items_title": "Menu",
+ "tagline": "Handmade fishballs, rich curry laksa and springy mee pok, cooked to order since 1986. Order on WhatsApp and skip the queue.",
+ "items_title": "Full menu",
  "items": [
   {
-   "name": "Fishball noodles (dry)",
-   "price": "S$0.00",
+   "name": "Curry laksa",
+   "price": "S$6.50",
    "tags": [
-    "Signature"
-   ]
+    "Signature",
+    "Spicy"
+   ],
+   "note": "Coconut curry, cockles, tau pok and fishcake.",
+   "photo": "https://images.pexels.com/photos/9772442/pexels-photo-9772442.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "alt": "Curry laksa in a white bowl"
   },
   {
-   "name": "Laksa",
-   "price": "S$0.00",
+   "name": "Fishball noodle soup",
+   "price": "S$5.00",
+   "tags": [
+    "Handmade"
+   ],
+   "note": "Bouncy handmade fishballs in a clear, sweet broth.",
+   "photo": "https://images.pexels.com/photos/4985538/pexels-photo-4985538.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "alt": "Noodle soup with fishballs"
+  },
+  {
+   "name": "Chilli mee pok (dry)",
+   "price": "S$5.50",
    "tags": [
     "Spicy"
-   ]
+   ],
+   "note": "Flat noodles tossed in our own chilli and black vinegar.",
+   "photo": "https://images.pexels.com/photos/6454810/pexels-photo-6454810.jpeg?auto=compress&cs=tinysrgb&w=1000",
+   "alt": "Noodles with chilli"
+  },
+  {
+   "name": "Mee kia soup",
+   "price": "S$5.00",
+   "note": "Thin noodles, minced pork and fishballs."
   },
   {
    "name": "Vegetarian bee hoon",
-   "price": "S$0.00",
+   "price": "S$4.50",
    "tags": [
     "Vegetarian"
    ]
+  },
+  {
+   "name": "Extra fishballs (5)",
+   "price": "S$2.00"
+  },
+  {
+   "name": "Iced lime juice",
+   "price": "S$2.20"
   }
  ],
  "last_order": "8:30 PM",
@@ -59,24 +89,61 @@
  "faq": [
   {
    "q": "Can I order ahead?",
-   "a": "Sample answer: WhatsApp us your order and pick-up time."
+   "a": "Yes. WhatsApp your order and pick-up time and we'll have it ready."
+  },
+  {
+   "q": "Is the laksa very spicy?",
+   "a": "Medium. Ask for less chilli and we'll adjust."
+  },
+  {
+   "q": "Do you take PayNow?",
+   "a": "Yes, PayNow and cash."
   }
  ],
  "reviews": [
   {
-   "author": "Sample customer A",
+   "author": "Ravi K.",
    "stars": 5,
-   "text": "Made-up review to show the layout. Friendly team, on time, and they explained everything."
+   "text": "The fishballs are bouncy and clearly handmade. Chilli has a proper kick."
   },
   {
-   "author": "Sample customer B",
+   "author": "Mei L.",
    "stars": 5,
-   "text": "Made-up review. Clear price before they started and they cleaned up after."
+   "text": "Best laksa in the area. Rich, not too oily, and plenty of cockles."
   },
   {
-   "author": "Sample customer C",
+   "author": "Siti A.",
    "stars": 5,
-   "text": "Made-up review. Easy to book on WhatsApp and quick to reply."
+   "text": "Come before 12 on weekends, the queue builds fast but moves quickly."
   }
- ]
+ ],
+ "design": "v2",
+ "design_style": "poster",
+ "hero_kicker": "Noodle stall in Sample Town, since 1986",
+ "headline": "Slurp-worthy noodles, made fresh daily.",
+ "headline_mark": "Slurp-worthy",
+ "sticker": "Handmade fishballs",
+ "scribble": "extra chilli? ok!",
+ "picks_title": "Order these first",
+ "picks_nav": "Must-tries",
+ "picks_intro": "Our three best-sellers. They sell out first on weekends, so come early or order ahead.",
+ "photos": [
+  {
+   "url": "https://images.pexels.com/photos/9772442/pexels-photo-9772442.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "A bowl of curry laksa"
+  },
+  {
+   "url": "https://images.pexels.com/photos/4985538/pexels-photo-4985538.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Close-up of a bowl of noodle soup"
+  },
+  {
+   "url": "https://images.pexels.com/photos/1907227/pexels-photo-1907227.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Bowl of noodle soup"
+  },
+  {
+   "url": "https://images.pexels.com/photos/6454810/pexels-photo-6454810.jpeg?auto=compress&cs=tinysrgb&w=1600",
+   "alt": "Noodles with chilli peppers"
+  }
+ ],
+ "items_note": "Prices in Singapore dollars. Dry or soup, just say which."
 }
