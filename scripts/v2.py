@@ -374,8 +374,10 @@ def render_v2(shop, preview, H):
             head = f'<h3 class="pb-h">{esc(qc.get("title", "Ask for a price"))}</h3>'
         btn = f'<a class="btn btn-1" href="{esc(first)}">{main_icon}{esc((qc or {}).get("button", main_label))}</a>' if first else ""
         intro = f'<p class="pb-i">{esc(shop["prices_intro"])}</p>' if shop.get("prices_intro") else ""
+        h2t = shop.get("prices_title") or title_default
+        eb = "" if h2t.strip().lower() == "prices" else '<span class="eyebrow">Prices</span>'
         return (f'<section class="sec pb pb-{kind}" id="prices"><figure class="pb-bg">{img(bg)}</figure><div class="wrap pb-in">'
-                f'<div class="pb-copy"><span class="eyebrow">Prices</span><h2>{esc(shop.get("prices_title") or title_default)}</h2>{intro}{deco_copy}</div>'
+                f'<div class="pb-copy">{eb}<h2>{esc(h2t)}</h2>{intro}{deco_copy}</div>'
                 f'<div class="pb-card">{deco_card}<div class="pb-c">{head}<div class="pb-tables">{inner}</div>{btn}</div></div></div></section>')
 
     def checklist():
