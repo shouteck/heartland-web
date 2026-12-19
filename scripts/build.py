@@ -1219,9 +1219,10 @@ def render_service(shop, preview, template):
         nav.append('<a href="#reviews">Reviews</a>')
     nav += extras_nav(shop)
     nav.append('<a href="#contact">Contact</a>')
-    if not is_aircon:  # the pest page shows its steps before its services
-        order = ["#how", "#prices", "#services", "#included", "#about", "#reviews", "#faq", "#contact"]
-        nav.sort(key=lambda a: next(i for i, k in enumerate(order) if k in a))
+    # Nav follows the page order; the pest page shows its steps before its services
+    order = (["#prices", "#services", "#how", "#included", "#about", "#reviews", "#faq", "#contact"] if is_aircon
+             else ["#how", "#prices", "#services", "#included", "#about", "#reviews", "#faq", "#contact"])
+    nav.sort(key=lambda a: next((i for i, k in enumerate(order) if f'"{k}"' in a), len(order)))
 
     lines = []
     if call_url:
